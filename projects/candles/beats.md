@@ -46,9 +46,9 @@
 | 40 | 53.13 | 1.23 | Bram threw sunlight at it. | fireStreet | NIGHT_MOON | bram [grittedAngry → angryTalk] (holdCandle, castForward) | jet, darkwind, moon | medium, push-in 22 % | — |
 | 41 | 54.37 | 0.90 | The wind swallowed it, | fireStreet | NIGHT_MOON | bram [grittedAngry → hollowShock] (holdCandle, castForward) | jet, darkwind, moon | medium, push-in 8 % | — |
 | 42 | 55.27 | 0.77 | and his candle went out. | fireStreet | NIGHT_MOON | bram [hollowShock → blank] (holdCandle) | darkwind, moon | close-up, push-in 7 % | — |
-| 43 | 56.03 | 1.70 | Blue kids froze the doors shut. | fireStreet | NIGHT_MOON | wren [grittedAngry → angryTalk → grittedAngry] (castForward); otto [grittedAngry → angryTalk → grittedAngry] (castForward) | props, steam, moon | medium | — |
+| 43 | 56.03 | 1.70 | Blue kids froze the doors shut. | fireStreet | NIGHT_MOON | wren [grittedAngry → angryTalk → grittedAngry] (castForward); otto [grittedAngry → angryTalk → grittedAngry] (castForward) | props, steam, moon | wide, push-in 14 % | — |
 | 44 | 57.73 | 0.90 | It slid underneath. | fireStreet | NIGHT_MOON | — | props, darkwind, moon | close-up, push-in 17 % | — |
-| 45 | 58.63 | 1.53 | Green kids grew a wall of vines. | fireStreet | NIGHT_MOON | ivy [grittedAngry → angryTalk → grittedAngry] (castUpBoth); moss [grittedAngry → angryTalk → grittedAngry] (castUpBoth) | props, darkwind, moon | medium, push-in 18 % | — |
+| 45 | 58.63 | 1.53 | Green kids grew a wall of vines. | fireStreet | NIGHT_MOON | ivy [grittedAngry → angryTalk → grittedAngry] (castUpBoth); moss [grittedAngry → angryTalk → grittedAngry] (castUpBoth) | props, darkwind, moon | wide, push-in 15 % | — |
 | 46 | 60.17 | 0.73 | It ate the wall. | fireStreet | NIGHT_MOON | ivy [hollowShock] (handUpQuick); moss [scream] (armsUp) | props, darkwind, moon | wide, push-in 8 %, shake | — |
 | 47 | 60.90 | 2.73 | Soon, the only flame left was mine. | fireStreet | NIGHT_MOON | kxyloc [blank → deadpan] (holdCandle); wren [worried → nervous → worried] (holdCandle); bram [worried → nervous → worried] (holdCandle) | darkwind, moon | medium, push-in 39 % | wind_dark |
 | 48 | 63.63 | 1.57 | I looked up at the dark tower. | fireStreet | NIGHT_MOON | kxyloc [blank → worried → blank] (holdCandle, lookUp) | darkwind, moon | wide, pull-back x1.9, pan/whip | transition |

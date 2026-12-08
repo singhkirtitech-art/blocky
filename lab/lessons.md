@@ -7,6 +7,22 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From The Candles Pick Your Magic (2026-12-08):
+- **Every prop, house and set piece is a real, hand-built model** (the user: "for a cake, REAL MODEL, for the houses, REAL
+  MODELS"). Build them in `src/engine/models/` with the kit (`kit.ts`: bevelled boxes, lathes, extrusions, tubes, merged
+  per material, world-scale UVs from `mats.ts`), register them in `models`, and place them with `props` items of
+  `shape: "model"`. Check each one with `scripts/model_preview.sh` and then in context with `scripts/stills.py` before the board.
+- **Switch new features on in the story helper, then check final.json.** The modelled townhouses were merged into
+  `townStreet.ts` as opt-in (`houses.model`, `dress`), but `street()` in make_story.py never set them, so 57 of 79 shots
+  still had box houses until an in-context still showed it. After merging a set change, grep final.json for the new field.
+- **Keep the target of an action in the shot.** 43_froze put the camera in front of the door that freezes, so the ice was
+  behind the camera. For "X did Y to Z", frame the doer and Z together (here: the kids at left, the door at right, 3/4 view).
+- **Shoot casters in profile.** `castForward` raises the right arm; with the camera on the caster's right at three-quarters,
+  the arm crosses the face. Turn the caster so the camera sees the arm point across the frame at the target.
+- **Final renders go to the user's GPU.** Here (no GPU, `--gl=swangle`, 4 CPUs) 3,208 frames at 1080×1440 take about 2 s
+  each, 2 hours, and background commands are stopped at 2 hours. Push the studio to the user's GitHub repo and render on
+  their RTX 5070 with `--gl=angle`; keep cloud renders to stills and storyboards (or run them with `setsid nohup`).
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
@@ -85,3 +101,4 @@ Earlier:
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
+- **Characters standing with their backs to the camera and blocking the view** (The Candles Pick Your Magic): `scripts/build-video.ts` now warns when an actor 1.6–7 studs ahead of a camera key faces away from it inside 1.8 studs of the view line.

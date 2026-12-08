@@ -14,12 +14,19 @@ EVE = {"sky": {"top": "#1f2c58", "horizon": "#b07a86", "gradientHeight": 0.5, "h
        "fog": {"color": "#4a4466", "density": 0.004},
        "lights": {"hemi": {"sky": "#a8b0d8", "ground": "#3a2e36", "intensity": 1.45}, "key": {"color": "#ffd2b8", "intensity": 2.7, "from": [0.4, 0.55, 0.75], "shadow": True}}}
 ROOM = {"lights": {"hemi": {"sky": "#b0a4c8", "ground": "#4a3a3a", "intensity": 1.5}, "key": {"color": "#d2dcff", "intensity": 2.0, "from": [-0.8, 0.55, 0.45], "shadow": True}}}
+BELFRY_WIND = {"lights": {"hemi": {"sky": "#a8a2d8", "ground": "#3a3448", "intensity": 1.9}, "key": {"color": "#d8dcff", "intensity": 1.7, "from": [-0.4, 0.7, 0.6], "shadow": True}}}
 STAIRS_L = {"lights": {"hemi": {"sky": "#9aa8d8", "ground": "#3a3a48", "intensity": 2.0}, "key": {"color": "#d8e0ff", "intensity": 1.6, "from": [-0.3, 0.9, 0.3], "shadow": True}}}
 DARK = {"lights": {"hemi": {"sky": "#6a76a8", "ground": "#1c1a24", "intensity": 1.05}, "key": {"color": "#c8d2ff", "intensity": 2.3, "from": [-0.35, 0.6, 0.8], "shadow": True}}}
 
 ALL_OUT = {"out": {"f0": -1000, "from": [0, 0], "speed": 1000}}
+# hand-modelled townhouses and street dressing: clear points keep houses back from cameras that stand at the facade line
+# (31 longest, 41 swallowed, 15 weird) and keep street furniture off the left pavement where the frozen door and the
+# walk-out are (43 froze, 44 underneath, 77 still); a side street opens on the right at z -36.5 to -57, and the left row
+# leaves a gap at z -7.3 to -16.7 that the frozen door's own wall fills
+STREET_CLEAR = [[11.5, -11], [10.5, -11.2], [10, -10], [10, -18], [10, -26], [10, -33], [14, -40], [13.4, -43], [12.7, -47], [12, -51], [11.3, -54.3], [-8.4, -12], [-9.5, -14]]
 def street(windows=None, tower="black", ignite=None):
-    sp = {"flames": False, "bowls": None, "kerb": None, "houses": {"sides": ["left", "right"], "x": 10, "rightX": 10, "lit": 0.7, "z0": 30}, "hills": -260,
+    sp = {"flames": False, "bowls": None, "kerb": None, "houses": {"sides": ["left", "right"], "x": 10, "rightX": 10, "lit": 0.7, "z0": 30,
+          "model": True, "clear": STREET_CLEAR, "gaps": [[1, -36.5, -57], [-1, -7.3, -16.7]]}, "dress": True, "hills": -260,
           "windows": windows if windows is not None else {}, "tower": {"x": 0, "z": -95, "flame": tower, **({"ignite": ignite} if ignite is not None else {})}}
     return sp
 ROOM_SET = {"chairs": [], "table": None, "wall": "#6e6480", "wallDark": "#585070", "mortar": "#463e56", "tile": "#6e6480", "tileDark": "#585070", "stoneBand": None,
@@ -98,6 +105,11 @@ def SCAM(i, up=4.6, back=2.2, look=4.3):
     """a camera across the stair well from step i, at head height, looking at whoever stands there"""
     (x, z), y = SP(i); r = math.hypot(x, z)
     return [round(-x / r * back, 3), round(y + up, 3), round(-z / r * back, 3)], [x, round(y + look, 3), z]
+def SCAMS(i0, i1, n=4, up=(4.6, 4.6), look=(4.3, 4.3), back=2.2):
+    """SCAM keys from step i0 to i1 in n even segments: the engine slerps the camera around its moving target, so a single
+    long segment swings the camera out of the well into the steps; short segments keep it in the well (r <= 2.3)"""
+    return [(k / n, *SCAM(i0 + (i1 - i0) * k / n, up=up[0] + (up[1] - up[0]) * k / n, look=look[0] + (look[1] - look[0]) * k / n, back=back), *(("linear",) if k else ()))
+            for k in range(n + 1)]
 def stairPath(i0, i1, f1, off=0.0, f0=0):
     n = max(1, abs(i1 - i0)); out = []
     for k in range(n + 1):
@@ -227,7 +239,7 @@ S("nomagic", at(71), "night", [A("town6", 0, -6, 20, "grittedAngry", faces=[(73,
 S("weird", at(75), "night", [], cam([0, 30, -95], [14, 6, -40], push=0.2, whip=12), crowds=TOWN(7, z0=-85, z1=-45), sfx=[SFX("whoosh_air", at_=0)])
 S("climbs", at(80), "stairs", [A("grandma", 0, 0, None, "neutralTalk", faces=[(87, "eyesClosedTalk")], clips=[("walk", -1000), HELD("holdCandle")], candle=C("black", lantern=True), talk=False,
                                   path=[{"u": u, "pos": p, "y": y} for u, (p, y) in [(k / 5, SP(3 + k)) for k in range(6)]])],
-  keys((0, *SCAM(3.6)), (1, *SCAM(7.4), "linear"), fov=50), sfx=[SFX("transition", at_=0)])
+  keys(*SCAMS(3.6, 7.4, 4), fov=50), sfx=[SFX("transition", at_=0)])
 S("nobody", at(90), "night", [A("town1", -2.6, -10, 175, "worried", clips=[("lookUp", -995)], talk=False), A("tilly", 0.2, -11, 185, "blank", clips=[("lookUp", -995)], scale=KID, talk=False),
                               A("town2", 3.0, -10.5, 190, "worried", faces=[(93, "blank")], clips=[("lookUp", -995)], talk=False)],
   cam([0, 14, -95], [1.0, 6.6, -1.5], push=0.12), crowds=TOWN(8, z0=-85, z1=-30))
@@ -300,8 +312,8 @@ S("swallowed", at(219), "dark", [A("bram", 0, -4, 180, "grittedAngry", faces=[(2
                                                           WIND((0, 4, -24), (16, 10, 14), (0, 0, 1), start=-40, speed=1.3, count=150, opacity=0.9)], sfx=[SFX("whoosh_quick", 221)])
 S("bramout", at(223), "dark", [A("bram", 0, -6, 15, "hollowShock", faces=[(227, "blank")], clips=[HELD("holdCandle")], candle=C("gold", out=L(226)), talk=False)],
   close(0, -6, side=-1.4, dist=7.6), vfx=[WIND((0, 4, -10), (20, 9, 24), start=-40, speed=1.3, opacity=0.6)])
-S("froze", at(228), "dark", [A("wren", -1.6, -10.8, -95, "grittedAngry", clips=[("castForward", 229)], talk=False), A("otto", 1.0, -13.0, -80, "grittedAngry", clips=[("castForward", 230)], talk=False)],
-  cam([-0.2, 4.4, -11.8], [-8.2, 4.6, -12.0], push=0.18), vfx=[props(*DOOR, *ICE(L(230))), STEAM([-5.0, 1.2, -11.8], 10, 2.0, "#dff4ff", 0.4, 2, 1.5)], sfx=[SFX("hiss", 230, gain=-5), SFX("pop_c", 232)])
+S("froze", at(228), "dark", [A("wren", -5.6, -7.2, -108, "grittedAngry", clips=[("castForward", 229)], talk=False), A("otto", -3.8, -8.6, -100, "grittedAngry", clips=[("castForward", 230)], talk=False)],
+  cam([-6.4, 3.4, -10.0], [-1.0, 4.8, -28.0], push=0.12, fov=40), vfx=[props(*DOOR, *ICE(L(230))), STEAM([-8.2, 1.2, -11.4], 10, 2.0, "#dff4ff", 0.4, 2, 1.5)], sfx=[SFX("hiss", 230, gain=-5), SFX("pop_c", 232)])
 S("underneath", at(234), "dark", [], cam([-9.4, 0.6, -12], [-4, 0.9, -8.5], push=0.1, fov=55),
   vfx=[props(*DOOR, *[dict(i, keys=[]) for i in ICE(0)]), WIND((-6, 0.35, -12), (8, 0.7, 6), (-1, 0, 0), start=-60, speed=0.7, count=90, streaks=8, size=1.6, opacity=0.9, streakColor="#5a6488")], sfx=[SFX("whoosh_quick", 235)])
 S("vines", at(237), "dark", [A("ivy", -2.0, -6, 15, "grittedAngry", clips=[("castUpBoth", 238)], talk=False), A("moss", 2.0, -6.5, -15, "grittedAngry", clips=[("castUpBoth", 239)], talk=False)],
@@ -341,20 +353,20 @@ S("leaned", at(303), "dark", [A("kxyloc", 0, -30, None, "grittedAngry", clips=[(
   vfx=[WIND((0, 4, 0), (30, 10, 50), (0, 0, 1), start=-60, speed=1.2, hole=4.5, follow=0)])
 S("myroom", at(310), "room", [], cam([3.6, 4.2, -8.5], [0.5, 5.4, 5], push=0.15), vfx=[props(*BED, *STAND, *WALL_SHADOWS(0, 22)), STAND_FLAME()], sfx=[SFX("transition", at_=0)])
 S("stairs", at(316), "stairs", [A("kxyloc", 0, 0, None, "grittedAngry", clips=[("runLeaning", -1000), HELD("holdCandle")], candle=C("black"), path=stairPath(0, 8, L(319)))],
-  keys((0, *SCAM(1.5, up=4.2, look=3.8)), (1, *SCAM(7.0, up=5.0, look=4.2), "linear"), fov=52), sfx=[SFX("transition", at_=0)])
+  keys(*SCAMS(1.5, 7.0, 6, up=(4.2, 5.0), look=(3.8, 4.2)), fov=52), sfx=[SFX("transition", at_=0)])
 S("upupup", at(319), "stairs", [A("kxyloc", 0, 0, None, "grittedAngry", clips=[("runLeaning", -1000), HELD("holdCandle")], candle=C("black"), path=stairPath(30, 44, L(322)))],
   keys((0, [0.1, 2.0, 0.1], [0.4, 60, -0.6]), (1, [0.1, 9.5, 0.1], [0.4, 67, -0.6], "easeInQuad"), fov=72), sfx=[SFX("whoosh_quick", 319), SFX("whoosh_quick", 320), SFX("whoosh_short", 321)])
 S("uptop", at(322), "belfry", [A("kxyloc", 0, 3.2, 10, "grittedAngry", faces=[(326, "scream")], clips=[HELD("holdCandle")], candle=C("black"))],
   cam([0, 4.3, 3.2], [-2.0, 5.0, 11.5], push=0.15, shake=RUMBLE(L(326), 30, 0.7)),
-  vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), start=L(325) - 10, speed=1.8, opacity=0.85)], sfx=[SFX("wind_dark", at_=0, dur="shot", gain=0), SFX("whoosh_air", 326)])
+  vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), hole=3.2, holeAt=[0, 0], streaks=24, start=L(325) - 10, speed=1.8, opacity=0.6)], sfx=[SFX("wind_dark", at_=0, dur="shot", gain=0), SFX("whoosh_air", 326)], lookOverrides=BELFRY_WIND)
 S("dot", at(329), "belfry", [A("kxyloc", 0, 3.2, 20, "nervous", clips=[HELD("holdCandle")], candle=C("black", size=1.3, shrink=[0, L(334), 0.15]))],
   cam([-1.5, 5.0, 5.1], [-2.6, 5.5, 9.0], push=0.06, shake=RUMBLE(0, 30, 0.4)),
-  vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), start=-40, speed=1.8)], sfx=[SFX("wind_dark", at_=0, dur="shot", gain=-3)])
+  vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), hole=3.2, holeAt=[0, 0], streaks=24, start=-40, speed=1.8, opacity=0.55)], sfx=[SFX("wind_dark", at_=0, dur="shot", gain=-3)], lookOverrides=BELFRY_WIND)
 S("cupped", at(335), "belfry", [A("kxyloc", 0, 3.2, 20, "worried", faces=[(340, "grittedAngry")], clips=[("cupCandle", 336)], candle=C("black", size=1.3, shrink=[-30, 0, 0.15]))],
-  close(0, 3.2, side=-1.4, dist=7.2), vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), start=-40, speed=1.8, opacity=0.6)], sfx=[SFX("pop_soft", 336)])
+  close(0, 3.2, side=-1.4, dist=7.2), vfx=[WIND((0, 4, 2), (20, 8, 14), (1, 0, 0.25), hole=3.2, holeAt=[0, 0], streaks=24, start=-40, speed=1.8, opacity=0.45)], sfx=[SFX("pop_soft", 336)], lookOverrides=BELFRY_WIND)
 S("lit", at(341), "belfry", [A("kxyloc", 0, -0.2, 180, "grittedAngry", faces=[(343, "hollowShock")], clips=[("cupCandle", -995)], candle=C("black", size=1.2))],
   cam([0, 4.0, -1.2], [10.5, 4.8, 0.8], push=0.12), setParams={"flame": "black", "ignite": L(343) + 2},
-  vfx=[WIND((0, 4, 0), (20, 8, 14), (1, 0, 0.25), start=-40, speed=1.6, end=L(344))], sfx=[SFX("click", 343)])
+  vfx=[WIND((0, 4, 0), (20, 8, 14), (1, 0, 0.25), hole=3.2, holeAt=[0, 0], streaks=24, start=-40, speed=1.6, end=L(344), opacity=0.55)], sfx=[SFX("click", 343)], lookOverrides=BELFRY_WIND)
 S("whoomph", at(347), "belfry", [A("kxyloc", 0, -0.2, 180, "hollowShock", clips=[("cupCandle", -995)], candle=C("black", size=1.2))],
   cam([0, 4.8, 0.2], [-1.6, 6.2, -11.5], push=0.12, shake=IMPACT(0, 0.9)), setParams={"flame": "black", "ignite": -4},
   vfx=[{"type": "firering", "centre": [0, -38, 0], "r0": 4, "r1": 40, "f0": 0, "f1": 14, "count": 30, "size": 5}], sfx=[SFX("riser_burst", 347, lead=2.0), SFX("pop", 347)])
