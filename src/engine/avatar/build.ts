@@ -125,7 +125,7 @@ export class Avatar {
     const key = faceKey(name, opts);
     if (key === this.expression) return;
     this.expression = key;
-    this.headMat.map = headTexture(this.def.skin, name, opts);
+    this.headMat.map = headTexture(this.def.skin, name, opts, this.def.faceY);
     this.headMat.needsUpdate = true;
   }
 

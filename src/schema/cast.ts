@@ -27,6 +27,8 @@ export const characterDef = z.object({
   model: z.string().regex(/^[a-z][a-z0-9_]*$/).optional(),
   rbx: rbx.optional(),
   skin: hex,
+  /** move the face decal down (+) or up (-), in head heights: for hair or a fringe that hangs over the eyes */
+  faceY: z.number().min(-0.15).max(0.2).optional(),
   hair: z.object({ style: z.enum(HAIR_STYLES), color: hex }).strict().optional(),
   outfit: z.object({
     torso,

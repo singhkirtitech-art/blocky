@@ -112,8 +112,8 @@ export const legSide = (o: Outfit, skin: string) =>
  * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
  * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
  */
-export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =>
-  tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
+export const headTexture = (skin: string, expression: string, opts?: FaceOpts, faceY = 0) =>
+  tex("hd" + skin + faceKey(expression, opts) + (faceY ? "y" + faceY : ""), 1024, 512, (g) => {
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
@@ -123,7 +123,7 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =
     const chin = g.createLinearGradient(0, 430, 0, 512); chin.addColorStop(0, "rgba(60,25,18,0)"); chin.addColorStop(1, "rgba(60,25,18,0.36)"); g.fillStyle = chin; g.fillRect(0, 430, 1024, 82);
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
-    drawFace(face.getContext("2d")!, F, spec, opts);
+    drawFace(face.getContext("2d")!, F, spec, opts, faceY);
     // columns covering angles -80..80 degrees around the front
     for (let x = 0; x < 1024; x++) {
       const ang = (x / 1024 - 0.5) * Math.PI * 2;

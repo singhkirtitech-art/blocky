@@ -179,8 +179,7 @@ def S(id, cue, scene, actors, camera, vfx=(), crowds=(), sound=None, sfx=(), moo
     vfx = list(vfx)
     if moon and SCENES[scene]["set"] == "fireStreet": vfx.append(MOON)
     for i, a in enumerate(actors):
-        if a.get("talk") is False: del a["talk"]
-        elif "talk" not in a and a["character"] == "kxyloc": a["talk"] = True    # the narrator mouths his own words
+        a.pop("talk", None)    # nobody lip-syncs: the narration is a voice-over (the user, round 4)
     s = {"id": f"{len(shots) + 1:02d}_{id}", "cue": cue, **json.loads(json.dumps(SCENES[scene])), "actors": actors, "camera": camera}
     if vfx: s["vfx"] = vfx
     if crowds: s["crowds"] = list(crowds)

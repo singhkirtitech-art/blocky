@@ -1,5 +1,5 @@
 {
-  "kxyloc":   { "model": "itskxyloc", "skin": "#f4f2ef" },
+  "kxyloc":   { "model": "itskxyloc", "skin": "#f4f2ef", "faceY": 0.08 },
 
   "grandma":  { "skin": "#eab892", "rbx": { "hair": { "style": "bun", "color": "#e9e5df" },
                 "shirt": { "kind": "cardigan", "color": "#4b2f5e", "color2": "#c9a24a" },

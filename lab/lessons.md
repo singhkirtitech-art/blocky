@@ -29,9 +29,9 @@ From the user's sound pack (2026-11-21):
   `riser_fear` before the disaster, `money` on money. They are added to the rain, fire and crowd layers, not instead of them.
 
 From the user's frame-by-frame review and round 3 (2026-11-21, final 75.3: measured 83.5, visual 56):
-- **Faces must be alive in every shot** (the user). Nobody holds one expression: the speaker's mouth follows the words
-  (`talk` on the actor), everyone blinks (automatic), expressions change on the meaningful word, eyes look at things
-  (`look`). The generator adds a second expression to any actor left on one.
+- **Faces must be alive in every shot** (the user). Nobody holds one expression: everyone blinks (automatic), expressions
+  change on the meaningful word, eyes look at things (`look`). Nobody lip-syncs the narration (the user, The Candles
+  Pick Your Magic): it is a voice-over, so mouths stay closed except as part of an expression; make_story.py drops `talk`. The generator adds a second expression to any actor left on one.
 - **Walking and running must really travel** (the user). Give the actor `to` or `path`; attach what belongs to them
   with `follow` on the effect; move the camera with them. Keep crowds out of the walker's lane.
 - **Crowds have faces and move** (the user): set `mood` to fit the beat and `walk` above 0 in street scenes.
@@ -95,7 +95,9 @@ Earlier:
   That means: mesh hair made of chunky locks; shirts and pants with shading baked in (folds, seams, stitching, pockets,
   ribbed hems); bare skin-coloured arms under tees; sneakers; accessories (headphones, caps, beanies, glasses, bows,
   scarves, backpacks). Check them with the LineupSheet composition (eye level, frame 0 = front, 2 = three-quarter, 6 = back).
-  Keep the engine faces: hair and hats cast no shadow on the head, and fringes stop above the eyes.
+  Faces are classic Roblox decals (the user found the earlier googly-eyed faces "weird"; `src/engine/avatar/faces.ts`):
+  solid black oval eyes with a shine, set close together, simple line mouths, no nose and no blush. When hair hangs over
+  the eyes, lower the face with `faceY` in cast.json (the narrator uses 0.08). Hair and hats cast no shadow on the head.
 
 ## Built in
 
