@@ -1,0 +1,9 @@
+# installed packages (npm install / pip install -r requirements.txt recreate them)
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+# renders and previews (made again by the render)
+out/
+# remotion cache
+.remotion/
