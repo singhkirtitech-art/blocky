@@ -21,7 +21,7 @@ From The Candles Pick Your Magic (2026-12-08):
   the arm crosses the face. Turn the caster so the camera sees the arm point across the frame at the target.
 - **Final renders go to the user's GPU.** Here (no GPU, `--gl=swangle`, 4 CPUs) 3,208 frames at 1080×1440 take about 2 s
   each, 2 hours, and background commands are stopped at 2 hours. Push the studio to the user's GitHub repo and render on
-  their RTX 5070 with `--gl=angle`; keep cloud renders to stills and storyboards (or run them with `setsid nohup`).
+  their RTX 5070 with `--gl=angle --scale=1.5` (without `--scale` the video comes out 720×960); keep cloud renders to stills and storyboards (or run them with `setsid nohup`).
 
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
