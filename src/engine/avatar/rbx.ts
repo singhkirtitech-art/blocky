@@ -93,10 +93,225 @@ const printShape = (g: CanvasRenderingContext2D, kind: string, cx: number, cy: n
   g.restore();
 };
 
+// ------------------------------------------------------------------------------------------------ night and winter clothes
+/** how far down the leg each long garment reaches (0..1 of the leg, from the hip) */
+const LONG: Record<string, number> = { nightgown: 0.86, robe: 0.52, coat: 0.58 };
+const NIGHT = new Set(["pyjama", "pyjamaCheck", "nightgown", "robe", "coat"]);
+const isPj = (k: string) => k === "pyjama" || k === "pyjamaCheck";
+const accOf = (d: RbxDef, kind: string) => (d.acc ?? []).find((a) => a.kind === kind);
+/** the second colour of a night garment when the cast leaves it out */
+const second = (kind: string, c: string) => kind === "pyjama" ? "#f4f1ea" : kind === "pyjamaCheck" ? shadeOf(c, 0.55) : kind === "nightgown" ? "#e8789a" : shadeOf(c, 0.55);
+/** a cloth pattern over a rectangle, sized in studs (ppu = pixels per stud) so it matches from face to face */
+const pattern = (g: CanvasRenderingContext2D, kind: string, x: number, y: number, w: number, h: number, c1: string, c2: string, ppu: number) => {
+  g.fillStyle = c1; g.fillRect(x, y, w, h);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  if (kind === "pyjama") { // a broad stripe and a pinstripe
+    const per = 0.34 * ppu;
+    for (let i = x - per; i < x + w + per; i += per) { g.fillStyle = c2; g.fillRect(i, y, per * 0.36, h); g.globalAlpha = 0.8; g.fillRect(i + per * 0.6, y, per * 0.07, h); g.globalAlpha = 1; }
+  } else if (kind === "pyjamaCheck") { // soft bands both ways, darker where they cross, a thin line in each
+    const per = 0.38 * ppu; g.fillStyle = c2; g.globalAlpha = 0.5;
+    for (let i = x - per; i < x + w + per; i += per) g.fillRect(i, y, per * 0.48, h);
+    for (let j = y - per; j < y + h + per; j += per) g.fillRect(x, j, w, per * 0.48);
+    g.globalAlpha = 0.3; g.fillStyle = lighten(c1, 0.7);
+    for (let i = x - per; i < x + w + per; i += per) g.fillRect(i + per * 0.74, y, per * 0.04, h);
+    for (let j = y - per; j < y + h + per; j += per) g.fillRect(x, j + per * 0.74, w, per * 0.04);
+  } else if (kind === "nightgown") { // tiny sprigs in a half-drop
+    const per = 0.3 * ppu; let row = 0;
+    for (let j = y - per; j < y + h + per; j += per * 0.8, row++) for (let i = x - per + (row % 2) * per * 0.5; i < x + w + per; i += per) {
+      g.fillStyle = "rgba(70,130,70,0.6)"; g.beginPath(); g.ellipse(i + per * 0.1, j + per * 0.09, per * 0.08, per * 0.035, 0.6, 0, 7); g.fill();
+      g.fillStyle = c2; g.beginPath(); g.arc(i, j, per * 0.08, 0, 7); g.fill();
+    }
+  } else { // robe (soft brushed cloth) and coat (wool with a fleck)
+    g.translate(x, y);
+    noise(g, w, h, kind === "coat" ? 31 : 37, Math.round((w * h) / (kind === "coat" ? 90 : 160)), kind === "coat" ? 0.08 : 0.05, kind === "coat" ? 2 : 5, kind === "coat" ? 0.5 : 1.57);
+  }
+  g.restore();
+};
+/** scallops along a line (a frill or lace edge) */
+const scallops = (g: CanvasRenderingContext2D, x0: number, x1: number, y: number, r: number, color: string) => {
+  g.fillStyle = color;
+  for (let x = x0 + r; x < x1 + r; x += r * 2) { g.beginPath(); g.arc(x, y, r, 0, Math.PI); g.fill(); }
+  g.fillStyle = "rgba(0,0,0,0.25)"; for (let x = x0 + r; x < x1 + r; x += r * 2) { g.beginPath(); g.arc(x, y + r * 0.45, r * 0.18, 0, 7); g.fill(); }
+};
+const button = (g: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) => {
+  g.fillStyle = "rgba(0,0,0,0.35)"; g.beginPath(); g.arc(x + r * 0.15, y + r * 0.2, r, 0, 7); g.fill();
+  g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.arc(x - r * 0.3, y - r * 0.3, r * 0.35, 0, 7); g.fill();
+  g.fillStyle = "rgba(0,0,0,0.45)"; for (const [dx, dy] of [[-0.3, -0.3], [0.3, -0.3], [-0.3, 0.3], [0.3, 0.3]]) { g.beginPath(); g.arc(x + dx * r, y + dy * r, r * 0.12, 0, 7); g.fill(); }
+};
+const poly = (g: CanvasRenderingContext2D, pts: [number, number][], fill?: string, stroke?: string, lw = 3) => {
+  g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); }
+};
+/** knitted wool: rows of small v stitches over a colour, for mittens and hats */
+const knit = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string, step: number) => {
+  g.fillStyle = color; g.fillRect(x, y, w, h);
+  g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip();
+  g.strokeStyle = "rgba(0,0,0,0.16)"; g.lineWidth = Math.max(1, step * 0.18);
+  for (let j = y; j < y + h; j += step * 0.7) for (let i = x; i < x + w; i += step) { g.beginPath(); g.moveTo(i, j); g.lineTo(i + step * 0.5, j + step * 0.5); g.lineTo(i + step, j); g.stroke(); }
+  g.restore();
+};
+
+/** the front of a night garment, over its pattern (the generic creases follow) */
+const nightFront = (g: CanvasRenderingContext2D, d: RbxDef, S: number) => {
+  const s = d.shirt, c2 = s.color2 ?? second(s.kind, s.color), p = d.pants, X = (u: number) => u * S;
+  const under = () => { if (isPj(p.kind)) pattern(g, p.kind, 0, 0, S, S, p.color, p.color2 ?? second(p.kind, p.color), S / 2); else { g.fillStyle = shadeOf(s.color, 0.32); g.fillRect(0, 0, S, S); } };
+  if (isPj(s.kind)) { // open neck, a notched collar lying flat with piping, buttons down the placket, a breast pocket
+    const pipe = s.printColor ?? shadeOf(c2, 0.62);
+    poly(g, [[X(0.38), 0], [X(0.62), 0], [X(0.5), X(0.18)]], shadeOf(s.color, 0.35));
+    for (const m of [1, -1]) {
+      const fx = (u: number) => X(0.5 + m * (u - 0.5));
+      const pts: [number, number][] = [[fx(0.5), X(0.18)], [fx(0.38), 0], [fx(0.2), 0], [fx(0.29), X(0.2)], [fx(0.44), X(0.26)]];
+      g.save(); poly(g, pts); g.clip(); pattern(g, s.kind, 0, 0, S, S, s.color, c2, S / 2); g.restore();
+      poly(g, pts, undefined, pipe, X(0.012));
+      fold(g, [[fx(0.29), X(0.22)], [fx(0.44), X(0.28)]], 7, 0.35, 0.05);
+    }
+    g.fillStyle = "rgba(0,0,0,0.38)"; g.fillRect(X(0.5) - 2, X(0.2), 4, S);
+    g.fillStyle = pipe; g.fillRect(X(0.5) + 3, X(0.24), X(0.01), S);
+    for (const v of [0.34, 0.5, 0.66, 0.82]) button(g, X(0.55), X(v), X(0.02), "#f2eee4");
+    g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 3; g.strokeRect(X(0.64), X(0.32), X(0.17), X(0.16));
+    g.fillStyle = pipe; g.fillRect(X(0.64), X(0.32), X(0.17), X(0.014));
+    g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, X(0.95), S, X(0.05)); // the top hangs loose over the trousers
+  } else if (s.kind === "nightgown") { // a pintucked yoke edged with lace, gathers below it, a ribbon bow at the neck
+    const lace = s.printColor ?? "#fbf8f2", yy = (t: number) => 2 * (1 - t) * t * X(0.46), yx = (t: number) => X((1 - t) * (1 - t) * 0.1 + 2 * (1 - t) * t * 0.5 + t * t * 0.9);
+    g.save(); g.beginPath(); g.moveTo(X(0.1), 0); g.quadraticCurveTo(X(0.5), X(0.92), X(0.9), 0); g.closePath(); g.fillStyle = lighten(s.color, 0.3); g.fill(); g.clip();
+    g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = 2; for (let x = X(0.16); x < X(0.86); x += X(0.035)) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, X(0.5)); g.stroke(); }
+    g.restore();
+    for (let i = 0; i <= 24; i++) { const t = i / 24, x = yx(t), y = yy(t); g.fillStyle = lace; g.beginPath(); g.arc(x, y + X(0.015), X(0.024), 0, 7); g.fill(); g.fillStyle = "rgba(0,0,0,0.18)"; g.beginPath(); g.arc(x, y + X(0.022), X(0.006), 0, 7); g.fill(); }
+    for (const t of [0.2, 0.32, 0.44, 0.56, 0.68, 0.8]) fold(g, [[yx(t), yy(t) + X(0.04)], [yx(t) + (t - 0.5) * X(0.16), S]], 6, 0.16);
+    g.fillStyle = shadeOf(s.color, 0.45); g.beginPath(); g.ellipse(X(0.5), 0, X(0.15), X(0.07), 0, 0, Math.PI); g.fill();
+    for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; g.fillStyle = lace; g.beginPath(); g.arc(X(0.5) + Math.cos(a) * X(0.165), Math.sin(a) * X(0.085), X(0.02), 0, 7); g.fill(); }
+    const bow = s.color2 ?? "#e8789a"; g.fillStyle = bow;
+    for (const m of [-1, 1]) { g.beginPath(); g.ellipse(X(0.5) + m * X(0.045), X(0.12), X(0.045), X(0.025), m * 0.3, 0, 7); g.fill(); g.beginPath(); g.moveTo(X(0.5), X(0.12)); g.lineTo(X(0.5) + m * X(0.05), X(0.22)); g.lineTo(X(0.5) + m * X(0.025), X(0.225)); g.closePath(); g.fill(); }
+    g.fillStyle = shadeOf(bow, 0.7); g.beginPath(); g.arc(X(0.5), X(0.12), X(0.016), 0, 7); g.fill();
+    for (const v of [0.27, 0.33]) button(g, X(0.5), X(v), X(0.012), "#fbf6ee");
+  } else if (s.kind === "robe") { // a shawl collar crossing to a tied belt, pyjamas in the V, patch pockets
+    g.save(); poly(g, [[X(0.3), 0], [X(0.7), 0], [X(0.5), X(0.6)]]); g.clip(); under();
+    if (isPj(p.kind)) poly(g, [[X(0.43), 0], [X(0.57), 0], [X(0.5), X(0.1)]], shadeOf(p.color, 0.35));
+    g.restore();
+    const lap = (pts: [number, number][]) => { poly(g, pts.map(([u, v]) => [X(u), X(v)] as [number, number]), c2); fold(g, pts.slice(0, 2).map(([u, v]) => [X(u), X(v)] as [number, number]), 6, 0.2, 0.2); };
+    lap([[0.2, 0], [0.32, 0], [0.53, 0.6], [0.43, 0.6]]);
+    fold(g, [[X(0.66), X(0.02)], [X(0.5), X(0.6)]], 10, 0.45, 0.05);
+    lap([[0.68, 0], [0.8, 0], [0.56, 0.62], [0.45, 0.62]]);
+    poly(g, [[X(0.42), X(0.68)], [X(0.5), X(0.68)], [X(0.45), S], [X(0.36), S]], c2);
+    fold(g, [[X(0.36), X(0.7)], [X(0.33), S]], 8, 0.35);
+    for (const u of [0.05, 0.71]) { g.fillStyle = shadeOf(s.color, 0.94); g.fillRect(X(u), X(0.74), X(0.22), X(0.18)); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 3; g.strokeRect(X(u), X(0.74), X(0.22), X(0.18)); g.fillStyle = c2; g.fillRect(X(u), X(0.74), X(0.22), X(0.03)); }
+    g.fillStyle = c2; g.fillRect(0, X(0.6), S, X(0.08)); fold(g, [[0, X(0.6)], [S, X(0.6)]], 6, 0.3); fold(g, [[0, X(0.69)], [S, X(0.69)]], 6, 0.3);
+    for (const t of [[[0.24, 0.66], [0.3, 0.66], [0.28, 0.96], [0.21, 0.95]], [[0.29, 0.66], [0.35, 0.66], [0.39, 0.89], [0.33, 0.9]]] as [number, number][][]) {
+      poly(g, t.map(([u, v]) => [X(u), X(v)] as [number, number]), c2, "rgba(0,0,0,0.3)", 2);
+      g.fillStyle = shadeOf(c2, 0.75); g.fillRect(X(t[3][0]), X(t[3][1] - 0.03), X(t[2][0] - t[3][0]), X(0.03));
+    }
+    g.fillStyle = shadeOf(c2, 0.85); g.beginPath(); g.ellipse(X(0.29), X(0.64), X(0.06), X(0.05), 0, 0, 7); g.fill(); fold(g, [[X(0.25), X(0.66)], [X(0.33), X(0.66)]], 5, 0.3);
+  } else if (s.kind === "coat") { // a collar and notched lapels, double-breasted with two rows of buttons, flapped pockets
+    const lapel = shadeOf(s.color, 0.9), btn = s.printColor ?? shadeOf(s.color, 0.3);
+    g.save(); poly(g, [[X(0.36), 0], [X(0.64), 0], [X(0.5), X(0.3)]]); g.clip(); under(); g.restore();
+    g.fillStyle = c2; g.fillRect(X(0.22), 0, X(0.56), X(0.05));
+    for (const m of [1, -1]) {
+      const fx = (u: number) => X(0.5 + m * (u - 0.5));
+      poly(g, [[fx(0.36), 0], [fx(0.5), X(0.32)], [fx(0.42), X(0.4)], [fx(0.25), X(0.16)], [fx(0.3), X(0.1)], [fx(0.22), X(0.04)], [fx(0.22), 0]], lapel, "rgba(0,0,0,0.35)", 3);
+      fold(g, [[fx(0.25), X(0.17)], [fx(0.42), X(0.41)]], 7, 0.35, 0.05);
+    }
+    g.fillStyle = "rgba(0,0,0,0.38)"; g.fillRect(X(0.66), X(0.38), X(0.012), S); fold(g, [[X(0.67), X(0.4)], [X(0.67), S]], 7, 0.25);
+    for (const v of [0.44, 0.6, 0.76]) for (const u of [0.38, 0.6]) button(g, X(u), X(v), X(0.03), btn);
+    for (const u of [0.08, 0.72]) { poly(g, [[X(u), X(0.8)], [X(u + 0.2), X(0.8)], [X(u + 0.2), X(0.86)], [X(u), X(0.86)]], shadeOf(s.color, 0.93), "rgba(0,0,0,0.35)", 3); fold(g, [[X(u), X(0.87)], [X(u + 0.2), X(0.87)]], 5, 0.3); }
+  }
+};
+/** the back of a night garment */
+const nightBack = (g: CanvasRenderingContext2D, s: Shirt, S: number) => {
+  const c2 = s.color2 ?? second(s.kind, s.color), X = (u: number) => u * S;
+  if (isPj(s.kind)) { poly(g, [[X(0.22), 0], [X(0.78), 0], [X(0.74), X(0.06)], [X(0.26), X(0.06)]], shadeOf(s.color, 0.85), s.printColor ?? shadeOf(c2, 0.62), 4); g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, X(0.95), S, X(0.05)); }
+  if (s.kind === "nightgown") { g.fillStyle = lighten(s.color, 0.3); g.fillRect(0, 0, S, X(0.18)); scallops(g, 0, S, X(0.18), X(0.022), s.printColor ?? "#fbf8f2"); for (const u of [0.2, 0.4, 0.6, 0.8]) fold(g, [[X(u), X(0.22)], [X(u + (u - 0.5) * 0.1), S]], 6, 0.15); }
+  if (s.kind === "robe") {
+    poly(g, [[X(0.24), 0], [X(0.76), 0], [X(0.7), X(0.08)], [X(0.3), X(0.08)]], c2);
+    g.fillStyle = c2; g.fillRect(0, X(0.6), S, X(0.08)); fold(g, [[0, X(0.69)], [S, X(0.69)]], 6, 0.3);
+    for (const u of [0.15, 0.85]) { g.fillStyle = shadeOf(s.color, 0.85); g.fillRect(X(u - 0.02), X(0.585), X(0.04), X(0.11)); }
+    fold(g, [[X(0.5), X(0.7)], [X(0.5), S]], 9, 0.3);
+  }
+  if (s.kind === "coat") {
+    g.fillStyle = c2; g.fillRect(X(0.2), 0, X(0.6), X(0.07));
+    g.fillStyle = shadeOf(s.color, 0.88); g.fillRect(X(0.25), X(0.6), X(0.5), X(0.06)); g.strokeStyle = "rgba(0,0,0,0.3)"; g.lineWidth = 3; g.strokeRect(X(0.25), X(0.6), X(0.5), X(0.06));
+    for (const u of [0.28, 0.72]) button(g, X(u), X(0.63), X(0.018), shadeOf(s.color, 0.3));
+    fold(g, [[X(0.5), X(0.7)], [X(0.5), S]], 8, 0.3);
+  }
+};
+/** the cuff of a night garment's sleeve */
+const nightCuff = (g: CanvasRenderingContext2D, s: Shirt, W: number, H: number) => {
+  const c2 = s.color2 ?? second(s.kind, s.color);
+  if (isPj(s.kind)) { g.fillStyle = shadeOf(s.color, 0.85); g.fillRect(0, H * 0.88, W, H * 0.06); g.fillStyle = s.printColor ?? shadeOf(c2, 0.62); g.fillRect(0, H * 0.88, W, H * 0.012); fold(g, [[0, H * 0.87], [W, H * 0.87]], 5, 0.25); }
+  if (s.kind === "nightgown") { g.fillStyle = lighten(s.color, 0.25); g.fillRect(0, H * 0.86, W, H * 0.05); scallops(g, 0, W, H * 0.91, W * 0.06, s.printColor ?? "#fbf8f2"); fold(g, [[0, H * 0.855], [W, H * 0.855]], 5, 0.3); }
+  if (s.kind === "robe") { g.fillStyle = c2; g.fillRect(0, H * 0.78, W, H * 0.13); fold(g, [[0, H * 0.775], [W, H * 0.78]], 7, 0.4); g.fillStyle = "rgba(255,255,255,0.15)"; g.fillRect(0, H * 0.79, W, H * 0.015); }
+  if (s.kind === "coat") { g.fillStyle = shadeOf(s.color, 0.85); g.fillRect(0, H * 0.8, W, H * 0.1); g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, H * 0.8, W, H * 0.008); for (const u of [0.3, 0.6]) button(g, W * u, H * 0.85, W * 0.05, shadeOf(s.color, 0.3)); }
+};
+/** the leg textures also depend on a long garment over them and on boots or slippers (only then: keys stay as before) */
+const legExtra = (d: RbxDef) => {
+  const f = [accOf(d, "boots"), accOf(d, "slippers")].filter(Boolean);
+  return (LONG[d.shirt.kind] ? JSON.stringify(d.shirt) : "") + (f.length ? JSON.stringify(f) : "");
+};
+/** a long garment hanging over the leg (nightgown to the ankle, dressing gown and coat to the knee) */
+const longHem = (g: CanvasRenderingContext2D, d: RbxDef, skin: string, face: string, left: boolean, W: number, H: number) => {
+  const s = d.shirt, hem = LONG[s.kind], p = d.pants, c2 = s.color2 ?? second(s.kind, s.color);
+  if (s.kind === "nightgown" && !isPj(p.kind)) { g.fillStyle = skin; g.fillRect(0, H * hem, W, H * (0.88 - hem)); } // bare ankles
+  const gr = g.createLinearGradient(0, H * hem, 0, H * (hem + 0.07)); gr.addColorStop(0, "rgba(0,0,0,0.38)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr; g.fillRect(0, H * hem, W, H * 0.07);
+  shirtBase(g, s, 0, 0, W, H * hem, W);
+  g.save(); if (left) { g.translate(W, 0); g.scale(-1, 1); } // drawn for the right leg (its inner edge at x = W)
+  const parting = (from: number, to: number) => { // the front edges part toward the hem, showing what is under it
+    g.save(); poly(g, [[W, H * from], [W, H * hem], [W * to, H * hem]]); g.clip();
+    if (isPj(p.kind)) pattern(g, p.kind, 0, 0, W, H, p.color, p.color2 ?? second(p.kind, p.color), W); else { g.fillStyle = p.color; g.fillRect(0, 0, W, H); }
+    g.restore();
+  };
+  if (s.kind === "robe") {
+    if (face === "front") { parting(0.12, 0.7); g.strokeStyle = c2; g.lineWidth = W * 0.11; g.beginPath(); g.moveTo(W * 1.0, H * 0.1); g.lineTo(W * 0.67, H * hem); g.stroke(); fold(g, [[W * 0.9, H * 0.12], [W * 0.6, H * hem]], 6, 0.3); }
+    g.fillStyle = shadeOf(s.color, 0.8); g.fillRect(0, H * (hem - 0.025), W, H * 0.025);
+    fold(g, [[W * 0.3, 0], [W * 0.22, H * hem]], 7, 0.22); if (face !== "front") fold(g, [[W * 0.72, H * 0.05], [W * 0.78, H * hem]], 6, 0.2);
+  }
+  if (s.kind === "coat") {
+    if (face === "front") { parting(0.28, 0.84); g.fillStyle = "rgba(0,0,0,0.38)"; g.fillRect(W * 0.84, 0, W * 0.03, H * 0.3); fold(g, [[W * 0.86, 0], [W * 0.84, H * hem]], 6, 0.25); }
+    if (face === "back") { g.fillStyle = "rgba(0,0,0,0.38)"; g.fillRect(W * 0.95, H * 0.22, W * 0.03, H * (hem - 0.22)); fold(g, [[W * 0.92, H * 0.2], [W * 0.92, H * hem]], 6, 0.3); }
+    if (face === "outer") { g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(W * 0.48, 0, W * 0.04, H * hem); }
+    g.fillStyle = shadeOf(s.color, 0.8); g.fillRect(0, H * (hem - 0.02), W, H * 0.02);
+    stitch(g, [[0, H * (hem - 0.04)], [W, H * (hem - 0.04)]], "rgba(0,0,0,0.3)", 2);
+    fold(g, [[W * 0.25, H * 0.05], [W * 0.2, H * hem]], 7, 0.2);
+  }
+  if (s.kind === "nightgown") {
+    for (const u of [0.2, 0.5, 0.8]) fold(g, [[W * u, 0], [W * (u + 0.06), H * hem]], 6, 0.16);
+    g.fillStyle = lighten(s.color, 0.25); g.fillRect(0, H * (hem - 0.045), W, H * 0.045);
+    scallops(g, 0, W, H * hem, W * 0.06, s.printColor ?? "#fbf8f2");
+  }
+  g.restore();
+};
+/** boots (a fur cuff spilling over the top, laces, a tread sole) or slippers (felt, a fur trim, a pompom) */
+const footwear = (g: CanvasRenderingContext2D, a: NonNullable<RbxDef["acc"]>[number], face: string, W: number, H: number) => {
+  const boots = a.kind === "boots", c = a.color ?? (boots ? "#5a3a24" : "#7a2a3a"), fur = a.color2 ?? "#efe6d6";
+  const top = boots ? 0.66 : 0.885;
+  g.fillStyle = c; g.fillRect(0, H * top, W, H * (1 - top));
+  const sh = g.createLinearGradient(0, 0, W, 0); sh.addColorStop(0, "rgba(0,0,0,0.15)"); sh.addColorStop(0.45, "rgba(255,255,255,0.12)"); sh.addColorStop(1, "rgba(0,0,0,0.15)");
+  g.fillStyle = sh; g.fillRect(0, H * top, W, H * (1 - top));
+  if (!boots) { g.save(); g.translate(0, H * top); noise(g, W, H * (1 - top), 51, 120, 0.06, 3, 0.3); g.restore(); }
+  if (boots) {
+    fold(g, [[W * 0.1, H * 0.85], [W * 0.9, H * 0.87]], 5, 0.3); fold(g, [[W * 0.2, H * 0.78], [W * 0.7, H * 0.8]], 4, 0.2);
+    if (face === "front") {
+      g.strokeStyle = shadeOf(c, 0.4); g.lineWidth = 3;
+      for (let v = 0.73; v < 0.9; v += 0.04) { g.beginPath(); g.moveTo(W * 0.35, H * v); g.lineTo(W * 0.65, H * (v + 0.03)); g.moveTo(W * 0.65, H * v); g.lineTo(W * 0.35, H * (v + 0.03)); g.stroke(); }
+      g.fillStyle = shadeOf(c, 0.75); g.fillRect(0, H * 0.925, W, H * 0.03);
+    }
+  }
+  // the fur cuff or trim, fluffy along its edge
+  const f0 = boots ? top - 0.035 : top - 0.012, fh = boots ? 0.07 : 0.03;
+  g.fillStyle = fur; g.fillRect(0, H * f0, W, H * fh);
+  for (let i = 0; i <= 8; i++) { g.beginPath(); g.arc(W * (i / 8), H * (f0 + fh), W * (boots ? 0.06 : 0.04), 0, 7); g.fill(); }
+  g.save(); g.translate(0, H * f0); noise(g, W, H * fh, 53, 60, 0.1, 3, 1.57); g.restore();
+  if (!boots && face === "front") { g.fillStyle = fur; g.beginPath(); g.arc(W * 0.5, H * 0.925, W * 0.09, 0, 7); g.fill(); g.fillStyle = "rgba(0,0,0,0.15)"; g.beginPath(); g.arc(W * 0.53, H * 0.935, W * 0.05, 0, 7); g.fill(); }
+  g.fillStyle = boots ? "#2a2420" : "#3a2a20"; g.fillRect(0, H * (boots ? 0.955 : 0.97), W, H * (boots ? 0.045 : 0.03));
+  if (boots) { g.fillStyle = "rgba(255,255,255,0.12)"; for (let i = 0; i < 6; i++) g.fillRect(W * (0.05 + i * 0.17), H * 0.975, W * 0.08, H * 0.01); }
+};
+
 // ------------------------------------------------------------------------------------------------ shirts
 type Shirt = RbxDef["shirt"];
-const shirtBase = (g: CanvasRenderingContext2D, s: Shirt, x: number, y: number, w: number, h: number) => {
+const shirtBase = (g: CanvasRenderingContext2D, s: Shirt, x: number, y: number, w: number, h: number, ppu = w / 2) => {
   if (s.kind === "flannel") plaid(g, x, y, w, h, s.color, s.color2 ?? shadeOf(s.color, 0.35), w * 0.16);
+  else if (NIGHT.has(s.kind)) pattern(g, s.kind, x, y, w, h, s.color, s.color2 ?? second(s.kind, s.color), ppu);
   else { g.fillStyle = s.color; g.fillRect(x, y, w, h); }
   if (s.kind === "sweater" || s.kind === "cardigan") { // knit: rows of small v marks
     g.strokeStyle = "rgba(0,0,0,0.12)"; g.lineWidth = Math.max(1, w * 0.006);
@@ -154,6 +369,7 @@ export const rbxTorsoFront = (d: RbxDef) => tex("rtf" + JSON.stringify(d.shirt) 
     if (s.print && s.print !== "none") printShape(g, s.print, 0.5 * S, 0.47 * S, 0.1 * S, s.printColor ?? "#ffffff");
     ribs(g, 0, 0.9 * S, S, 0.1 * S, shadeOf(s.color, 0.85), 0.018 * S);
   }
+  if (NIGHT.has(s.kind)) nightFront(g, d, S);
   // creases from the armpits and at the waist, like the printed shading on Roblox shirts
   fold(g, [[0.02 * S, 0.12 * S], [0.2 * S, 0.3 * S], [0.3 * S, 0.36 * S]], 9, 0.28);
   fold(g, [[0.98 * S, 0.12 * S], [0.8 * S, 0.3 * S], [0.7 * S, 0.36 * S]], 9, 0.28);
@@ -175,24 +391,27 @@ export const rbxTorsoBack = (d: RbxDef) => tex("rtb" + JSON.stringify(d.shirt), 
     ribs(g, 0, 0.9 * S, S, 0.1 * S, shadeOf(s.color, 0.92), 0.02 * S);
   } else if (s.kind === "jacket" || s.kind === "sweater") ribs(g, 0, 0.9 * S, S, 0.1 * S, s.kind === "jacket" ? (s.color2 ?? "#222226") : shadeOf(s.color, 0.85), 0.02 * S);
   else { fold(g, [[0.1 * S, 0.12 * S], [0.5 * S, 0.18 * S], [0.9 * S, 0.12 * S]], 8, 0.18); }
+  if (NIGHT.has(s.kind)) nightBack(g, s, S);
   fold(g, [[0.35 * S, 0.6 * S], [0.42 * S, 0.85 * S]], 7, 0.18); fold(g, [[0.66 * S, 0.62 * S], [0.6 * S, 0.86 * S]], 7, 0.18);
   edges(g, S, S);
 });
 /** torso side, 1 wide x 2 tall */
 export const rbxTorsoSide = (d: RbxDef) => tex("rts" + JSON.stringify(d.shirt), 256, 512, (g, W, H) => {
   const s = d.shirt;
-  shirtBase(g, s, 0, 0, W, H);
+  shirtBase(g, s, 0, 0, W, H, W);
   g.fillStyle = "rgba(0,0,0,0.18)"; g.fillRect(W * 0.48, 0, W * 0.04, H); // side seam
+  if (s.kind === "robe") { g.fillStyle = s.color2 ?? second("robe", s.color); g.fillRect(0, H * 0.6, W, H * 0.08); fold(g, [[0, H * 0.69], [W, H * 0.69]], 6, 0.3); }
+  if (s.kind === "coat") { g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(W * 0.2, H * 0.74, W * 0.5, H * 0.012); g.fillStyle = shadeOf(s.color, 0.85); g.fillRect(W * 0.2, H * 0.7, W * 0.5, H * 0.04); }
   fold(g, [[W * 0.2, H * 0.1], [W * 0.35, H * 0.45]], 8, 0.22); fold(g, [[W * 0.75, H * 0.55], [W * 0.62, H * 0.85]], 8, 0.2);
   if (s.kind === "hoodie" || s.kind === "jacket" || s.kind === "sweater") ribs(g, 0, H * 0.9, W, H * 0.1, s.kind === "jacket" ? (s.color2 ?? "#222226") : shadeOf(s.color, 0.9), W * 0.04);
   edges(g, W, H, 0.18);
 });
 /** one arm, all four sides (1 wide x 2 tall, v = 0 at the shoulder) */
-export const rbxArm = (d: RbxDef, skin: string) => tex("rar" + JSON.stringify(d.shirt) + skin, 128, 256, (g, W, H) => {
+export const rbxArm = (d: RbxDef, skin: string) => tex("rar" + JSON.stringify(d.shirt) + skin + (accOf(d, "mittens") ? JSON.stringify(accOf(d, "mittens")) : ""), 128, 256, (g, W, H) => {
   const s = d.shirt, short = s.short ?? (s.kind === "tee" || s.kind === "blouse");
   g.fillStyle = skin; g.fillRect(0, 0, W, H);
   const sl = short ? 0.36 : 1;
-  shirtBase(g, s, 0, 0, W, H * sl);
+  shirtBase(g, s, 0, 0, W, H * sl, W);
   if (short) {
     g.fillStyle = shadeOf(s.color, 0.8); g.fillRect(0, H * (sl - 0.035), W, H * 0.035);
     const gr = g.createLinearGradient(0, H * sl, 0, H * (sl + 0.08)); gr.addColorStop(0, "rgba(0,0,0,0.3)"); gr.addColorStop(1, "rgba(0,0,0,0)");
@@ -203,8 +422,18 @@ export const rbxArm = (d: RbxDef, skin: string) => tex("rar" + JSON.stringify(d.
     fold(g, [[W * 0.2, H * 0.55], [W * 0.75, H * 0.58]], 6, 0.22);
     fold(g, [[W * 0.3, H * 0.08], [W * 0.45, H * 0.3]], 6, 0.18);
     const cuff = s.kind === "jacket" ? (s.color2 ?? "#222226") : s.kind === "flannel" ? null : shadeOf(s.color, 0.88);
-    if (cuff && s.kind !== "blouse") ribs(g, 0, H * 0.88, W, H * 0.12, cuff, W * 0.06);
+    if (NIGHT.has(s.kind)) nightCuff(g, s, W, H);
+    else if (cuff && s.kind !== "blouse") ribs(g, 0, H * 0.88, W, H * 0.12, cuff, W * 0.06);
     else { g.fillStyle = "rgba(0,0,0,0.22)"; g.fillRect(0, H * 0.9, W, H * 0.02); }
+  }
+  const mit = accOf(d, "mittens");
+  if (mit) { // knitted mittens over the hands, a ribbed cuff, a band of the second colour
+    const mc = mit.color ?? "#c8323a", m2 = mit.color2 ?? "#f2ead8";
+    knit(g, 0, H * 0.8, W, H * 0.2, mc, W * 0.1);
+    g.fillStyle = m2; g.fillRect(0, H * 0.9, W, H * 0.025);
+    for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(W * (0.1 + i * 0.2), H * 0.875, W * 0.025, 0, 7); g.fill(); }
+    ribs(g, 0, H * 0.78, W, H * 0.05, shadeOf(mc, 0.85), W * 0.06);
+    fold(g, [[W * 0.1, H * 0.96], [W * 0.9, H * 0.97]], 5, 0.2);
   }
   const gr = g.createLinearGradient(0, 0, 0, H * 0.1); gr.addColorStop(0, "rgba(0,0,0,0.25)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, W, H * 0.1);
   edges(g, W, H, 0.16, 0, 0.1);
@@ -213,13 +442,14 @@ export const rbxArm = (d: RbxDef, skin: string) => tex("rar" + JSON.stringify(d.
 // ------------------------------------------------------------------------------------------------ pants
 /** one leg face. face: "front" | "back" | "outer" | "inner"; mirrored for the left leg */
 export const rbxLeg = (d: RbxDef, skin: string, face: "front" | "back" | "outer" | "inner", left: boolean) =>
-  tex("rlg" + JSON.stringify(d.pants) + (d.shoes ?? "") + skin + face + left, 128, 256, (g, W, H) => {
+  tex("rlg" + JSON.stringify(d.pants) + (d.shoes ?? "") + skin + face + left + legExtra(d), 128, 256, (g, W, H) => {
     const p = d.pants, shoe = d.shoes ?? "#f2f2f2";
     const len = p.kind === "shorts" ? 0.45 : p.kind === "skirt" ? 0.5 : 0.88;
     g.fillStyle = p.kind === "skirt" ? (p.color2 ?? skin) : skin; g.fillRect(0, 0, W, H);
     g.fillStyle = p.color; g.fillRect(0, 0, W, H * len);
     if (p.kind === "jeans") { noise(g, W, H * len, 11 + (left ? 1 : 0), 700, 0.07, 6, 1.1); }
     if (p.kind === "joggers" || p.kind === "slacks") noise(g, W, H * len, 21, 160, 0.03, 4, 1.57);
+    if (isPj(p.kind)) pattern(g, p.kind, 0, 0, W, H * len, p.color, p.color2 ?? second(p.kind, p.color), W);
     g.save(); if (left) { g.translate(W, 0); g.scale(-1, 1); } // details are drawn for the right leg; the left mirrors
     const thread = p.kind === "jeans" ? "#d9a44a" : "rgba(0,0,0,0.3)";
     if (face === "front" && (p.kind === "jeans" || p.kind === "cargo" || p.kind === "slacks" || p.kind === "shorts")) {
@@ -234,17 +464,27 @@ export const rbxLeg = (d: RbxDef, skin: string, face: "front" | "back" | "outer"
       if (p.kind === "cargo") { g.fillStyle = shadeOf(p.color, 0.85); g.fillRect(W * 0.18, H * 0.36, W * 0.64, H * 0.2); g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 3; g.strokeRect(W * 0.18, H * 0.36, W * 0.64, H * 0.2); g.fillRect(W * 0.18, H * 0.36, W * 0.64, H * 0.05); }
       if (p.kind === "joggers" && p.color2) { g.fillStyle = p.color2; g.fillRect(W * 0.42, 0, W * 0.16, H * len); }
     }
+    if (isPj(p.kind) && face === "front") { // the waist cord tied in a bow at the middle
+      g.strokeStyle = lighten(p.color2 ?? second(p.kind, p.color), 0.3); g.lineWidth = 3;
+      g.beginPath(); g.ellipse(W * 0.9, H * 0.05, W * 0.08, H * 0.018, -0.4, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(W * 0.95, H * 0.05); g.quadraticCurveTo(W * 0.85, H * 0.1, W * 0.88, H * 0.16); g.stroke();
+    }
     g.restore();
     if (p.kind !== "skirt" && p.kind !== "shorts") { // knee creases and the bunching above the shoe
       fold(g, [[W * 0.1, H * 0.5], [W * 0.5, H * 0.53], [W * 0.9, H * 0.5]], 6, 0.24);
       fold(g, [[W * 0.15, H * 0.8], [W * 0.6, H * 0.83]], 6, 0.22); fold(g, [[W * 0.4, H * 0.72], [W * 0.85, H * 0.76]], 5, 0.18);
     }
     if (p.kind === "joggers") ribs(g, 0, H * 0.8, W, H * 0.08, shadeOf(p.color, 0.85), W * 0.06);
+    if (isPj(p.kind)) { g.fillStyle = shadeOf(p.color, 0.6); g.fillRect(0, H * 0.84, W, H * 0.012); g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, H * 0.875, W, H * 0.006); }
+    if (LONG[d.shirt.kind]) longHem(g, d, skin, face, left, W, H);
     if (p.kind === "skirt") { // a flared skirt edge with pleats
       g.fillStyle = shadeOf(p.color, 0.8); for (let i = 0; i < 4; i++) g.fillRect(W * (0.12 + i * 0.25), H * 0.05, W * 0.03, H * 0.43);
       g.fillStyle = "rgba(0,0,0,0.3)"; g.fillRect(0, H * 0.48, W, H * 0.02);
     }
     if (p.kind === "shorts") { g.fillStyle = shadeOf(p.color, 0.75); g.fillRect(0, H * 0.42, W, H * 0.03); const gr = g.createLinearGradient(0, H * 0.45, 0, H * 0.52); gr.addColorStop(0, "rgba(0,0,0,0.28)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, H * 0.45, W, H * 0.07); }
+    const foot = accOf(d, "boots") ?? accOf(d, "slippers");
+    if (foot) footwear(g, foot, face, W, H);
+    else {
     // sneaker: upper, laces on the front, a white sole
     g.fillStyle = shoe; g.fillRect(0, H * 0.88, W, H * 0.12);
     g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, H * 0.88, W, H * 0.012);
@@ -252,6 +492,7 @@ export const rbxLeg = (d: RbxDef, skin: string, face: "front" | "back" | "outer"
     if (face === "outer") { g.fillStyle = shoe === "#f2f2f2" ? "#2a2a2e" : "#f4f4f4"; g.beginPath(); g.moveTo(W * 0.2, H * 0.95); g.quadraticCurveTo(W * 0.5, H * 0.89, W * 0.85, H * 0.91); g.lineTo(W * 0.85, H * 0.93); g.quadraticCurveTo(W * 0.5, H * 0.92, W * 0.2, H * 0.965); g.fill(); }
     g.fillStyle = "#f6f6f4"; g.fillRect(0, H * 0.955, W, H * 0.045);
     g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, H * 0.955, W, H * 0.006);
+    }
     edges(g, W, H, 0.16, 0.15, 0.05);
   });
 
@@ -492,6 +733,30 @@ export const buildRbxHair = (h: RbxDef["hair"]) => {
 };
 
 // ------------------------------------------------------------------------------------------------ accessories
+/** a pompom or a muff: a sphere with its surface tufted */
+const fluffBall = (r: number, seed: number) => {
+  const geo = new THREE.SphereGeometry(r, 20, 14), pos = geo.getAttribute("position") as THREE.BufferAttribute, v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n = Math.sin(v.x * 61 + seed) * Math.sin(v.y * 53 + seed * 2.1) * Math.sin(v.z * 47 + seed * 3.3) + 0.5 * Math.sin(v.x * 23 - v.z * 31 + seed);
+    v.multiplyScalar(1 + 0.09 * n); pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+};
+/** stocking-cap stripes along a lathe's v (bottom to top), knitted */
+const capStripes = (c: string, b: string) => tex("capStripes" + c + b, 128, 512, (g, W, H) => {
+  for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? b : c; g.fillRect(0, (i * H) / 8, W, H / 8); }
+  g.strokeStyle = "rgba(0,0,0,0.14)"; g.lineWidth = 2;
+  for (let j = 0; j < H; j += 10) for (let i = 0; i < W; i += 14) { g.beginPath(); g.moveTo(i, j); g.lineTo(i + 7, j + 7); g.lineTo(i + 14, j); g.stroke(); }
+});
+/** a knitted hat: ribbed turn-up at the bottom (v = 0), knit stitches above, two stripes of the second colour */
+const knitTex = (c: string, b: string, stripes: boolean) => tex("knitHat" + c + b + stripes, 256, 256, (g, W, H) => {
+  knit(g, 0, 0, W, H, c, 12);
+  if (stripes) { g.fillStyle = b; g.fillRect(0, H * 0.48, W, H * 0.06); g.fillRect(0, H * 0.6, W, H * 0.06); }
+  ribs(g, 0, H * 0.72, W, H * 0.28, shadeOf(c, 0.92), 10);
+  g.fillStyle = "rgba(0,0,0,0.2)"; g.fillRect(0, H * 0.72, W, 3);
+});
 /** returns the object and which joint it hangs on ("head" = head space, "lean" = body space) */
 export const buildRbxAccessory = (a: NonNullable<RbxDef["acc"]>[number], hairStyle: string) => {
   const c1 = a.color ?? "#1c1c20", c2 = a.color2 ?? "#d8263a";
@@ -555,6 +820,61 @@ export const buildRbxAccessory = (a: NonNullable<RbxDef["acc"]>[number], hairSty
       add(new THREE.TorusGeometry(0.64 + bulk * 0.6, 0.025, 6, 28, Math.PI), band, [0, 1.0 + bulk * 0.5, 0], [0, 0, 0], [1, 0.75, 1]);
       break;
     }
+    case "nightcap": { // a long striped stocking cap flopping over to one side, a turned-up band, a bobble on the tip
+      const c = a.color ?? "#3a5a9a", b = a.color2 ?? "#f2ead8", R0 = 0.7 + bulk * 0.85, Hh = 1.75, n = 24, pts: THREE.Vector2[] = [];
+      for (let i = 0; i <= n; i++) { const t = i / n; pts.push(new THREE.Vector2(Math.max(0.025, R0 * Math.pow(1 - t, 0.8)), t * Hh)); }
+      const geo = new THREE.LatheGeometry(pts, 28), pos = geo.getAttribute("position") as THREE.BufferAttribute, v = new THREE.Vector3();
+      const bend = (q: THREE.Vector3) => { const t = q.y / Hh; q.x += 1.0 * t ** 2.2; q.y *= 1 - 0.45 * t * t; q.z -= 0.3 * t * t; return q; };
+      for (let i = 0; i < pos.count; i++) { bend(v.fromBufferAttribute(pos, i)); pos.setXYZ(i, v.x, v.y, v.z); }
+      geo.computeVertexNormals();
+      const rot = new THREE.Euler(-0.12, 0, 0.06), off = new THREE.Vector3(0, 0.93, 0);
+      add(geo, new THREE.MeshStandardMaterial({ map: capStripes(c, b), roughness: 0.92 }), [off.x, off.y, off.z], [rot.x, rot.y, rot.z]);
+      add(new THREE.TorusGeometry(R0 + 0.01, 0.09, 8, 30), new THREE.MeshStandardMaterial({ map: knitTex(b, b, false), roughness: 0.95 }), [0, 0.97, 0], [Math.PI / 2 - 0.12, 0, 0.06]);
+      const tip = bend(new THREE.Vector3(0, Hh, 0)).applyEuler(rot).add(off);
+      add(fluffBall(0.16, 3), new THREE.MeshStandardMaterial({ color: b, roughness: 1 }), [tip.x + 0.04, tip.y - 0.06, tip.z]);
+      break;
+    }
+    case "earmuffs": { // a thin band over the head, two fluffy muffs over the ears
+      const R = 0.7 + bulk, band = new THREE.MeshStandardMaterial({ color: a.color2 ?? "#d8d4dc", roughness: 0.3, metalness: 0.35 });
+      add(new THREE.TorusGeometry(R, 0.04, 8, 30, Math.PI), band, [0, 0.6, -0.02], [-0.12, 0, 0]);
+      const fm = new THREE.MeshStandardMaterial({ color: a.color ?? "#e88aa8", roughness: 1 });
+      for (const sx of [-1, 1]) { add(fluffBall(0.27, 5 + sx), fm, [sx * (R + 0.03), 0.58, -0.02], [0, 0, 0], [0.62, 1, 1]); add(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 18), band, [sx * (R + 0.12), 0.58, -0.02], [0, 0, Math.PI / 2]); }
+      break;
+    }
+    case "bobbleHat": { // a knitted hat with a deep ribbed turn-up, two stripes and a big pompom
+      const c = a.color ?? "#c8323a", b = a.color2 ?? "#f2ead8", R0 = 0.68 + bulk * 0.95;
+      const prof = ([[R0 + 0.05, 0.78], [R0 + 0.08, 0.82], [R0 + 0.08, 1.02], [R0 + 0.03, 1.06], [R0, 1.08], [R0 * 0.98, 1.22], [R0 * 0.9, 1.38], [R0 * 0.72, 1.52], [R0 * 0.4, 1.61], [0.001, 1.64]] as [number, number][]).map(([r0, y]) => new THREE.Vector2(r0, y - 0.8));
+      add(new THREE.LatheGeometry(prof, 36), new THREE.MeshStandardMaterial({ map: knitTex(c, b, true), roughness: 0.95 }), [0, 0.8, 0], [-0.08, 0, 0]);
+      add(fluffBall(0.23, 9), new THREE.MeshStandardMaterial({ color: b, roughness: 1 }), [0, 1.68, -0.08]);
+      break;
+    }
+    case "chain": { // the mayor's chain of office: gold links over the shoulders and down the front, square badges, a medallion
+      joint = "lean";
+      const gold = new THREE.MeshStandardMaterial({ color: a.color ?? "#e0b040", roughness: 0.28, metalness: 0.45, emissive: new THREE.Color(a.color ?? "#e0b040").multiplyScalar(0.12) });
+      const enamel = new THREE.MeshStandardMaterial({ color: a.color2 ?? "#1e3a8a", roughness: 0.25 });
+      const P = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+      const curve = new THREE.CatmullRomCurve3([P(0, 3.92, -0.54), P(-0.62, 3.92, -0.53), P(-0.8, 4.05, -0.15), P(-0.74, 4.05, 0.35), P(-0.64, 3.76, 0.54), P(-0.42, 3.26, 0.56), P(0, 2.96, 0.57),
+        P(0.42, 3.26, 0.56), P(0.64, 3.76, 0.54), P(0.74, 4.05, 0.35), P(0.8, 4.05, -0.15), P(0.62, 3.92, -0.53)], true, "centripetal");
+      const N = 84, X1 = new THREE.Vector3(1, 0, 0);
+      for (let i = 0; i < N; i++) {
+        const t = i / N, q = curve.getPointAt(t), tan = curve.getTangentAt(t);
+        const m = i % 7 === 3 ? new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.13, 0.13), gold) : new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.015, 5, 10), gold);
+        m.position.copy(q); m.quaternion.setFromUnitVectors(X1, tan);
+        if (i % 7 === 3) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.08, 0.08), enamel); m.add(e); } else m.rotateX((i % 2) * Math.PI / 2);
+        g.add(m);
+      }
+      const md = new THREE.Group(); md.position.set(0, 2.64, 0.6); g.add(md);
+      const part = (geo: THREE.BufferGeometry, mm: THREE.Material, p: [number, number, number], r: [number, number, number] = [Math.PI / 2, 0, 0]) => { const x = new THREE.Mesh(geo, mm); x.position.set(...p); x.rotation.set(...r); md.add(x); };
+      part(new THREE.TorusGeometry(0.06, 0.018, 6, 12), gold, [0, 0.3, -0.02], [0, 0, 0]);
+      part(new THREE.CylinderGeometry(0.25, 0.25, 0.05, 28), gold, [0, 0, 0]);
+      part(new THREE.CylinderGeometry(0.17, 0.17, 0.02, 24), enamel, [0, 0, 0.03]);
+      part(new THREE.TorusGeometry(0.25, 0.03, 6, 28), gold, [0, 0, 0.01], [0, 0, 0]);
+      for (let i = 0; i < 12; i++) { const ang = (i / 12) * Math.PI * 2; part(new THREE.SphereGeometry(0.025, 6, 5), gold, [Math.cos(ang) * 0.21, Math.sin(ang) * 0.21, 0.04], [0, 0, 0]); }
+      part(new THREE.BoxGeometry(0.05, 0.2, 0.03), gold, [0, 0, 0.05], [0, 0, 0]); part(new THREE.BoxGeometry(0.16, 0.05, 0.03), gold, [0, 0.03, 0.05], [0, 0, 0]);
+      g.traverse((o) => { o.castShadow = true; });
+      break;
+    }
+    case "mittens": case "slippers": case "boots": break; // drawn on the arm and leg textures
   }
   if (joint === "head") g.traverse((o) => (o.castShadow = false)); // keep the face free of hard shadows
   return { object: g, joint };

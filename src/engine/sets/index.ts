@@ -7,6 +7,7 @@ import aerialDefaults from "../../../params/aerial_defaults.json";
 import { buildAerialKingdoms, type AerialParams } from "./aerialKingdoms";
 import { buildTownStreet, FIRE_STREET, WATER_STREET, type TownStreetParams } from "./townStreet";
 import { vfx, type Vfx } from "../vfx";
+import { buildChapelHill, buildMountain, type ChapelHillParams, type MountainParams } from "./winterHill";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
@@ -28,18 +29,23 @@ sets.add("aerialKingdoms", (scene, p) => buildAerialKingdoms(scene, { ...(aerial
 
 const street = (base: TownStreetParams): SetBuilder => (scene, p, seed) => {
   // extras: "windows" = candle-lit panes that can go out and relight (WindowFx), "tower" = the bell tower, "hills" = z of dark hills
-  const q = p as Partial<TownStreetParams> & { flames?: boolean; windows?: WindowFx; tower?: Partial<TowerParams>; hills?: number; hillColor?: string };
+  const q = p as Partial<TownStreetParams> & { flames?: boolean; windows?: WindowFx; tower?: Partial<TowerParams>; hills?: number; hillColor?: string;
+    hill?: ChapelHillParams | true; mountain?: MountainParams | true };
   const params: TownStreetParams = {
     seed: q.seed ?? base.seed, ground: { ...base.ground, ...q.ground }, houses: { ...base.houses, ...q.houses, ...(q.windows ? { panes: true } : {}) },
     kerb: q.kerb === null ? null : base.kerb ? { ...base.kerb, ...q.kerb } : q.kerb ?? null,
     bowls: q.bowls === null ? null : base.bowls ? { ...base.bowls, ...q.bowls } : q.bowls ?? null,
     ...(q.dress ? { dress: q.dress } : {}),
+    ...(q.snow ? { snow: q.snow } : {}),
   };
   const { bowlSpots, panes } = buildTownStreet(scene, params);
   const extra: Vfx[] = [];
   if (q.windows) extra.push(windowLights(scene, panes, q.windows, seed + 3));
   if (q.tower) extra.push(...buildTower(scene, { ...TOWER_DEFAULTS, ...q.tower }, seed + 5));
   if (q.hills !== undefined) buildHills(scene, q.hills, q.hillColor);
+  // Don't Answer The Midnight Knock: the chapel hill at the +z end of the street, the snowy mountain at the -z end
+  if (q.hill) extra.push(...buildChapelHill(scene, q.hill, seed + 7));
+  if (q.mountain) extra.push(...buildMountain(scene, q.mountain, seed + 9));
   if (q.flames === false) return extra;
   return [...extra, ...bowlSpots.map((pos, i) => {
     const f = vfx.get("flame")({ pos, size: 1.5 * (params.bowls?.scale ?? 1), light: i < 3 ? 9 : 0 }, seed + i * 17); // only the nearest bowls carry a light

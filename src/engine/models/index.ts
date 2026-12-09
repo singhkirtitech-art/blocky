@@ -7,4 +7,8 @@ import "./nature";     // vines, flowering plants
 import "./doors";      // street door, ice, frost
 import "./buildings";  // townhouses, street furniture
 import "./tower";      // bell tower pieces
+import "./winterProps"; // bathtub, quilt, radio, armchair, clocks, lamps, hammer, boards, nails, basin, bear
+import "./chapel";     // the chapel on the hill, snowy pines and rocks, the lychgate, dry-stone walls
+import "./frontDoor";  // the hero front door, doorstep props (soup, doormat, bread, bread bike)
+import "./townBus";    // the 1950s town bus (folding door, lit interior, driver's seat)
 export { models, type Built, type ModelBuilder } from "./registry";

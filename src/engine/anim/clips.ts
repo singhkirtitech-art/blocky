@@ -71,3 +71,27 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+// ---- Don't Answer The Midnight Knock
+// a fist knocking on a door: the (rigid) right arm raised above horizontal, chopping down to horizontal on each strike.
+// Strike frames (local): knock3 = "knock, knock, knock" at 8, 17, 26; knockGran = "knock-knock, knock" at 8, 13, 27.
+// Give the frontDoor effect the same frames (+ the clip's "at") as its knocks.
+const strikes = (fs: number[]) => {
+  const k: { f: number; v: number; ease?: "snap" | "smooth" | "sine" }[] = [{ f: 0, v: 0 }, { f: 4, v: 112, ease: "smooth" }];
+  for (const f of fs) k.push({ f: f - 2, v: 116, ease: "smooth" }, { f, v: 90, ease: "snap" }, { f: f + 2, v: 108, ease: "smooth" });
+  k.push({ f: fs[fs.length - 1] + 8, v: 100, ease: "smooth" });
+  return k;
+};
+clips.add("knock3", { tracks: { "R.shoulderPitch": strikes([8, 17, 26]), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "smooth" }], torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "smooth" }] } });
+clips.add("knockGran", { tracks: { "R.shoulderPitch": strikes([8, 13, 27]), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "smooth" }], torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "smooth" }] } });
+// hammering boards: the right arm chops down every 14 frames, the left holds the board against the door
+clips.add("hammer", {
+  loop: true, period: 14,
+  tracks: {
+    "R.shoulderPitch": [{ f: 0, v: 150 }, { f: 9, v: 158, ease: "smooth" }, { f: 12, v: 96, ease: "snap" }, { f: 14, v: 150, ease: "smooth" }],
+    "L.shoulderPitch": [{ f: 0, v: 88 }, { f: 14, v: 88 }], "L.shoulderRoll": [{ f: 0, v: 10 }, { f: 14, v: 10 }],
+  },
+});
+// "sorry!": a quick little bow with the head down, then back up
+clips.add("bowSorry", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 32, ease: "smooth" }, { f: 22, v: 32 }, { f: 30, v: 0, ease: "smooth" }], headPitch: [{ f: 0, v: 0 }, { f: 6, v: 14, ease: "smooth" }, { f: 22, v: 14 }, { f: 30, v: 0, ease: "smooth" }] } });
+// both hands forward on a bike's handlebar (layer after "walk": it takes over the arms)
+clips.add("pushBike", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 52 }]), "L.shoulderRoll": [{ f: 0, v: -6 }], "R.shoulderRoll": [{ f: 0, v: -6 }] } });

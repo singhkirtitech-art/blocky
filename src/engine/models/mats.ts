@@ -142,3 +142,14 @@ export const speckled = (color: string, dark: string, o: { scale?: number; seed?
     const c = noiseCanvas({ size: 256, seed: o.seed ?? 12, dark, light: color, baseCells: o.cells ?? 10, octaves: 5, contrast: 1.3, grain: 0.35 });
     return withUvScale(new THREE.MeshStandardMaterial({ map: toTexture(c, [1, 1]), roughness: o.rough ?? 0.7 }), o.scale ?? 1);
   });
+
+/** snow: soft wind-blown drifts, very slightly blue in its hollows, a faint frost sparkle; studs per tile. Shared by
+ *  every snowy surface (roofs, ground, sills, drifts, footprints) so the snow matches from model to model */
+export const snow = (o: { color?: string; dark?: string; scale?: number; seed?: number } = {}) =>
+  once(`snow ${JSON.stringify(o)}`, () => {
+    const color = o.color ?? "#f4f7fb", c = noiseCanvas({ size: 512, seed: o.seed ?? 41, dark: o.dark ?? "#c9d4e4", light: color, baseCells: 4, octaves: 5, contrast: 0.7, grain: 0.12 });
+    const h = noiseField(512, (o.seed ?? 41) + 1, 6, 5);
+    const m = reliefMaterial(c, h, { repeat: [1, 1], strength: 1.4, cavity: 0.04, roughness: 0.78 });
+    m.emissive = new THREE.Color("#18202e"); m.emissiveIntensity = 1; // snow never goes fully black at night
+    return withUvScale(m, o.scale ?? 12);
+  });

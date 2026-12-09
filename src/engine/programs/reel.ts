@@ -15,6 +15,7 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import "../vfx/magic";
+import "../vfx/winter";
 import { hash01 } from "../core/rng";
 import { makeFlame } from "../vfx";
 import { candleModel, lanternModel } from "../models/props";

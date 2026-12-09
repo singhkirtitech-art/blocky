@@ -17,10 +17,17 @@
 //
 // lod "far" is the same house in under ~2,000 triangles (same palette and materials, same window openings and glass
 // positions), for houses seen from far away.
+//
+// SNOW (param `snow`, deep winter): a thick blanket on every roof (dormers too) that follows the pitch, rounds over the
+// ridge, overhangs the eaves with a drooping lip and rounds off past the verges, thinner on steeper roofs; caps on the
+// chimneys and pots, crow steps, sills, lintels and hoods, the door canopy and steps, string course and plinth, shutters,
+// window boxes, the shop front, lanterns and signs; icicles along the gutters of some houses. Street furniture takes
+// `snow: true` too. Every snowy surface uses mats.snow() so all snow matches.
 import * as THREE from "three";
+import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { hash01, rng } from "../core/rng";
 import { Kit, frameShape, matrixOf, roundRect, type V3, type Xf } from "./kit";
-import { brick, cloth, glass, leaf, metal, paint, plaster, roofTiles, stone, wood } from "./mats";
+import { brick, cloth, glass, leaf, metal, paint, plaster, roofTiles, snow, stone, wood } from "./mats";
 import { models, type Built } from "./registry";
 
 // ---------------------------------------------------------------- palettes and materials
@@ -133,6 +140,61 @@ const uArch = (w: number, h: number, t: number) => {
 };
 /** a moulding: profile in (x out from the wall, y up), run along +z for `len` from z0 */
 const moulding = (k: Kit, prof: [number, number][], len: number, mat: THREE.Material, pos: V3) => k.extrude(poly(prof), len, mat, { pos }, 0, 1);
+// ---------------------------------------------------------------- snow helpers (shared with sets/townStreet.ts)
+/** smooth 2D value noise, 0..1 */
+export const vnoise = (x: number, z: number, seed: number) => {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz);
+  const h = (a: number, b: number) => hash01((Math.imul(a, 374761393) + Math.imul(b, 668265263)) | 0, seed);
+  return (h(ix, iz) * (1 - sx) + h(ix + 1, iz) * sx) * (1 - sz) + (h(ix, iz + 1) * (1 - sx) + h(ix + 1, iz + 1) * sx) * sz;
+};
+/** a few octaves of vnoise, 0..1 */
+export const fbm = (x: number, z: number, seed: number, oct = 3) => {
+  let a = 1, s = 0, t = 0;
+  for (let i = 0; i < oct; i++) { s += a * vnoise(x, z, seed + i * 31); t += a; x = x * 2.03 + 17.1; z = z * 2.03 + 5.3; a *= 0.5; }
+  return s / t;
+};
+export const SNOW = () => snow();
+const moundCache = new Map<string, THREE.BufferGeometry>();
+/** a soft mound of snow on a flat top: footprint w (along x) by d (along z), h tall, its base at y = 0. The footprint is
+ *  a rounded rectangle (an oval when round), the top edge rolls over like a bolster, and a shallow lens underneath closes
+ *  it, so an edge that overhangs its support looks solid from below. Gently lumpy (seeded). */
+export const snowMound = (w: number, d: number, h: number, o: { round?: boolean; seed?: number; seg?: number; lumpy?: number } = {}) => {
+  const q = (v: number) => Math.round(v * 50) / 50, seg = o.seg ?? 16, sd = Math.abs(Math.round(o.seed ?? 0)) % 12, lump = o.lumpy ?? 0.22;
+  const key = [q(w), q(d), q(h), o.round ? 1 : 0, sd, seg, lump].join(" ");
+  const hit = moundCache.get(key);
+  if (hit) return hit;
+  const base = new THREE.SphereGeometry(1, seg, Math.max(4, Math.round(seg / 2)));
+  base.deleteAttribute("uv"); base.deleteAttribute("normal");
+  const g = mergeVertices(base), p = g.getAttribute("position") as THREE.BufferAttribute;
+  const e2 = o.round ? 1 : 0.22, ud = Math.min(0.05, h * 0.3), sp = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), ph = Math.atan2(z, x), rr = Math.pow(Math.min(1, Math.hypot(x, z)), 0.5);
+    const X = (w / 2) * rr * sp(Math.cos(ph), e2), Z = (d / 2) * rr * sp(Math.sin(ph), e2);
+    let Y = y >= 0 ? h * Math.pow(y, 0.42) : -ud * Math.pow(-y, 0.5);
+    if (y > 0) Y *= 1 + lump * (vnoise(X * 1.7 + sd * 7.3, Z * 1.7 - sd * 3.1, 977) - 0.5) * 2 * Math.min(1, y * 3);
+    p.setXYZ(i, X, Y, Z);
+  }
+  g.computeVertexNormals();
+  moundCache.set(key, g);
+  return g;
+};
+/** add a mound of snow on a flat top whose surface is at (x, y, z) in the kit's frame */
+const capOn = (k: Kit | ReturnType<typeof under>, w: number, d: number, h: number, pos: V3, o: { round?: boolean; seed?: number; seg?: number; rotY?: number; lumpy?: number } = {}) =>
+  k.add(snowMound(w, d, h, o), SNOW(), { pos, rot: [0, o.rotY ?? 0, 0] });
+/** icicles: clear blue-white ice, a little glossy, faintly lit from inside so they read at night */
+const ICE = () => cached("icicle", () => new THREE.MeshStandardMaterial({ color: "#d6eaff", roughness: 0.16, metalness: 0.05, emissive: new THREE.Color("#2c4466"), emissiveIntensity: 0.7 }));
+const icicleCache = new Map<number, THREE.BufferGeometry>();
+/** one icicle hanging from y = 0: radius r at the top, length L, a few rings of drips down it */
+const icicleGeo = (r: number, L: number, v: number) => {
+  const key = Math.round(r * 100) * 1000 + Math.round(L * 20) * 10 + (v % 10);
+  let g = icicleCache.get(key);
+  if (!g) {
+    const prof: [number, number][] = [[0, -L], [r * 0.12, -L * 0.9], [r * 0.3, -L * 0.72], [r * (0.42 + 0.08 * (v % 3)), -L * 0.55], [r * 0.6, -L * 0.36], [r * (0.78 + 0.06 * (v % 2)), -L * 0.18], [r, -0.05], [r * 0.8, 0.02], [0, 0.02]];
+    g = new THREE.LatheGeometry(prof.map(([a, b]) => new THREE.Vector2(a, b)), 6);
+    icicleCache.set(key, g);
+  }
+  return g;
+};
 const CORNICE: [number, number][] = [[-0.05, 0], [0.08, 0], [0.08, 0.1], [0.2, 0.18], [0.3, 0.3], [0.36, 0.42], [0.5, 0.48], [0.5, 0.62], [-0.05, 0.62]];
 const STRING: [number, number][] = [[-0.05, 0], [0.06, 0], [0.14, 0.08], [0.2, 0.2], [0.2, 0.32], [0.12, 0.36], [-0.05, 0.36]];
 const HOOD: [number, number][] = [[-0.05, 0], [0.18, 0], [0.18, 0.1], [0.32, 0.22], [0.36, 0.36], [-0.05, 0.36]];
@@ -160,10 +222,19 @@ export type TownhouseParams = {
   chimneys?: number;
   /** side walls that show (an alley or a lower neighbour): [the -z side, the +z side]; default both */
   ends?: [boolean, boolean];
+  /** deep winter: true, a roof-blanket thickness in studs, or { depth (roof blanket, default 1.1), icicles (0..1: the
+   *  chance that this house has icicles along its eaves, default 0.55) } */
+  snow?: boolean | number | HouseSnow;
 };
+export type HouseSnow = { depth?: number; icicles?: number };
+const houseSnowOf = (s: TownhouseParams["snow"]): Required<HouseSnow> | null =>
+  !s ? null : { depth: 1.1, icicles: 0.55, ...(typeof s === "number" ? { depth: s } : typeof s === "object" ? s : {}) };
+type Snow = Required<HouseSnow> | null;
 /** a window's glass seen from the street, in the model's space (facing +X): centre just in front of the glass, size */
 export type WindowGlass = { pos: V3; size: [number, number] };
-export type TownhouseBuilt = Built & { windows: WindowGlass[]; info: { shop: boolean; doorZ: number; style: string; front: string; palette: HousePalette } };
+export type TownhouseBuilt = Built & { windows: WindowGlass[]; info: { shop: boolean; doorZ: number; style: string; front: string; palette: HousePalette;
+  /** chimney stacks in the model's space: [x, z, y of the cap's top, half size x, half size z] */
+  chimneys: [number, number, number, number, number][] } };
 
 type Opening = { kind: "win" | "door" | "shop" | "frieze" | "attic" | "dormer"; z: number; y0: number; w: number; h: number; xf: number; arch?: boolean };
 type Spec = {
@@ -297,17 +368,28 @@ const joinery = (k: Kit, M: HouseMats, o: Opening, far: boolean) => {
 };
 
 /** the stone (or brick, or timber) dressing of a window opening, by wall style */
-const windowDressing = (k: Kit, M: HouseMats, s: Spec, o: Opening, upper: boolean, r: () => number) => {
+const windowDressing = (k: Kit, M: HouseMats, s: Spec, o: Opening, upper: boolean, r: () => number, sn: Snow = null) => {
   const { xf, z, y0, w, h } = o, timberUp = s.style === "timber" && upper;
   // sill: a projecting stone with a chamfered nose (timber storeys have a timber sill rail instead)
   if (timberUp) k.box([0.32, 0.22, w + 0.5], M.timber, { pos: [xf + 0.06, y0 - 0.11, z] });
   else cbox(k, [0.62, 0.24, w + 0.7], M.dressed, { pos: [xf + 0.06, y0 - 0.12, z], rot: [0, 0, -4] }, 0.05);
+  if (sn) {
+    // snow on the sill, banked against the bottom of the window frame; a line on the head of the opening
+    capOn(k, 0.78, w + (timberUp ? 0.45 : 0.62), 0.24, [xf + 0.02, y0 - 0.01, z], { seed: z * 3 + y0, seg: 14 });
+  }
   if (timberUp) return;
   if (s.style === "plaster" || (s.style === "timber" && !upper)) {
     // a flat stone architrave round the opening, a keystone or a hood moulding on top
     slab(k, uFrame(w, h, 0.42), 0.12, M.dressed, xf + 0.1, y0, z);
     if (s.hoods && !upper) { moulding(k, HOOD, w + 1.4, M.dressed, [xf + 0.08, y0 + h + 0.42, z - (w + 1.4) / 2]); }
     else if (s.keystones) cbox(k, [0.3, 0.9, 0.62], M.dressed, { pos: [xf + 0.1, y0 + h + 0.25, z] }, 0.05, true);
+    if (sn) {
+      if (s.hoods && !upper) capOn(k, 0.5, w + 1.5, 0.26, [xf + 0.26, y0 + h + 0.77, z], { seed: z + 5, seg: 12 });
+      else {
+        capOn(k, 0.17, w + 0.86, 0.1, [xf + 0.16, y0 + h + 0.42, z], { seed: z + 6, seg: 10, lumpy: 0.3 });
+        if (s.keystones) capOn(k, 0.34, 0.66, 0.12, [xf + 0.1, y0 + h + 0.7, z], { seed: z + 7, seg: 10 });
+      }
+    }
   } else if (s.style === "stone") {
     // dressed jamb stones, long and short, and a lintel of three stones with a raised keystone
     const n = Math.max(2, Math.round(h / 1.0));
@@ -317,19 +399,28 @@ const windowDressing = (k: Kit, M: HouseMats, s: Spec, o: Opening, upper: boolea
     }
     cbox(k, [0.14, 0.8, w + 1.6], M.dressed, { pos: [xf + 0.05, y0 + h + 0.4, z] }, 0.04, true);
     cbox(k, [0.24, 0.95, 0.6], M.dressed, { pos: [xf + 0.1, y0 + h + 0.42, z] }, 0.05, true);
+    if (sn) {
+      capOn(k, 0.2, w + 1.6, 0.1, [xf + 0.06, y0 + h + 0.8, z], { seed: z + 8, seg: 10, lumpy: 0.3 });
+      capOn(k, 0.3, 0.64, 0.13, [xf + 0.1, y0 + h + 0.895, z], { seed: z + 9, seg: 10 });
+    }
   } else if (s.style === "brick") {
     // stone lintel with a keystone, quoined stone jambs at the corners of the opening
     cbox(k, [0.14, 0.7, w + 1.0], M.dressed, { pos: [xf + 0.05, y0 + h + 0.35, z] }, 0.04, true);
     if (s.keystones) cbox(k, [0.22, 0.85, 0.55], M.dressed, { pos: [xf + 0.09, y0 + h + 0.38, z] }, 0.05, true);
+    if (sn) {
+      capOn(k, 0.2, w + 1.0, 0.1, [xf + 0.06, y0 + h + 0.7, z], { seed: z + 8, seg: 10, lumpy: 0.3 });
+      if (s.keystones) capOn(k, 0.28, 0.6, 0.12, [xf + 0.09, y0 + h + 0.805, z], { seed: z + 9, seg: 10 });
+    }
   }
 };
 
 /** a pair of board shutters folded back against the wall either side of a window */
-const shutters = (k: Kit, M: HouseMats, o: Opening) => {
+const shutters = (k: Kit, M: HouseMats, o: Opening, sn: Snow = null) => {
   const { xf, z, y0, w, h } = o, sw = w / 2 + 0.05;
   for (const sd of [-1, 1]) {
     const cz = z + sd * (w / 2 + 0.45 + sw / 2), x = xf + 0.18;
     k.box([0.09, h, sw], M.shutter, { pos: [x, y0 + h / 2, cz] });
+    if (sn) capOn(k, 0.15, sw + 0.03, 0.08, [x + 0.01, y0 + h, cz], { seed: cz + y0, seg: 8, lumpy: 0.35 });
     // louvred upper part and a fielded panel below, on the outer face
     const lh = h * 0.6, n = Math.max(4, Math.round(lh / 0.32));
     for (let i = 0; i < n; i++) k.box([0.05, 0.12, sw - 0.22], M.shutter, { pos: [x + 0.06, y0 + h - 0.2 - (i + 0.5) * (lh / n), cz], rot: [25, 0, 0] });
@@ -339,11 +430,21 @@ const shutters = (k: Kit, M: HouseMats, o: Opening) => {
 };
 
 /** a timber window box of flowers on a sill */
-const flowerBox = (k: Kit, M: HouseMats, o: Opening, r: () => number) => {
+const flowerBox = (k: Kit, M: HouseMats, o: Opening, r: () => number, sn: Snow = null) => {
   const { xf, z, y0, w } = o, bw = w + 0.1, x = xf + 0.5;
   k.box([0.62, 0.5, bw], M.oak, { pos: [x, y0 + 0.06, z] });
   k.box([0.5, 0.04, bw - 0.12], M.dark, { pos: [x, y0 + 0.31, z] });
   for (const sd of [-1, 1]) k.box([0.5, 0.06, 0.06], M.iron, { pos: [x - 0.05, y0 - 0.24, z + sd * (bw / 2 - 0.3)] });
+  if (sn) {
+    // winter: the box is heaped with snow, a few dark evergreen sprigs poking through
+    capOn(k, 0.7, bw + 0.06, 0.3, [x, y0 + 0.3, z], { seed: z * 7 + y0, seg: 14, lumpy: 0.3 });
+    const ev = leaf("#2a4a34");
+    for (let i = 0; i < 3; i++) {
+      const cz = z + (hash01(i, Math.round(z * 10 + y0 * 100)) - 0.5) * (bw - 0.6), cy = y0 + 0.45;
+      k.add(new THREE.ConeGeometry(0.16, 0.55, 5), ev, { pos: [x + 0.05, cy + 0.2, cz], rot: [(i - 1) * 14, i * 40, 8] });
+    }
+    return;
+  }
   const greens = [leaf("#3e6a34"), leaf("#4e7a3a")], blooms = [paint("#d84a5a", 0.6), paint("#f0c040", 0.6), paint("#e88ab0", 0.6), paint("#f4f0ec", 0.6), paint("#9a6ad8", 0.6)];
   const bl = pick(r, blooms), bl2 = pick(r, blooms), n = Math.round(bw / 0.45);
   for (let i = 0; i < n; i++) {
@@ -356,8 +457,9 @@ const flowerBox = (k: Kit, M: HouseMats, o: Opening, r: () => number) => {
 };
 
 /** the front door: frame, panelled leaf, fanlight (arched doors), handle and knocker, steps; the surround by style */
-const door = (k: Kit, M: HouseMats, s: Spec, o: Opening, r: () => number) => {
+const door = (k: Kit, M: HouseMats, s: Spec, o: Opening, r: () => number, sn: Snow = null): V3 | null => {
   const { xf, z, y0, w, h } = o, arch = !!o.arch, spring = arch ? y0 + h - w / 2 : y0 + h;
+  let head: V3 | null = null; // the top of the snow on the door head (what a knock shakes down)
   const lh = (arch ? spring - y0 - 0.15 : h - 0.12), lw = w - 0.3, lx = xf - 0.5;
   // frame (jambs and head) and threshold
   k.box([0.3, spring - y0, 0.16], M.trim, { pos: [xf - 0.45, (y0 + spring) / 2, z - w / 2 + 0.08] });
@@ -394,11 +496,20 @@ const door = (k: Kit, M: HouseMats, s: Spec, o: Opening, r: () => number) => {
   const st = (y0 - s.base) / 2;
   cbox(k, [1.1, s.base + st, w + 1.4], M.dressed, { pos: [0.55 + xf, (s.base + st) / 2, z] }, 0.05, true);
   cbox(k, [0.56, s.base + 2 * st, w + 0.8], M.dressed, { pos: [0.28 + xf, (s.base + 2 * st) / 2, z] }, 0.05, true);
+  if (sn) {
+    // a thin layer on the lower tread, heaped at its ends where nobody steps; drifts in the corners of the top step
+    capOn(k, 0.6, w + 1.46, 0.09, [xf + 0.84, s.base + st, z], { seed: z + 11, seg: 12, lumpy: 0.4 });
+    for (const sd of [-1, 1]) {
+      capOn(k, 0.62, 0.8, 0.2, [xf + 0.84, s.base + st, z + sd * ((w + 1.4) / 2 - 0.36)], { seed: z + sd + 12, seg: 10, lumpy: 0.35 });
+      capOn(k, 0.56, 0.42, 0.15, [xf + 0.3, y0, z + sd * ((w + 0.8) / 2 - 0.2)], { seed: z + sd + 13, seg: 10, lumpy: 0.35 });
+    }
+  }
   // the surround
   if (s.style === "plaster" || s.style === "brick" || (s.style === "timber" && r() < 0.6)) {
     if (arch) {
       slab(k, uArch(w, h, 0.5), 0.14, M.dressed, xf + 0.12, y0, z);
       cbox(k, [0.26, 1.0, 0.7], M.dressed, { pos: [xf + 0.14, y0 + h + 0.15, z] }, 0.05, true);
+      if (sn) { capOn(k, 0.36, 0.8, 0.2, [xf + 0.16, y0 + h + 0.65, z], { seed: z + 14, seg: 10 }); head = [xf + 0.16, y0 + h + 0.85, z]; }
     } else {
       slab(k, uFrame(w, h, 0.5), 0.14, M.dressed, xf + 0.12, y0, z);
       // a hood on two scrolled consoles
@@ -407,6 +518,8 @@ const door = (k: Kit, M: HouseMats, s: Spec, o: Opening, r: () => number) => {
         const c = new THREE.Shape(); c.moveTo(0, 0); c.lineTo(0, 1.0); c.lineTo(0.32, 1.0); c.quadraticCurveTo(0.32, 0.45, 0.1, 0.2); c.lineTo(0.1, 0); c.lineTo(0, 0);
         k.extrude(c, 0.3, M.dressed, { pos: [xf + 0.12, y0 + h - 0.5, z + sd * (w / 2 + 0.45) - 0.15] }, 0, 4);
       }
+      // the canopy carries a thick roll of snow that hangs over its front edge
+      if (sn) { capOn(k, 0.56, w + 2.12, 0.34, [xf + 0.3, y0 + h + 0.85, z], { seed: z + 15, seg: 14 }); head = [xf + 0.3, y0 + h + 1.19, z]; }
     }
   } else if (s.style === "stone") {
     // quoined jambs and a big lintel with a keystone, or a voussoired arch
@@ -421,26 +534,36 @@ const door = (k: Kit, M: HouseMats, s: Spec, o: Opening, r: () => number) => {
         const a = ((i + 0.5) / nv) * Math.PI, big = i === (nv - 1) / 2;
         cbox(k, [big ? 0.24 : 0.14, 0.95, (Math.PI * rr) / nv - 0.06], M.dressed, { pos: [xf + (big ? 0.1 : 0.05), spring + Math.sin(a) * rr, z - Math.cos(a) * rr], rot: [-(90 - a / D2R), 0, 0] }, 0.03, true);
       }
+      if (sn) { capOn(k, 0.34, 0.6, 0.18, [xf + 0.12, spring + rr + 0.46, z], { seed: z + 16, seg: 10 }); head = [xf + 0.12, spring + rr + 0.64, z]; }
     } else {
       cbox(k, [0.16, 1.0, w + 2.0], M.dressed, { pos: [xf + 0.06, y0 + h + 0.5, z] }, 0.04, true);
       cbox(k, [0.26, 1.15, 0.7], M.dressed, { pos: [xf + 0.12, y0 + h + 0.55, z] }, 0.05, true);
+      if (sn) {
+        // a ridge of snow along the lintel, bulging out past its face, heaped higher on the keystone
+        capOn(k, 0.38, w + 2.1, 0.22, [xf + 0.12, y0 + h + 1.0, z], { seed: z + 17, seg: 12, lumpy: 0.3 });
+        capOn(k, 0.42, 0.86, 0.2, [xf + 0.15, y0 + h + 1.125, z], { seed: z + 18, seg: 10 });
+        head = [xf + 0.12, y0 + h + 1.22, z];
+      }
     }
   } else {
     // timber: heavy oak door posts and a lintel beam
     for (const sd of [-1, 1]) k.box([0.3, h + 0.4, 0.4], M.timber, { pos: [xf + 0.05, y0 + (h + 0.4) / 2 - 0.2, z + sd * (w / 2 + 0.2)] });
     k.box([0.34, 0.5, w + 1.4], M.timber, { pos: [xf + 0.06, y0 + h + 0.25, z] });
+    if (sn) { capOn(k, 0.44, w + 1.5, 0.22, [xf + 0.08, y0 + h + 0.5, z], { seed: z + 19, seg: 12 }); head = [xf + 0.08, y0 + h + 0.72, z]; }
   }
+  return head;
 };
 
 /** a carriage lantern on a scrolled iron bracket, unlit (dark glass) */
-const wallLantern = (k: Kit, M: HouseMats, xf: number, y: number, z: number) => {
+const wallLantern = (k: Kit, M: HouseMats, xf: number, y: number, z: number, sn: Snow = null) => {
   k.box([0.08, 0.7, 0.36], M.iron, { pos: [xf + 0.04, y + 0.1, z] });
   k.tube([[xf + 0.05, y + 0.3, z], [xf + 0.45, y + 0.45, z], [xf + 0.8, y + 0.3, z], [xf + 0.85, y + 0.05, z]], 0.035, M.iron, undefined, 10, 5);
   k.tube([[xf + 0.05, y - 0.15, z], [xf + 0.4, y + 0.25, z], [xf + 0.7, y + 0.42, z]], 0.03, M.iron, undefined, 8, 5);
-  lantern(k, M.iron, M.pane, [xf + 0.85, y - 0.95, z], 0.55, 0.95, paint("#e8dcc4", 0.6));
+  lantern(k, M.iron, M.pane, [xf + 0.85, y - 0.95, z], 0.55, 0.95, paint("#e8dcc4", 0.6), undefined, !!sn);
+  if (sn) capOn(k, 0.12, 0.36, 0.09, [xf + 0.04, y + 0.45, z], { seed: z + 21, seg: 8 }); // on the back plate
 };
 /** a four-sided lantern (cage, glass, cap, finial), bottom centre at p */
-const lantern = (kk: Kit, iron: THREE.Material, glassM: THREE.Material, p: V3, w: number, h: number, flame?: THREE.Material, base = new THREE.Matrix4()) => {
+const lantern = (kk: Kit, iron: THREE.Material, glassM: THREE.Material, p: V3, w: number, h: number, flame?: THREE.Material, base = new THREE.Matrix4(), sn = false) => {
   const [x, y, z] = p, k = under(kk, base);
   k.box([w * 0.8, 0.08, w * 0.8], iron, { pos: [x, y + 0.04, z] });
   k.cyl(w * 0.18, w * 0.3, 0.16, iron, { pos: [x, y - 0.06, z] }, 8);
@@ -451,6 +574,8 @@ const lantern = (kk: Kit, iron: THREE.Material, glassM: THREE.Material, p: V3, w
   k.box([w + 0.08, 0.06, w + 0.08], iron, { pos: [x, y + h + 0.1, z] });
   k.sphere(0.07, iron, { pos: [x, y + h + 0.08 + h * 0.46, z] }, 6, 4);
   k.cyl(0.04, 0.04, 0.22, iron, { pos: [x, y + h + 0.6 * h, z] }, 6);
+  // snow heaped on the cap; the finial pokes out of it
+  if (sn) k.add(snowMound(w * 1.02, w * 1.02, h * 0.3 + 0.1, { seed: x * 13 + z * 7, seg: 12 }), SNOW(), { pos: [x, y + h + 0.1, z], rot: [0, 45, 0] });
 };
 
 /** emblems for hanging signs: simple silhouettes (a candle, a key, a boot, a mug, a loaf, a pretzel) */
@@ -467,7 +592,7 @@ const emblem = (kind: number): THREE.Shape[] => {
   return [s];
 };
 /** a hanging shop sign: a scrolled wrought-iron bracket and a framed board hanging from two rings */
-const hangingSign = (k: Kit, M: HouseMats, xf: number, y: number, z: number, kind: number, color: THREE.Material) => {
+const hangingSign = (k: Kit, M: HouseMats, xf: number, y: number, z: number, kind: number, color: THREE.Material, sn: Snow = null) => {
   const L = 1.5;
   k.box([0.06, 0.9, 0.3], M.iron, { pos: [xf + 0.03, y - 0.2, z] });
   k.box([L, 0.07, 0.07], M.iron, { pos: [xf + L / 2, y, z] });
@@ -480,14 +605,31 @@ const hangingSign = (k: Kit, M: HouseMats, xf: number, y: number, z: number, kin
   k.extrude(frameShape(bw + 0.12, bh + 0.12, 0.1), 0.14, M.oak, { pos: [bxc, by, z - 0.07] }, 0, 1);
   // the emblem on both faces
   for (const sd of [-1, 1]) k.extrude(emblem(kind), 0.04, M.dark, { pos: [bxc, by, z + sd * 0.05], rot: [0, sd > 0 ? 0 : 180, 0], scale: 1.1 }, 0, 6);
+  if (sn) {
+    capOn(k, L - 0.1, 0.13, 0.08, [xf + L / 2 + 0.05, y + 0.035, z], { seed: z + 22, seg: 8, lumpy: 0.4 });
+    capOn(k, bw + 0.14, 0.22, 0.13, [bxc, by + bh / 2 + 0.06, z], { seed: z + 23, seg: 10 });
+  }
 };
 
 /** a chimney stack with a corbelled cap and pots; base centre (x, y0, z), top at yTop */
-const chimney = (k: Kit, M: HouseMats, mat: THREE.Material, x: number, y0: number, z: number, yTop: number, wx: number, wz: number, pots: number, far: boolean, roofY: number) => {
+const chimney = (k: Kit, M: HouseMats, mat: THREE.Material, x: number, y0: number, z: number, yTop: number, wx: number, wz: number, pots: number, far: boolean, roofY: number, sn: Snow = null) => {
   const hgt = yTop - y0;
   k.box([wx, hgt, wz], mat, { pos: [x, y0 + hgt / 2, z] });
   cbox(k, [wx + 0.4, 0.3, wz + 0.4], M.dressed, { pos: [x, yTop + 0.15, z] }, 0.06);
-  if (far) { k.box([wx * 0.3, 0.5, wz * 0.3], M.pot, { pos: [x, yTop + 0.55, z] }); return; }
+  if (far) {
+    k.box([wx * 0.3, 0.5, wz * 0.3], M.pot, { pos: [x, yTop + 0.55, z] });
+    if (sn) capOn(k, wx + 0.5, wz + 0.5, 0.42, [x, yTop + 0.29, z], { seed: x + z, seg: 8 });
+    return;
+  }
+  if (sn) {
+    // a cushion on the cap, the pots standing out of it, and a rim of snow on each pot
+    capOn(k, wx + 0.52, wz + 0.52, 0.24, [x, yTop + 0.29, z], { seed: x * 3 + z, seg: 14 });
+    capOn(k, wx + 0.12, wz + 0.12, 0.36, [x, yTop + 0.49, z], { seed: x * 5 + z, seg: 14 });
+    for (let i = 0; i < pots; i++) {
+      const pz = z + (pots === 1 ? 0 : (i - (pots - 1) / 2) * (wz / pots));
+      k.add(new THREE.TorusGeometry(0.23, 0.065, 5, 12), SNOW(), { pos: [x, yTop + 0.5 + 0.935, pz], rot: [90, 0, 0], scale: [1, 1, 0.75] });
+    }
+  }
   cbox(k, [wx + 0.2, 0.22, wz + 0.2], M.dressed, { pos: [x, yTop - 0.35, z] }, 0.04);
   cbox(k, [wx - 0.05, 0.2, wz - 0.05], mat, { pos: [x, yTop + 0.4, z] }, 0.03);
   k.box([wx + 0.24, 0.5, wz + 0.24], M.lead, { pos: [x, roofY + 0.05, z] }); // lead flashing where the stack meets the roof
@@ -548,10 +690,75 @@ const roofSlabs = (k: Kit, M: HouseMats, F: RoofFrame, o: { far: boolean; front0
   return (u: number) => H + R - Math.abs(u) * tan + t / Math.cos(th);
 };
 
+/** the snow blanket on a roof (frame F as for roofSlabs): thick snow following the pitch (thinner on a steeper roof,
+ *  a little thicker towards the eaves, wind-scoured over the ridge, which it rounds over), a lip that overhangs the eaves
+ *  and droops over the gutter with a rounded nose, and rounded ends a little past the verges. One closed loft. */
+const roofSnow = (k: Kit, F: RoofFrame, o: { far: boolean; front0: number; front1: number; depth: number; seed: number; lip: [number, number]; over: [number, number]; ends?: [number, number] }) => {
+  const { s, ov, tan, H, R } = F, th = Math.atan(tan), c = Math.cos(th), sn = Math.sin(th), t = 0.26;
+  const Y0 = H + R + t / c, E = s + ov, aE = E / c, kr = 0.5, U = 0.05;
+  const T0 = o.depth * Math.min(1.05, Math.max(0.45, 1.32 - 0.5 * tan));
+  // rounded ends: a verge gets a wide round-off, a party wall (snow butting against the neighbour) a short one
+  const v0 = o.front0 - o.over[0], v1 = o.front1 + o.over[1], rE = (o.ends ?? [0.9, 0.9]).map((x) => Math.min(x, (v1 - v0) / 3));
+  const vs: number[] = [], nEnd = o.far ? 3 : 6, step = o.far ? 1.6 : 0.45, mid = v1 - v0 - rE[0] - rE[1];
+  for (let i = 0; i <= nEnd; i++) vs.push(v0 + rE[0] * (1 - Math.cos((i / nEnd) * Math.PI / 2)));
+  const nm = Math.max(1, Math.ceil(mid / step));
+  for (let i = 1; i < nm; i++) vs.push(v0 + rE[0] + (mid * i) / nm);
+  for (let i = nEnd; i >= 0; i--) vs.push(v1 - rE[1] * (1 - Math.cos((i / nEnd) * Math.PI / 2)));
+  const nTop = Math.max(o.far ? 3 : 8, Math.ceil(E / (o.far ? 1.1 : 0.32))), nNose = o.far ? 3 : 7;
+  const lump = (a: number, v: number) => 1 + 0.34 * (fbm(v / 3.4, a / 2.6, o.seed) - 0.5) + (o.far ? 0 : 0.1 * (vnoise(v / 0.8, a / 0.8, o.seed + 3) - 0.5));
+  const ring = (v: number, e: number) => {
+    const pts: [number, number][] = [];
+    const uy = (side: number, a: number, n: number): [number, number] => [side * (a * c + n * sn), Y0 - a * sn + n * c];
+    const thick = (side: number, a: number) => (T0 * (0.88 + 0.16 * Math.min(1, Math.max(0, a / aE))) * lump(side * a, v) + U) * e - U;
+    const topY = (u: number, T: number) => Y0 - tan * (Math.abs(u) + e * (Math.sqrt(u * u + kr * kr) - Math.abs(u))) + T / c;
+    const side = (sd: number) => {
+      // [underside at the eaves, the lip's underside, the nose from bottom to top, the lip's top, the top back towards the ridge]
+      const TE = thick(sd, aE), L = o.lip[sd > 0 ? 0 : 1] * e * (0.8 + 0.4 * vnoise(v / 2.1, sd * 5, o.seed + 9)), dr = 0.3 * e * T0;
+      const nt = TE - dr, nb = -U - dr * 0.7, rN = (nt - nb) / 2, rA = Math.min(L * 0.6, rN * 0.9), ac = aE + L - rA, nc = (nt + nb) / 2;
+      const out: [number, number][] = [uy(sd, aE, -U), uy(sd, aE + (L - rA) * 0.5, -U - dr * 0.7 * 0.3)];
+      for (let i = 0; i <= nNose; i++) { const f = -Math.PI / 2 + (Math.PI * i) / nNose; out.push(uy(sd, ac + rA * Math.cos(f), nc + rN * Math.sin(f))); }
+      out.push(uy(sd, aE + (L - rA) * 0.5, TE - dr * 0.25));
+      const uE = E + TE * sn;
+      for (let j = nTop; j >= 1; j--) { const u = (uE * j) / nTop; out.push([sd * u, topY(u, thick(sd, u / c))]); }
+      return out;
+    };
+    const right = side(1), left = side(-1);
+    pts.push([0, Y0 - U / c], ...right, [0, topY(0, thick(1, 0))], ...left.reverse());
+    return pts;
+  };
+  const endE = (d: number, r: number) => (d >= r - 1e-6 ? 1 : Math.sqrt(Math.max(0, 1 - (1 - d / r) ** 2)));
+  const rings = vs.map((v) => ring(v, Math.min(endE(v - v0, rE[0]), endE(v1 - v, rE[1]))));
+  const P = rings[0].length, pos = new Float32Array(rings.length * P * 3), idx: number[] = [];
+  rings.forEach((rg, i) => rg.forEach(([u, y], j) => pos.set([u, y, vs[i]], (i * P + j) * 3)));
+  for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < P; j++) {
+    const a = i * P + j, b = i * P + ((j + 1) % P), cc = (i + 1) * P + ((j + 1) % P), d = (i + 1) * P + j;
+    idx.push(a, b, cc, a, cc, d);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  k.add(g, SNOW(), F.m);
+};
+/** icicles hanging from the gutter along one eaves of a roof (frame F), in clusters; amount 0..1 */
+const icicles = (k: Kit, F: RoofFrame, side: number, va: number, vb: number, seed: number, amount: number) => {
+  const { s, ov, tan, H } = F, E = s + ov, ey = H - ov * tan, u = side * (E + 0.33), y = ey - 0.3, rr = rng(seed * 31 + 7);
+  for (let v = va + 0.25; v < vb - 0.25; v += 0.14 + rr() * 0.26) {
+    const cl = fbm(v / 2.2, side * 3 + 0.5, seed + 41, 2), on = cl - (0.9 - amount * 0.8);
+    if (on <= 0 || rr() < 0.2) continue;
+    // a few long spears in each cluster among many short drips (real icicles: 10 cm .. 1 m)
+    const L = 0.22 + Math.min(2.4, on * 9) * (0.25 + 0.75 * rr() * rr() * rr()), r = 0.06 + 0.05 * rr() + L * 0.045;
+    k.add(icicleGeo(r, L, Math.floor(rr() * 10)), ICE(), F.m.clone().multiply(matrixOf({ pos: [u + side * (rr() - 0.5) * 0.18, y, v], rot: [(rr() - 0.5) * 6, rr() * 60, (rr() - 0.5) * 6] })));
+  }
+};
+
 /** the whole house */
 export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt => {
   const s = resolve(p, seed), r = rng(seed * 131 + 7), M = houseMats(s.pal), k = new Kit(), far = s.far;
   const { W, D, H, R, G, J, style, front } = s, T = 0.7;
+  const sn = houseSnowOf(p.snow), segM = far ? 8 : 12; // snow (null: none), mound detail
+  const chims: [number, number, number, number, number][] = [];
+  let doorHead: V3 | null = null; // top of the snow on the door head (anchor doorSnow)
   const groundMat = style === "stone" ? M.rubble : style === "brick" ? M.brick : style === "timber" ? (hash01(seed, 9) < 0.5 ? M.rubble : M.plaster) : M.plaster;
   const upperMat = style === "timber" ? M.infill : groundMat;
   const sideMat = groundMat;
@@ -586,6 +793,7 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     if (y + 2.8 > H - 0.5) continue;
     k.box([0.05, 2.6, 2.0], M.glass, { pos: [-D - 0.03, y + 1.3, z] });
     k.box([0.3, 0.2, 2.4], M.dressed, { pos: [-D - 0.1, y - 0.1, z] });
+    if (sn) capOn(k, 0.38, 2.5, 0.18, [-D - 0.12, y - 0.01, z], { seed: z + y, seg: segM });
   }
 
   // ---- plinth (base course) with a weathered top, broken by the door
@@ -596,6 +804,7 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     if (b - a < 0.1) continue;
     k.box([pd, Pb, b - a], M.plinth, { pos: [0.18 - pd / 2, Pb / 2, (a + b) / 2] });
     if (!far) k.add(new THREE.ExtrudeGeometry(poly([[0.18, 0], [0.18, 0.06], [0.0, 0.22], [-0.1, 0.22], [-0.1, 0]]), { depth: b - a, bevelEnabled: false }), M.plinth, { pos: [0, Pb, a] });
+    if (sn && !far) capOn(k, 0.3, b - a, 0.13, [0.09, Pb + 0.1, (a + b) / 2], { seed: a, seg: 10, lumpy: 0.35 });
   }
   // ---- string course between the storeys (a jetty bressumer on timber houses)
   if (J > 0) {
@@ -603,6 +812,7 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     if (!far) for (let z = -W / 2 + 0.6; z < W / 2 - 0.3; z += 1.15) k.box([J + 0.05, 0.28, 0.26], M.timber, { pos: [J / 2, G - 0.44, z] });
   } else if (far) k.box([0.2, 0.36, W], M.dressed, { pos: [0.05, G + 0.18, 0] });
   else moulding(k, STRING, W, M.dressed, [0, G, -W / 2]);
+  if (sn && J === 0) capOn(k, 0.27, W - 0.05, 0.13, [0.07, G + 0.34, 0], { seed: G * 7, seg: segM, lumpy: 0.35 });
 
   // ---- quoins at the front corners (stone, plaster and brick walls; the ground storey of a timber house)
   if (!far && style !== "timber") {
@@ -673,14 +883,25 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
   // ---- windows and the door
   for (const o of s.open) {
     if (o.kind === "dormer") continue;
-    if (o.kind === "door") { if (far) { k.box([0.14, o.h - 0.2, o.w - 0.3], M.door, { pos: [o.xf - 0.5, o.y0 + (o.h - 0.2) / 2, o.z] }); k.box([0.6, o.y0, o.w + 0.6], M.dressed, { pos: [o.xf + 0.3, o.y0 / 2, o.z] }); continue; } door(k, M, s, o, r); continue; }
+    if (o.kind === "door") {
+      if (far) {
+        k.box([0.14, o.h - 0.2, o.w - 0.3], M.door, { pos: [o.xf - 0.5, o.y0 + (o.h - 0.2) / 2, o.z] }); k.box([0.6, o.y0, o.w + 0.6], M.dressed, { pos: [o.xf + 0.3, o.y0 / 2, o.z] });
+        if (sn) capOn(k, 0.62, o.w + 0.62, 0.12, [o.xf + 0.3, o.y0, o.z], { seed: o.z, seg: segM });
+        continue;
+      }
+      doorHead = door(k, M, s, o, r, sn); continue;
+    }
     joinery(k, M, o, far);
     const upperW = o.y0 > G;
-    if (far) { k.box([0.5, 0.2, o.w + 0.5], upperW && style === "timber" ? M.timber : M.dressed, { pos: [o.xf + 0.05, o.y0 - 0.1, o.z] }); continue; }
+    if (far) {
+      k.box([0.5, 0.2, o.w + 0.5], upperW && style === "timber" ? M.timber : M.dressed, { pos: [o.xf + 0.05, o.y0 - 0.1, o.z] });
+      if (sn) capOn(k, 0.62, o.w + 0.56, 0.22, [o.xf + 0.02, o.y0 - 0.01, o.z], { seed: o.z + o.y0, seg: segM });
+      continue;
+    }
     if (o.kind === "shop") continue;
-    windowDressing(k, M, s, o, upperW, r);
-    if (s.shutters && (o.kind === "win") && !(upperW && style === "timber")) shutters(k, M, o);
-    if (s.flowers && upperW && (o.kind === "win" || o.kind === "frieze") && r() < 0.75) flowerBox(k, M, o, r);
+    windowDressing(k, M, s, o, upperW, r, sn);
+    if (s.shutters && (o.kind === "win") && !(upperW && style === "timber")) shutters(k, M, o, sn);
+    if (s.flowers && upperW && (o.kind === "win" || o.kind === "frieze") && r() < 0.75) flowerBox(k, M, o, r, sn);
   }
   // shop front: pilasters, fascia board and cornice over the shop window, a panelled stall riser below
   const shopO = s.open.find((o) => o.kind === "shop");
@@ -692,16 +913,20 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     moulding(k, HOOD, w + 1.7, M.door, [0.12, fy + 0.45, z - (w + 1.7) / 2]);
     k.box([0.26, y0 - s.base - 0.1, w + 0.1], M.door, { pos: [0.0, s.base + (y0 - s.base) / 2, z] });
     cbox(k, [0.5, 0.18, w + 0.3], M.trim, { pos: [0.1, y0 - 0.02, z] }, 0.04);
+    if (sn) {
+      capOn(k, 0.56, w + 1.8, 0.32, [0.3, fy + 0.8, z], { seed: z + 31, seg: 14 });
+      capOn(k, 0.55, w + 0.32, 0.2, [0.1, y0 + 0.06, z], { seed: z + 32, seg: 12 });
+    }
   }
   // wall lantern by the door, hanging sign at the end of the facade nearer the door
   const doorO = dOpen;
   if (!far && s.lantern) {
     const sd = doorO.z > 0 ? -1 : 1, lz = doorO.z + sd * (doorO.w / 2 + 1.05);
-    if (Math.abs(lz) < W / 2 - 0.6) wallLantern(k, M, 0.16, doorO.y0 + 5.6, lz);
+    if (Math.abs(lz) < W / 2 - 0.6) wallLantern(k, M, 0.16, doorO.y0 + 5.6, lz, sn);
   }
   if (!far && s.sign) {
     const sd = doorO.z >= 0 ? 1 : -1, z = sd * (W / 2 - 0.9);
-    hangingSign(k, M, 0.06, G - (J > 0 ? 0.9 : 0.4), z, Math.floor(hash01(seed, 4) * 6), pick(r, [paint("#e8d8a8", 0.7), paint("#c8a040", 0.6), paint("#d8c8b0", 0.7), paint("#b84a3a", 0.7)]));
+    hangingSign(k, M, 0.06, G - (J > 0 ? 0.9 : 0.4), z, Math.floor(hash01(seed, 4) * 6), pick(r, [paint("#e8d8a8", 0.7), paint("#c8a040", 0.6), paint("#d8c8b0", 0.7), paint("#b84a3a", 0.7)]), sn);
   }
 
   // ---- eaves cornice (plaster, stone and brick eaves-front houses), dentils on brick
@@ -720,11 +945,21 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
   if (eavesFront) {
     const F: RoofFrame = { m: new THREE.Matrix4().makeTranslation(-D / 2, 0, 0), s: D / 2, len: W, v0: 0, ov: ovE, tan: R / (D / 2), H, R };
     roofY = roofSlabs(k, M, F, { far, front0: -W / 2 - (s.ends[0] ? vo : 0.02), front1: W / 2 + (s.ends[1] ? vo : 0.02), gutters: [true, true], barge: [s.ends[0], s.ends[1]], rafters: style === "timber", uvSeed: seed });
+    if (sn) {
+      const f0 = -W / 2 - (s.ends[0] ? vo : 0.02), f1 = W / 2 + (s.ends[1] ? vo : 0.02);
+      roofSnow(k, F, { far, front0: f0, front1: f1, depth: sn.depth, seed, lip: [0.55, 0.45], over: [s.ends[0] ? 0.22 : 0, s.ends[1] ? 0.22 : 0], ends: [s.ends[0] ? 0.9 : 0.3, s.ends[1] ? 0.9 : 0.3] });
+      if (!far && hash01(seed, 23) < sn.icicles) icicles(k, F, 1, f0, f1, seed, 0.45 + 0.55 * hash01(seed, 24));
+    }
   } else {
     const m = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0));
     const F: RoofFrame = { m, s: W / 2, len: D, v0: 0, ov: 0.25, tan: R / (W / 2), H, R };
     const f0 = front === "stepped" ? 0.4 : -(J + 0.6);
     roofY = roofSlabs(k, M, F, { far, front0: f0, front1: D + 0.4, gutters: [true, true], barge: [front === "gable", true], rafters: false, uvSeed: seed });
+    if (sn) {
+      const st = front === "stepped";
+      roofSnow(k, F, { far, front0: f0, front1: D + 0.4, depth: sn.depth, seed, lip: [0.45, 0.45], over: [st ? 0 : 0.25, 0.25], ends: [st ? 0.3 : 0.9, 0.9] });
+      if (!far && hash01(seed, 23) < sn.icicles) for (const sd of [1, -1]) if (s.ends[sd > 0 ? 1 : 0]) icicles(k, F, sd, f0, f0 + 8, seed + sd, 0.4 + 0.5 * hash01(seed, 24));
+    }
     if (!far && front === "gable") {
       // a turned finial at the apex of the barge boards
       k.lathe([[0, 0], [0.16, 0], [0.16, 0.2], [0.24, 0.35], [0.1, 0.6], [0.14, 0.8], [0, 1.1]], M.trim, { pos: [J + 0.62, H + R + 0.1, 0] }, 10);
@@ -736,8 +971,10 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
       for (let i = 0; i < STEPS; i++) for (const sd of [-1, 1]) {
         const zc = sd * (W / 2 - i * run - run / 2);
         cbox(k, [T + 0.24, 0.22, run + 0.14], M.dressed, { pos: [-T / 2 + 0.06, stepTop(H, R, W, i) + 0.11, zc] }, 0.05);
+        if (sn) capOn(k, T + 0.32, run + 0.2, 0.3, [-T / 2 + 0.06, stepTop(H, R, W, i) + 0.21, zc], { seed: zc * 5 + i, seg: segM });
       }
       cbox(k, [T + 0.3, 0.3, 2 * STEP_TOP + 0.3], M.dressed, { pos: [-T / 2 + 0.06, H + R + 1.55, 0] }, 0.06);
+      if (sn) capOn(k, T + 0.38, 2 * STEP_TOP + 0.38, 0.32, [-T / 2 + 0.06, H + R + 1.69, 0], { seed: 3, seg: segM });
       if (!far) k.lathe([[0, 0], [0.3, 0], [0.3, 0.2], [0.14, 0.3], [0.2, 0.55], [0, 0.95]], M.dressed, { pos: [-T / 2, H + R + 1.7, 0] }, 10);
     }
   }
@@ -760,10 +997,14 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     const sd = nch === 1 ? (hash01(seed, 12) < 0.5 ? -1 : 1) : i === 0 ? -1 : 1;
     if (eavesFront) {
       const z = sd * (W / 2 - 1.5), x = -D / 2 + (hash01(seed, 13 + i) - 0.5) * 1.2, ridgeTop = H + R + 0.3;
-      chimney(k, M, chMat, x, H, z, ridgeTop + 2.2 + hash01(seed, 15 + i) * 1.2, 1.8, 2.2, 1 + Math.floor(hash01(seed, 17 + i) * 3), far, ridgeTop - 0.35);
+      const yT = ridgeTop + 2.2 + hash01(seed, 15 + i) * 1.2;
+      chimney(k, M, chMat, x, H, z, yT, 1.8, 2.2, 1 + Math.floor(hash01(seed, 17 + i) * 3), far, ridgeTop - 0.35, sn);
+      chims.push([x, z, yT + 0.5, 0.9, 1.1]);
     } else {
       const z = sd * (W / 2 - 2.4), x = -D * (0.55 + 0.25 * hash01(seed, 13 + i)), ry = roofY(z);
-      chimney(k, M, chMat, x, H, z, Math.max(ry + 2.6, H + R * 0.6 + 1.5), 2.0, 1.7, 1 + Math.floor(hash01(seed, 17 + i) * 2), far, ry - 0.2);
+      const yT = Math.max(ry + 2.6, H + R * 0.6 + 1.5);
+      chimney(k, M, chMat, x, H, z, yT, 2.0, 1.7, 1 + Math.floor(hash01(seed, 17 + i) * 2), far, ry - 0.2, sn);
+      chims.push([x, z, yT + 0.5, 1.0, 0.85]);
     }
   }
 
@@ -782,12 +1023,16 @@ export const buildTownhouse = (p: TownhouseParams, seed: number): TownhouseBuilt
     // its own little gable roof running back into the main roof
     const Fd: RoofFrame = { m: new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-1, 0, 0)).setPosition(xf, 0, z), s: dw / 2, len: cheekL, v0: 0, ov: 0.3, tan: rr / (dw / 2), H: yE, R: rr };
     roofSlabs(k, M, Fd, { far, front0: -0.35, front1: cheekL + 0.6, gutters: [false, false], barge: [true, false], rafters: false, uvSeed: seed + z });
+    if (sn) {
+      capOn(k, 0.52, o.w + 0.46, 0.2, [xf + 0.03, o.y0 - 0.005, z], { seed: z + 41, seg: segM });
+      roofSnow(k, Fd, { far, front0: -0.35, front1: cheekL + 0.6, depth: sn.depth * 0.75, seed: seed + Math.round(z * 10), lip: [0.3, 0.3], over: [0.15, 0], ends: [0.5, 0.2] });
+    }
   }
 
   const windows = s.open.filter((o) => o.kind !== "door").map(glassOf);
   const obj = k.build(far ? "townhouse-far" : "townhouse");
-  return { object: obj, anchors: { door: [dOpen.xf + 1.1, s.base, dOpen.z], doorStep: [0.3, dOpen.y0, dOpen.z], top: [eavesFront ? -D / 2 : 0, H + R, 0] }, windows,
-    info: { shop: s.shop, doorZ: dOpen.z, style, front, palette: s.pal } };
+  return { object: obj, anchors: { door: [dOpen.xf + 1.1, s.base, dOpen.z], doorStep: [0.3, dOpen.y0, dOpen.z], top: [eavesFront ? -D / 2 : 0, H + R, 0], ...(doorHead ? { doorSnow: doorHead } : {}) }, windows,
+    info: { shop: s.shop, doorZ: dOpen.z, style, front, palette: s.pal, chimneys: chims } };
 };
 /** the same house again (a street is rebuilt for every shot): built once, then cloned (clones share geometry and materials) */
 const houseCache = new Map<string, TownhouseBuilt>();
@@ -826,16 +1071,22 @@ export const putLampPost: Put = (k, m, o = {}) => {
   u.box([1.2, 0.07, 0.07], I, { pos: [0, 6.85, 0] });
   for (const sd of [-1, 1]) { u.sphere(0.06, I, { pos: [sd * 0.6, 6.85, 0] }, 6, 4); u.tube([[0, 6.9, 0], [sd * 0.3, 7.05, 0], [sd * 0.42, 7.3, 0], [sd * 0.28, 7.45, 0]], 0.03, I, 8, 4); }
   u.cyl(0.24, 0.13, 0.25, I, { pos: [0, 7.35, 0] }, 8);
-  lantern(k, I, G, [0, 7.48, 0], 0.72, 1.15, o.lit ? glowMat() : paint("#e8dcc4", 0.6), m);
+  lantern(k, I, G, [0, 7.48, 0], 0.72, 1.15, o.lit ? glowMat() : paint("#e8dcc4", 0.6), m, !!o.snow);
+  if (o.snow) {
+    // rings of snow on the collars and the base, a line along the ladder bar
+    for (const [y, rr] of [[1.71, 0.16], [4.06, 0.16], [7.21, 0.16], [1.1, 0.31]]) u.add(new THREE.TorusGeometry(rr, rr > 0.2 ? 0.1 : 0.055, 5, 14), SNOW(), { pos: [0, y, 0], rot: [90, 0, 0], scale: [1, 1, 0.7] });
+    capOn(u, 1.1, 0.1, 0.07, [0, 6.88, 0], { seed: 5, seg: 8, lumpy: 0.4 });
+  }
 };
 const glowMat = () => cached("lampglow", () => new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffd28a").multiplyScalar(0.8), toneMapped: false }));
 /** an oak barrel: bulging staves, iron hoops, a lid */
-export const putBarrel: Put = (k, m) => {
+export const putBarrel: Put = (k, m, o = {}) => {
   const u = under(k, m), S = STAVE(), I = IRON();
   const prof: [number, number][] = [[0, 0.02], [0.5, 0.02], [0.55, 0.2], [0.59, 0.5], [0.6, 0.75], [0.59, 1.0], [0.55, 1.3], [0.5, 1.48], [0.45, 1.48], [0.45, 1.44], [0, 1.44]];
   u.lathe(prof, S, undefined, 18);
   for (const [y, r] of [[0.12, 0.535], [0.42, 0.59], [1.08, 0.59], [1.38, 0.52]]) u.add(new THREE.CylinderGeometry(r, r, 0.07, 18, 1, true), I, { pos: [0, y, 0] });
   for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2; u.box([0.015, 1.3, 0.02], paint("#3a2818", 0.9), { pos: [Math.cos(a) * 0.598, 0.75, Math.sin(a) * 0.598], rot: [0, -a / D2R, 0] }); }
+  if (o.snow) capOn(u, 1.02, 1.02, 0.3, [0, 1.44, 0], { round: true, seed: 7, seg: 14 });
 };
 /** a slatted crate */
 export const putCrate: Put = (k, m, o = {}) => {
@@ -848,9 +1099,10 @@ export const putCrate: Put = (k, m, o = {}) => {
   }
   for (let i = 0; i < 4; i++) u.box([s - 0.04, 0.06, s / 4 - 0.05], B, { pos: [0, h + 0.03, -s / 2 + (i + 0.5) * s / 4] });
   u.box([0.06, 0.06, s * 1.3], B, { pos: [s / 2 + 0.03, h / 2, 0], rot: [Math.atan2(h, s) / D2R, 0, 0] });
+  if (o.snow) capOn(u, s + 0.06, s + 0.06, 0.26, [0, h + 0.05, 0], { seed: Math.round(s * 10), seg: 12 });
 };
 /** a park bench: cast-iron ends, timber slats; seat along z, facing +x */
-export const putBench: Put = (k, m) => {
+export const putBench: Put = (k, m, o = {}) => {
   const u = under(k, m), I = IRON(), B = BOARD(), L = 3.8;
   for (const z of [-L / 2 + 0.3, L / 2 - 0.3]) {
     const e = new THREE.Shape(); // the side frame: front leg, seat bearer, raked back
@@ -861,10 +1113,14 @@ export const putBench: Put = (k, m) => {
   }
   for (let i = 0; i < 4; i++) u.box([0.2, 0.1, L], B, { pos: [0.32 - i * 0.24, 1.28, 0] }, 0.02);
   for (let i = 0; i < 3; i++) u.box([0.08, 0.2, L], B, { pos: [-0.47 - i * 0.04, 1.6 + i * 0.34, 0], rot: [0, 0, -8] }, 0.02);
+  if (o.snow) {
+    capOn(u, 1.0, L - 0.2, 0.22, [-0.03, 1.32, 0], { seed: 3, seg: 12 });
+    capOn(u, 0.15, L - 0.1, 0.08, [-0.56, 2.38, 0], { seed: 4, seg: 8, lumpy: 0.4 });
+  }
 };
 /** a cast-iron hand pump on a stone step against a wall (behind it, -x). The spout points +z over a stone trough that
  *  runs along the wall, the handle swings towards -z: from the wall it reaches only about 0.8 into +x */
-export const putPump: Put = (k, m) => {
+export const putPump: Put = (k, m, o = {}) => {
   const u = under(k, m), I = IRON(), St = GRANITE();
   u.box([0.75, 0.35, 0.75], St, { pos: [0, 0.175, 0] }, 0.06);
   u.lathe([[0, 0.35], [0.3, 0.35], [0.3, 0.55], [0.22, 0.65], [0.19, 1.2], [0.22, 2.3], [0.27, 2.4], [0.27, 2.55], [0.15, 2.62], [0.17, 2.8], [0.07, 3.0], [0, 3.05]], I, undefined, 14);
@@ -880,9 +1136,15 @@ export const putPump: Put = (k, m) => {
     u.box([tw, th, 0.14], St, { pos: [0, th / 2, tz + sd * (tl / 2 - 0.07)] }, 0.04);
   }
   u.box([tw - 0.26, 0.04, tl - 0.26], paint("#1a2230", 0.15, 0.3), { pos: [0, th - 0.14, tz] });
+  if (o.snow) {
+    // the trough is full of snow, the head and the shoulder carry caps
+    capOn(u, tw + 0.04, tl + 0.04, 0.3, [0, th - 0.06, tz], { seed: 8, seg: 12 });
+    capOn(u, 0.58, 0.58, 0.12, [0, 2.53, 0], { round: true, seed: 9, seg: 12 });
+    capOn(u, 0.24, 0.24, 0.12, [0, 3.08, 0], { round: true, seed: 10, seg: 10 });
+  }
 };
 /** a two-wheeled hand cart with sacks, shafts down to the ground towards -x */
-export const putCart: Put = (k, m) => {
+export const putCart: Put = (k, m, o = {}) => {
   const u = under(k, m), B = BOARD(), I = IRON(), W = 1.7, L = 2.6, axY = 0.85;
   const sack = cached("sack", () => new THREE.MeshStandardMaterial({ color: "#b8a27a", roughness: 0.95 }));
   for (const sd of [-1, 1]) {
@@ -899,10 +1161,17 @@ export const putCart: Put = (k, m) => {
   b.box([L, 0.1, W], B, { pos: [-0.3, 0, 0] });
   for (const sd of [-1, 1]) { b.box([L, 0.5, 0.08], B, { pos: [-0.3, 0.3, sd * (W / 2 - 0.04)] }); b.box([L + 1.6, 0.12, 0.12], B, { pos: [-0.9, -0.12, sd * (W / 2 - 0.2)] }); }
   b.box([0.08, 0.5, W], B, { pos: [0.98, 0.3, 0] });
-  for (const [x, z, s] of [[0.4, -0.4, 1], [0.35, 0.4, 0.9], [-0.5, 0, 1.05], [-0.1, -0.2, 0.85]] as [number, number, number][]) b.sphere(0.45 * s, sack, { pos: [x, 0.45 * s, z], scale: [1.1, 0.75, 0.8] }, 8, 6);
+  for (const [x, z, s] of [[0.4, -0.4, 1], [0.35, 0.4, 0.9], [-0.5, 0, 1.05], [-0.1, -0.2, 0.85]] as [number, number, number][]) {
+    b.sphere(0.45 * s, sack, { pos: [x, 0.45 * s, z], scale: [1.1, 0.75, 0.8] }, 8, 6);
+    if (o.snow) capOn(b, 0.8 * s, 0.6 * s, 0.2, [x, 0.72 * s, z], { round: true, seed: Math.round(x * 10 + z * 7), seg: 12 });
+  }
+  if (o.snow) {
+    capOn(b, L - 0.2, W - 0.2, 0.14, [-0.3, 0.05, 0], { seed: 12, seg: 12, lumpy: 0.4 });
+    for (const sd of [-1, 1]) capOn(b, L, 0.13, 0.07, [-0.3, 0.55, sd * (W / 2 - 0.04)], { seed: 13 + sd, seg: 8, lumpy: 0.4 });
+  }
 };
 /** a well-head: round stone wall, two posts and a little tiled roof, a winch and bucket */
-export const putWell: Put = (k, m) => {
+export const putWell: Put = (k, m, o = {}) => {
   const u = under(k, m), St = stone("#9a968e", "#5e5a54", { cells: 10, scale: 4, seed: 51 }), B = BOARD(), I = IRON();
   u.lathe([[1.0, 0], [1.25, 0], [1.25, 1.2], [1.35, 1.25], [1.35, 1.4], [1.0, 1.4], [1.0, 0.2]], St, undefined, 20);
   u.add(new THREE.CircleGeometry(1.0, 20), paint("#0e1016", 0.2, 0.3), { pos: [0, 0.9, 0], rot: [-90, 0, 0] });
@@ -916,7 +1185,9 @@ export const putWell: Put = (k, m) => {
     const g = new THREE.BoxGeometry(2.9, 0.14, 1.2), p = g.getAttribute("position"), uv = g.getAttribute("uv");
     for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / 6, p.getZ(i) / 6);
     u.add(g, T, { pos: [0, 4.15, sd * 0.5], rot: [sd * 32, 90, 0] });
+    if (o.snow) u.add(snowMound(3.0, 1.3, 0.3, { seed: 14 + sd, seg: 14 }).clone().translate(0, 0.06, 0.02 * sd), SNOW(), { pos: [0, 4.15, sd * 0.5], rot: [sd * 32, 90, 0] });
   }
+  if (o.snow) u.add(new THREE.TorusGeometry(1.17, 0.18, 6, 28), SNOW(), { pos: [0, 1.43, 0], rot: [90, 0, 0], scale: [1, 1, 0.6] });
 };
 const reg = (name: string, put: Put) => models.add(name, (p) => { const k = new Kit(); put(k, new THREE.Matrix4(), p); return { object: k.build(name) }; });
 reg("lampPost", putLampPost); reg("barrel", putBarrel); reg("crate", putCrate); reg("bench", putBench); reg("pump", putPump); reg("handcart", putCart); reg("well", putWell);
