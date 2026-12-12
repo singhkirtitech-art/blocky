@@ -7,6 +7,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { Pass } from "three/examples/jsm/postprocessing/Pass.js";
 export interface PostParams {
   /** "none" | "aces" | "agx" | "neutral" | "reinhard" */
   toneMapping: string;
@@ -67,6 +68,68 @@ const GradeShader = {
     }`,
 };
 
+// ---- late effects: soft particles (powder snow, spray) drawn after the ambient occlusion, straight into the composed
+// image, so the AO neither darkens them nor shows through them. Put such an object on LATE_LAYER only
+// (`obj.layers.set(LATE_LAYER)`): the scene render and the AO pass leave it out, and the late pass draws it. Its
+// material tests depth itself (it is drawn with nothing in the depth buffer): include LATE_GLSL and use
+// lateSceneDist() (the distance to the opaque scene behind this pixel) to fade it where it meets geometry.
+// The pass does nothing at all when no object is on the layer.
+export const LATE_LAYER = 30;
+export const LATE_UNIFORMS = {
+  tSceneDepth: { value: null as THREE.Texture | null },
+  uSceneRes: { value: new THREE.Vector2(1, 1) },
+  /** camera near, far */
+  uCamNF: { value: new THREE.Vector2(0.1, 1000) },
+};
+/** GLSL (fragment): the uniforms and `float lateSceneDist()`: the view depth of the opaque scene at this pixel */
+export const LATE_GLSL = /* glsl */ `
+  uniform sampler2D tSceneDepth; uniform vec2 uSceneRes; uniform vec2 uCamNF;
+  float lateSceneDist() {
+    float d = texture2D(tSceneDepth, gl_FragCoord.xy / uSceneRes).x;
+    return (uCamNF.x * uCamNF.y) / (uCamNF.y - (uCamNF.y - uCamNF.x) * d);
+  }`;
+const LATE_BIT = 1 << LATE_LAYER;
+class LatePass extends Pass {
+  private own: THREE.WebGLRenderTarget | null = null;
+  private depthMat = new THREE.MeshBasicMaterial({ colorWrite: false });
+  constructor(private scene: THREE.Scene, private camera: THREE.Camera, private ao: GTAOPass | null, private w: number, private h: number) {
+    super();
+    this.needsSwap = false;
+  }
+  render(gl: THREE.WebGLRenderer, _write: THREE.WebGLRenderTarget, read: THREE.WebGLRenderTarget) {
+    let any = false;
+    this.scene.traverseVisible((o) => { if (!any && o.layers.mask & LATE_BIT) any = true; });
+    if (!any) return;
+    const cam = this.camera as THREE.PerspectiveCamera, scene = this.scene;
+    let depth = this.ao?.depthTexture as THREE.Texture | undefined;
+    if (!depth) {
+      // no AO pass this shot: draw the opaque scene's depth ourselves
+      this.own ??= new THREE.WebGLRenderTarget(this.w, this.h, { depthTexture: new THREE.DepthTexture(this.w, this.h) });
+      const hidden: THREE.Object3D[] = [];
+      scene.traverse((o) => {
+        const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined, mats = m ? (Array.isArray(m) ? m : [m]) : [];
+        if (o.visible && ((o as THREE.Sprite).isSprite || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || mats.some((x) => x.transparent || !x.depthWrite))) { o.visible = false; hidden.push(o); }
+      });
+      const bg = scene.background, ov = scene.overrideMaterial;
+      scene.background = null; scene.overrideMaterial = this.depthMat;
+      gl.setRenderTarget(this.own); gl.clear(); gl.render(scene, cam);
+      scene.background = bg; scene.overrideMaterial = ov;
+      hidden.forEach((o) => (o.visible = true));
+      depth = this.own.depthTexture!;
+    }
+    LATE_UNIFORMS.tSceneDepth.value = depth;
+    LATE_UNIFORMS.uSceneRes.value.set(this.w, this.h);
+    LATE_UNIFORMS.uCamNF.value.set(cam.near ?? 0.1, cam.far ?? 1000);
+    const mask = cam.layers.mask, bg = scene.background, auto = gl.autoClear;
+    cam.layers.set(LATE_LAYER); scene.background = null; gl.autoClear = false;
+    gl.setRenderTarget(this.renderToScreen ? null : read);
+    gl.render(scene, cam);
+    cam.layers.mask = mask; scene.background = bg; gl.autoClear = auto;
+  }
+  setSize(w: number, h: number) { this.w = w; this.h = h; this.own?.setSize(w, h); }
+  dispose() { this.own?.dispose(); this.depthMat.dispose(); }
+}
+
 /** tone mapping lives on the renderer, so it is re-applied whenever the active shot changes */
 export function applyToneMapping(gl: THREE.WebGLRenderer, post: PostParams): void {
   gl.setPixelRatio(1);
@@ -96,6 +159,7 @@ export function makePipeline(
   composer.setPixelRatio(1);
   composer.setSize(width, height);
   composer.addPass(new RenderPass(scene, camera));
+  let aoPass: GTAOPass | null = null;
   if (post.ao && post.ao.intensity > 0) {
     // The pass builds its sampling-noise texture from Math.random, which differs in every render tab. Feed it a
     // seeded generator while it is constructed so every tab gets the same texture.
@@ -125,7 +189,9 @@ export function makePipeline(
     ao.updateGtaoMaterial({ radius: post.ao.radius, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
     ao.blendIntensity = post.ao.intensity;
     composer.addPass(ao);
+    aoPass = ao;
   }
+  composer.addPass(new LatePass(scene, camera, aoPass, width, height));
   if (post.bloom.strength > 0) {
     composer.addPass(
       new UnrealBloomPass(new THREE.Vector2(width, height), post.bloom.strength, post.bloom.radius, post.bloom.threshold),

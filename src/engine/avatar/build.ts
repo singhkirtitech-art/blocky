@@ -60,7 +60,7 @@ export class Avatar {
     if (def.model) {
       // an imported skin: its textured parts were stored relative to these same joints
       const joint: Record<Joint, THREE.Object3D> = { lean: this.lean, head: this.head, hipL: this.hip.L, hipR: this.hip.R, shoulderL: this.shoulder.L, shoulderR: this.shoulder.R };
-      for (const p of skinModel(def.model).parts) {
+      for (const p of skinModel(def.model, def.without).parts) {
         const m = shadow(new THREE.Mesh(p.geometry, p.material));
         m.customDepthMaterial = p.depth;
         joint[p.attach].add(m);
@@ -142,6 +142,13 @@ export class Avatar {
     this.head.rotation.set(v("headPitch") * d2r, v("headYaw") * d2r, v("headRoll") * d2r, "YXZ");
     this.lean.rotation.x = v("torsoPitch") * d2r;
     this.lean.position.y = v("rootY");
+  }
+
+  /** a body part's joint, for things that ride on the character (effect "attach"): its local frame moves with the pose.
+   *  handL / handR: the shoulder joint (the hand is at local (±0.5, -2, 0), L = +x); head: the chin (top of head y 1.2);
+   *  torso: the body under torsoPitch (shoulders at y 4, x ±1; back face z -0.5); root: the feet, not leaning */
+  part(name: "handL" | "handR" | "head" | "torso" | "root") {
+    return name === "handL" ? this.shoulder.L : name === "handR" ? this.shoulder.R : name === "head" ? this.head : name === "torso" ? this.lean : this.root;
   }
 
   /** attachment point at the end of an arm (for held props and hand VFX) */

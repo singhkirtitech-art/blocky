@@ -15,11 +15,13 @@ import { sets } from "../sets";
 import { buildCrowd } from "../avatar/crowd";
 import { vfx } from "../vfx";
 import "../vfx/magic";
+import "../vfx/winter";
+import "../vfx/dragonsWorld";
 import { hash01 } from "../core/rng";
 import { makeFlame } from "../vfx";
 import { candleModel, lanternModel } from "../models/props";
 import type { Mouth } from "../avatar/faces";
-const UP = new THREE.Vector3(0, 1, 0), QT = new THREE.Quaternion();
+const UP = new THREE.Vector3(0, 1, 0), QT = new THREE.Quaternion(), AM = new THREE.Matrix4();
 
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["smallD", "o", "smallD", "smile"];                 // mouth shapes cycled while a word is spoken, 3 frames each
@@ -110,7 +112,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     const built = vfx.get(v.type)(v as Record<string, any>, seed + k * 101);
     scene.add(built.object);
     const q = v as Record<string, any>;   // "follow": index of the actor this effect travels with, "lag": frames it trails behind
-    return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0 };
+    // "attach": {actor, part: handL|handR|head|torso|root, offset: [x,y,z] in the part's frame, rot: [x,y,z] degrees}:
+    // the effect rides on that body part (e.g. a tiny dragon on a shoulder or in a palm), pose and all
+    const at = q.attach as { actor: number; part: "handL" | "handR" | "head" | "torso" | "root"; offset?: number[]; rot?: number[] } | undefined;
+    const attach = at ? { ...at, local: new THREE.Matrix4().compose(new THREE.Vector3(...((at.offset ?? [0, 0, 0]) as [number, number, number])),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(...((at.rot ?? [0, 0, 0]).map((d) => d * Math.PI / 180) as [number, number, number]), "YXZ")), new THREE.Vector3(1, 1, 1)) } : null;
+    return { ...built, follow: typeof q.follow === "number" ? (q.follow as number) : -1, lag: (q.lag as number) ?? 0, attach };
   });
   const crowds = (spec.crowds ?? []).map((c, k) => {
     const { y: cy, ...cs } = c;
@@ -160,6 +167,11 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       if (v.follow >= 0 && actors[v.follow]) {
         const who = actors[v.follow], [x, z, , , y] = who.at(local - v.lag);
         v.object.position.set(x - who.a.pos[0], y - (who.a.y ?? 0), z - who.a.pos[1]);
+      }
+      if (v.attach && actors[v.attach.actor]) {
+        const av = actors[v.attach.actor].av;
+        av.root.updateMatrixWorld(true);
+        AM.copy(av.part(v.attach.part).matrixWorld).multiply(v.attach.local).decompose(v.object.position, v.object.quaternion, v.object.scale);
       }
       v.update(local, camera);
     }

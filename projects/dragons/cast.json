@@ -1,0 +1,653 @@
+{
+ "kxyloc": {
+  "model": "itskxyloc",
+  "skin": "#f4f2ef",
+  "faceY": 0.08,
+  "without": [
+   "horns",
+   "crown",
+   "pet"
+  ]
+ },
+ "grandpa": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#d8d4ce",
+    "seed": 51
+   },
+   "shirt": {
+    "kind": "cardigan",
+    "color": "#5a6a3a",
+    "color2": "#e9e1d0"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#4a3f36"
+   },
+   "shoes": "#2a2026",
+   "acc": [
+    {
+     "kind": "glasses",
+     "color": "#8a7a5a"
+    },
+    {
+     "kind": "flatCap",
+     "color": "#6a5e4a",
+     "color2": "#4a4034"
+    }
+   ]
+  }
+ },
+ "hugo": {
+  "skin": "#f4d3b5",
+  "rbx": {
+   "hair": {
+    "style": "spiky",
+    "color": "#a8461e",
+    "tips": "#d0682c",
+    "seed": 52
+   },
+   "shirt": {
+    "kind": "jacket",
+    "color": "#e8642a",
+    "color2": "#2a2a30",
+    "print": "bolt",
+    "printColor": "#ffd27a"
+   },
+   "pants": {
+    "kind": "joggers",
+    "color": "#2a2a30",
+    "color2": "#e8642a"
+   },
+   "shoes": "#f2f2f2"
+  }
+ },
+ "pell": {
+  "skin": "#ffcc99",
+  "rbx": {
+   "hair": {
+    "style": "bun",
+    "color": "#ece8e2",
+    "seed": 53
+   },
+   "shirt": {
+    "kind": "cardigan",
+    "color": "#c86a8a",
+    "color2": "#f4e8ec"
+   },
+   "pants": {
+    "kind": "skirt",
+    "color": "#4a3a5a",
+    "color2": "#4a3a5a"
+   },
+   "shoes": "#2a2026",
+   "acc": [
+    {
+     "kind": "glasses",
+     "color": "#b8a060"
+    }
+   ]
+  }
+ },
+ "mayor": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#b8b4ae",
+    "seed": 29
+   },
+   "shirt": {
+    "kind": "jacket",
+    "color": "#1e2a4a",
+    "color2": "#e8e4dc"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#1e2236"
+   },
+   "shoes": "#141018",
+   "acc": [
+    {
+     "kind": "chain",
+     "color": "#e0b040",
+     "color2": "#1e3a8a"
+    },
+    {
+     "kind": "glasses",
+     "color": "#2a2a2e"
+    }
+   ]
+  }
+ },
+ "fireKid": {
+  "skin": "#cc8e69",
+  "rbx": {
+   "hair": {
+    "style": "messy",
+    "color": "#2a1c14",
+    "seed": 61
+   },
+   "shirt": {
+    "kind": "hoodie",
+    "color": "#c8302a",
+    "color2": "#ffffff",
+    "print": "star",
+    "printColor": "#ffd27a"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#2c3e5c"
+   },
+   "shoes": "#f2f2f2"
+  }
+ },
+ "windKid": {
+  "skin": "#f4d3b5",
+  "rbx": {
+   "hair": {
+    "style": "swoop",
+    "color": "#f1efe8",
+    "tips": "#9ad0ff",
+    "seed": 62
+   },
+   "shirt": {
+    "kind": "tee",
+    "color": "#7ac0f0",
+    "print": "stripe",
+    "printColor": "#ffffff"
+   },
+   "pants": {
+    "kind": "shorts",
+    "color": "#e8eef4"
+   },
+   "shoes": "#f2f2f2",
+   "acc": [
+    {
+     "kind": "cap",
+     "color": "#f2f2f2",
+     "color2": "#7ac0f0"
+    }
+   ]
+  }
+ },
+ "stoneKid": {
+  "skin": "#7c5c46",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#17120f",
+    "seed": 63
+   },
+   "shirt": {
+    "kind": "flannel",
+    "color": "#6a7a5a",
+    "color2": "#2a3020",
+    "printColor": "#d8d0b8"
+   },
+   "pants": {
+    "kind": "cargo",
+    "color": "#5d5a48"
+   },
+   "shoes": "#3a2a20"
+  }
+ },
+ "kid4": {
+  "skin": "#ffcc99",
+  "rbx": {
+   "hair": {
+    "style": "ponytail",
+    "color": "#e8c46a",
+    "seed": 64
+   },
+   "shirt": {
+    "kind": "tee",
+    "color": "#3fbf8f",
+    "print": "heart",
+    "printColor": "#ffffff"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#3a5a8c"
+   },
+   "shoes": "#f2f2f2",
+   "acc": [
+    {
+     "kind": "bow",
+     "color": "#ff8fb8"
+    }
+   ]
+  }
+ },
+ "kid5": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "curly",
+    "color": "#3a2418",
+    "seed": 65
+   },
+   "shirt": {
+    "kind": "hoodie",
+    "color": "#e8c040",
+    "color2": "#ffffff",
+    "print": "smile",
+    "printColor": "#3a2a10"
+   },
+   "pants": {
+    "kind": "joggers",
+    "color": "#3a3a40"
+   },
+   "shoes": "#f2f2f2"
+  }
+ },
+ "kid6": {
+  "skin": "#5a4c42",
+  "rbx": {
+   "hair": {
+    "style": "fluffy",
+    "color": "#0f0c0a",
+    "seed": 66
+   },
+   "shirt": {
+    "kind": "sweater",
+    "color": "#8a5ab0"
+   },
+   "pants": {
+    "kind": "shorts",
+    "color": "#2a2a2e"
+   },
+   "shoes": "#f2f2f2"
+  }
+ },
+ "town1": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "messy",
+    "color": "#4a2e1c",
+    "seed": 71
+   },
+   "shirt": {
+    "kind": "coat",
+    "color": "#e8c040",
+    "color2": "#8a6a10"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#3a5a8c"
+   },
+   "shoes": "#2a2a2e",
+   "acc": [
+    {
+     "kind": "boots",
+     "color": "#2a5a3a",
+     "color2": "#2a5a3a"
+    }
+   ]
+  }
+ },
+ "town2": {
+  "skin": "#ffcc99",
+  "rbx": {
+   "hair": {
+    "style": "bob",
+    "color": "#17120f",
+    "seed": 72
+   },
+   "shirt": {
+    "kind": "coat",
+    "color": "#c8302a",
+    "color2": "#5a1a14"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#2b2726"
+   },
+   "shoes": "#141018",
+   "acc": [
+    {
+     "kind": "boots",
+     "color": "#e8c040",
+     "color2": "#e8c040"
+    }
+   ]
+  }
+ },
+ "town3": {
+  "skin": "#cc8e69",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#17120f",
+    "seed": 73
+   },
+   "shirt": {
+    "kind": "coat",
+    "color": "#2a6a8a",
+    "color2": "#12303e"
+   },
+   "pants": {
+    "kind": "cargo",
+    "color": "#5d5a48"
+   },
+   "shoes": "#2a2a2e",
+   "acc": [
+    {
+     "kind": "cap",
+     "color": "#2a2a2e",
+     "color2": "#2a2a2e"
+    }
+   ]
+  }
+ },
+ "town4": {
+  "skin": "#f4d3b5",
+  "rbx": {
+   "hair": {
+    "style": "long",
+    "color": "#7a3a22",
+    "seed": 74
+   },
+   "shirt": {
+    "kind": "coat",
+    "color": "#3a7a4a",
+    "color2": "#1a3a22"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#1f2a3e"
+   },
+   "shoes": "#3a2a20",
+   "acc": [
+    {
+     "kind": "scarf",
+     "color": "#e8c040"
+    }
+   ]
+  }
+ },
+ "town5": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "bun",
+    "color": "#a8a4a0",
+    "seed": 75
+   },
+   "shirt": {
+    "kind": "cardigan",
+    "color": "#2f7f7a",
+    "color2": "#f1ece4"
+   },
+   "pants": {
+    "kind": "skirt",
+    "color": "#3a3a48",
+    "color2": "#3a3a48"
+   },
+   "shoes": "#2a2026"
+  }
+ },
+ "town6": {
+  "skin": "#7c5c46",
+  "rbx": {
+   "hair": {
+    "style": "curly",
+    "color": "#1a1412",
+    "seed": 76
+   },
+   "shirt": {
+    "kind": "jacket",
+    "color": "#5b6b3a",
+    "color2": "#2a2a22"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#1f2a3e"
+   },
+   "shoes": "#3a2a20"
+  }
+ },
+ "busdriver": {
+  "skin": "#cc8e69",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#17120f",
+    "seed": 23
+   },
+   "shirt": {
+    "kind": "coat",
+    "color": "#2a3a5a",
+    "color2": "#1a2238",
+    "printColor": "#e0b040"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#2b2726"
+   },
+   "shoes": "#141018",
+   "acc": [
+    {
+     "kind": "cap",
+     "color": "#2a3a5a",
+     "color2": "#1a2238"
+    }
+   ]
+  }
+ },
+ "grandpa_rain": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#d8d4ce",
+    "seed": 51
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#3e5e44",
+    "color2": "#6a4a2e",
+    "printColor": "#d8c090"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#4a3f36"
+   },
+   "shoes": "#2a2026",
+   "acc": [
+    {
+     "kind": "glasses",
+     "color": "#8a7a5a"
+    },
+    {
+     "kind": "flatCap",
+     "color": "#6a5e4a",
+     "color2": "#4a4034"
+    },
+    {
+     "kind": "wellies",
+     "color": "#2e4a34",
+     "color2": "#4a3a2a"
+    }
+   ]
+  }
+ },
+ "pell_rain": {
+  "skin": "#ffcc99",
+  "rbx": {
+   "hair": {
+    "style": "bun",
+    "color": "#ece8e2",
+    "seed": 53
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#24324e",
+    "color2": "#c86a8a",
+    "printColor": "#f2e8d0"
+   },
+   "pants": {
+    "kind": "skirt",
+    "color": "#4a3a5a",
+    "color2": "#4a3a5a"
+   },
+   "shoes": "#2a2026",
+   "acc": [
+    {
+     "kind": "glasses",
+     "color": "#b8a060"
+    },
+    {
+     "kind": "hood",
+     "color": "#24324e",
+     "color2": "#c86a8a"
+    },
+    {
+     "kind": "wellies",
+     "color": "#c8302a",
+     "color2": "#f2e8d0"
+    }
+   ]
+  }
+ },
+ "hugo_rain": {
+  "skin": "#f4d3b5",
+  "rbx": {
+   "hair": {
+    "style": "spiky",
+    "color": "#a8461e",
+    "tips": "#d0682c",
+    "seed": 52
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#c8302a",
+    "color2": "#2a2a30",
+    "printColor": "#e8d0a0"
+   },
+   "pants": {
+    "kind": "joggers",
+    "color": "#2a2a30",
+    "color2": "#e8642a"
+   },
+   "shoes": "#f2f2f2",
+   "acc": [
+    {
+     "kind": "hood",
+     "color": "#c8302a",
+     "color2": "#2a2a30"
+    },
+    {
+     "kind": "wellies",
+     "color": "#f2c230",
+     "color2": "#2a2a30"
+    }
+   ]
+  }
+ },
+ "fireKid_rain": {
+  "skin": "#cc8e69",
+  "rbx": {
+   "hair": {
+    "style": "messy",
+    "color": "#2a1c14",
+    "seed": 61
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#f2c230",
+    "color2": "#c8302a",
+    "printColor": "#f6f0e0"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#2c3e5c"
+   },
+   "shoes": "#f2f2f2",
+   "acc": [
+    {
+     "kind": "wellies",
+     "color": "#c8302a",
+     "color2": "#f2c230"
+    }
+   ]
+  }
+ },
+ "kid4_rain": {
+  "skin": "#ffcc99",
+  "rbx": {
+   "hair": {
+    "style": "ponytail",
+    "color": "#e8c46a",
+    "seed": 64
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#3e8e5a",
+    "color2": "#f2e8d0",
+    "printColor": "#f6f0e0"
+   },
+   "pants": {
+    "kind": "jeans",
+    "color": "#3a5a8c"
+   },
+   "shoes": "#f2f2f2",
+   "acc": [
+    {
+     "kind": "bow",
+     "color": "#ff8fb8"
+    },
+    {
+     "kind": "hood",
+     "color": "#3e8e5a",
+     "color2": "#f2e8d0"
+    },
+    {
+     "kind": "wellies",
+     "color": "#ff8fb8",
+     "color2": "#ffffff"
+    }
+   ]
+  }
+ },
+ "mayor_rain": {
+  "skin": "#eab892",
+  "rbx": {
+   "hair": {
+    "style": "buzz",
+    "color": "#b8b4ae",
+    "seed": 29
+   },
+   "shirt": {
+    "kind": "slicker",
+    "color": "#1e2a4a",
+    "color2": "#8a7a5a",
+    "printColor": "#e0b040"
+   },
+   "pants": {
+    "kind": "slacks",
+    "color": "#1e2236"
+   },
+   "shoes": "#141018",
+   "acc": [
+    {
+     "kind": "chain",
+     "color": "#e0b040",
+     "color2": "#1e3a8a"
+    },
+    {
+     "kind": "glasses",
+     "color": "#2a2a2e"
+    },
+    {
+     "kind": "wellies",
+     "color": "#141018",
+     "color2": "#3a3a40"
+    }
+   ]
+  }
+ }
+}

@@ -26,6 +26,8 @@ export const characterDef = z.object({
   /** an imported skin (scripts/import_skin.py): textured body and accessories; the head stays engine-drawn in `skin` */
   model: z.string().regex(/^[a-z][a-z0-9_]*$/).optional(),
   rbx: rbx.optional(),
+  /** pieces of an imported skin's accessories left off (src/engine/avatar/models/index.ts, PIECES): e.g. ["horns", "pet"] */
+  without: z.array(z.enum(["horns", "crown", "pet"])).optional(),
   skin: hex,
   /** move the face decal down (+) or up (-), in head heights: for hair or a fringe that hangs over the eyes */
   faceY: z.number().min(-0.15).max(0.2).optional(),

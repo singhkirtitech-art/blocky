@@ -71,3 +71,49 @@ export const evalClip = (id: string, f: number): Pose => {
   for (const [name, keys] of Object.entries(c.tracks)) pose[name] = evalTrack(keys, lf);
   return pose;
 };
+// ---- Don't Answer The Midnight Knock
+// a fist knocking on a door: the (rigid) right arm raised above horizontal, chopping down to horizontal on each strike.
+// Strike frames (local): knock3 = "knock, knock, knock" at 8, 17, 26; knockGran = "knock-knock, knock" at 8, 13, 27.
+// Give the frontDoor effect the same frames (+ the clip's "at") as its knocks.
+const strikes = (fs: number[]) => {
+  const k: { f: number; v: number; ease?: "snap" | "smooth" | "sine" }[] = [{ f: 0, v: 0 }, { f: 4, v: 112, ease: "smooth" }];
+  for (const f of fs) k.push({ f: f - 2, v: 116, ease: "smooth" }, { f, v: 90, ease: "snap" }, { f: f + 2, v: 108, ease: "smooth" });
+  k.push({ f: fs[fs.length - 1] + 8, v: 100, ease: "smooth" });
+  return k;
+};
+clips.add("knock3", { tracks: { "R.shoulderPitch": strikes([8, 17, 26]), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "smooth" }], torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "smooth" }] } });
+clips.add("knockGran", { tracks: { "R.shoulderPitch": strikes([8, 13, 27]), "R.shoulderRoll": [{ f: 0, v: 0 }, { f: 4, v: -8, ease: "smooth" }], torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: 6, ease: "smooth" }] } });
+// hammering boards: the right arm chops down every 14 frames, the left holds the board against the door
+clips.add("hammer", {
+  loop: true, period: 14,
+  tracks: {
+    "R.shoulderPitch": [{ f: 0, v: 150 }, { f: 9, v: 158, ease: "smooth" }, { f: 12, v: 96, ease: "snap" }, { f: 14, v: 150, ease: "smooth" }],
+    "L.shoulderPitch": [{ f: 0, v: 88 }, { f: 14, v: 88 }], "L.shoulderRoll": [{ f: 0, v: 10 }, { f: 14, v: 10 }],
+  },
+});
+// "sorry!": a quick little bow with the head down, then back up
+clips.add("bowSorry", { tracks: { torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 32, ease: "smooth" }, { f: 22, v: 32 }, { f: 30, v: 0, ease: "smooth" }], headPitch: [{ f: 0, v: 0 }, { f: 6, v: 14, ease: "smooth" }, { f: 22, v: 14 }, { f: 30, v: 0, ease: "smooth" }] } });
+// both hands forward on a bike's handlebar (layer after "walk": it takes over the arms)
+clips.add("pushBike", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 52 }]), "L.shoulderRoll": [{ f: 0, v: -6 }], "R.shoulderRoll": [{ f: 0, v: -6 }] } });
+// ---- Dragons Hatch On Birthdays
+// "no": the head shakes three times, then settles
+clips.add("shakeHead", { tracks: { headYaw: [{ f: 0, v: 0 }, { f: 4, v: 20, ease: "smooth" }, { f: 9, v: -20, ease: "smooth" }, { f: 14, v: 18, ease: "smooth" }, { f: 19, v: -14, ease: "smooth" }, { f: 25, v: 0, ease: "smooth" }] } });
+// shaking a pepper pot over something: the right arm forward and a little up, jerking up and down every 6 frames
+clips.add("shakePot", { loop: true, period: 6, tracks: { "R.shoulderPitch": [{ f: 0, v: 96 }, { f: 2, v: 122, ease: "snap" }, { f: 6, v: 96, ease: "smooth" }], "R.shoulderRoll": [{ f: 0, v: -10 }], torsoPitch: [{ f: 0, v: 6 }] } });
+// begging: both hands forward and together, leaning in, looking up
+clips.add("plead", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 6, v: 72, ease: "smooth" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 6, v: -16, ease: "smooth" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 6, v: 10, ease: "smooth" }], headPitch: [{ f: 0, v: 0 }, { f: 6, v: -10, ease: "smooth" }] } });
+// sitting on the ground, legs out in front (the body drops so the seat is on the ground), hands resting on the knees
+clips.add("sitGround", { tracks: { "L.hipPitch": [{ f: 0, v: 90 }], "R.hipPitch": [{ f: 0, v: 90 }], rootY: [{ f: 0, v: -1.5 }], ...both("shoulderPitch", [{ f: 0, v: 34 }]), torsoPitch: [{ f: 0, v: -4 }] } });
+// sitting on the ground hugging the knees (cold, wet, worried): knees up is not possible with rigid legs, so the arms wrap forward
+clips.add("sitHug", { tracks: { "L.hipPitch": [{ f: 0, v: 90 }], "R.hipPitch": [{ f: 0, v: 90 }], rootY: [{ f: 0, v: -1.5 }], ...both("shoulderPitch", [{ f: 0, v: 62 }]), ...both("shoulderRoll", [{ f: 0, v: -22 }]), torsoPitch: [{ f: 0, v: 14 }] } });
+// warming both hands at a fire: arms forward, palms toward it, a slight lean in
+clips.add("warmHands", { tracks: { ...both("shoulderPitch", [{ f: 0, v: 0 }, { f: 8, v: 78, ease: "smooth" }]), ...both("shoulderRoll", [{ f: 0, v: 0 }, { f: 8, v: 6, ease: "smooth" }]), torsoPitch: [{ f: 0, v: 0 }, { f: 8, v: 7, ease: "smooth" }] } });
+// pointing at someone and laughing: the right arm snaps forward and stays, the body leans back
+clips.add("pointAt", { tracks: { "R.shoulderPitch": [{ f: 0, v: 0 }, { f: 3, v: 92, ease: "snap" }, { f: 5, v: 88 }], torsoPitch: [{ f: 0, v: 0 }, { f: 4, v: -9, ease: "smooth" }, { f: 12, v: -5, ease: "smooth" }] } });
+// laughing: the shoulders bounce
+clips.add("laughLoop", { loop: true, period: 8, tracks: { torsoPitch: [{ f: 0, v: -6 }, { f: 4, v: -2, ease: "sine" }, { f: 8, v: -6, ease: "sine" }], headPitch: [{ f: 0, v: -8 }, { f: 4, v: -3, ease: "sine" }, { f: 8, v: -8, ease: "sine" }] } });
+// both arms out for balance (standing on a roof ridge), a little wobble
+clips.add("balance", { loop: true, period: 40, tracks: { ...both("shoulderRoll", [{ f: 0, v: 62 }, { f: 20, v: 70, ease: "sine" }, { f: 40, v: 62, ease: "sine" }]), torsoPitch: [{ f: 0, v: 2 }, { f: 20, v: -2, ease: "sine" }, { f: 40, v: 2, ease: "sine" }] } });
+// cuddling something in both arms (Mrs. Pell and her cats, Dragons Hatch On Birthdays): arms forward and in, the hands
+// meeting under the cat, a slow rocking sway, the head tipped down to it. Hold a sitting cat with the "torso" attach.
+clips.add("cradle", { loop: true, period: 60, tracks: { ...both("shoulderPitch", [{ f: 0, v: 58 }, { f: 30, v: 63, ease: "sine" }, { f: 60, v: 58, ease: "sine" }]), ...both("shoulderRoll", [{ f: 0, v: -30 }]), torsoPitch: [{ f: 0, v: 4 }, { f: 30, v: 7, ease: "sine" }, { f: 60, v: 4, ease: "sine" }], headPitch: [{ f: 0, v: 12 }], headRoll: [{ f: 0, v: -5 }, { f: 30, v: 5, ease: "sine" }, { f: 60, v: -5, ease: "sine" }] } });
