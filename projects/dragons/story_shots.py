@@ -81,7 +81,7 @@ S("birthday", at(100), "kitchen", [A("kxyloc", -1.0, -5.0, 10, "worried", faces=
   cam([0.7, 3.9, -3.6], [0.8, 5.2, 6.5], push=0.22),
   vfx=[props(M("cake", [1.6, 2.9, -3.4])), DRAGON("pip", EGG, 0, "egg", acts=[ACT("hatch", L(105), pop=L(107))])], sfx=[SFX("loading_soft", 104, gain=-6)], setParams=SIDE(0.9, -3.2, length=3.2))
 S("pip", at(106), "kitchen", [A("kxyloc", -1.0, -5.0, 10, "hollowShock", faces=[(107, "bigHappy")])],
-  cam([0.2, 3.3, -3], [0.9, 3.9, 0.6], push=0.06), vfx=[props(M("cake", [1.6, 2.9, -3.4])), DRAGON("pip", EGG, 20, "egg", acts=[ACT("hatch", -L(106) + 30, pop=L(107))])],
+  cam([0.2, 3.6, -3], [1.0, 4.1, 1.4], push=0.06), vfx=[props(M("cake", [1.6, 2.9, -3.4])), DRAGON("pip", EGG, 20, "egg", acts=[ACT("hatch", fr(105) - fr(106), pop=L(107))])],   # the same hatch as the shot before, carried over the cut: the cap pops on "Pip"
   sfx=[SFX("bell_pop", 107)], setParams=SIDE(0.9, -3.2, length=3.2))
 S("hamster", at(108), "kitchen", [A("kxyloc", 0, -4, 10, "dotSmile", faces=[(113, "happyArcs")], clips=[HELD("presentPlate")])],
   cam([-0.5, 3.6, -2.6], [0.9, 4.0, 1.2], push=0.06), vfx=[PIP_ON(0, "palm", acts=[ACT("look", 0, at=[1.0, 4.0, 1.5]), ACT("blink", 22)])], sfx=[SFX("pop_soft_in", 113)])
@@ -162,7 +162,7 @@ WINDS = [DRAGON("wind", [-6 + 6 * i, 9 + (i % 2), -30 - 3 * i], 180, "fly", acts
 S("blow", at(209), "rainday", [], cam([0, 6, -40], [9, 12, -6], push=0.15), vfx=[RAIN(1.2), *WINDS, FLOOD(2.0)], sfx=[SFX("wind_dark", 213, dur="shot", gain=-6), SFX("wing_flap", at_=0, gain=-10)])
 S("waves", at(218), "rainday", [], cam([-2, 3, -40], [6, 4.5, -18], push=0.12), vfx=[RAIN(1.2), FLOOD(2.1, waveDir=[0, 1], waveLength=18, waves=[{"f": 0, "amp": 0.8}, {"f": 20, "amp": 1.4}], debris=10)],
   sfx=[SFX("wave_crash", 219, gain=-2)])
-S("bigger", at(221), "rainday", [A("town2", 6.5, -18, -100, "scream", y=2.6)], cam([4.5, 4.0, -19.5], [-3.5, 8.0, -5.0], push=0.08, shake=IMPACT(L(222), 0.8)),   # above the crest (water up to y 4.8), not under it
+S("bigger", at(221), "rainday", [A("town2", 6.5, -18, -40, "scream", y=2.6)], cam([5.0, 4.8, -19.0], [-2.5, 6.2, -6.0], push=0.08, shake=IMPACT(L(222), 0.8)),   # above the crest (water up to y 4.8), not under it; she turns to us screaming
   vfx=[RAIN(1.2), FLOOD(2.2, waveDir=[0, 1], waveLength=18, waves=[{"f": 0, "amp": 1.4}, {"f": L(222), "amp": 2.6}], debris=10)], sfx=[SFX("wave_crash", 221, gain=0), SFX("splash", 222)])
 # the riders keep their seats: the same straight two-key paths as their dragons (a dragon's two-key path is linear too)
 S("stone", at(223), "rainday", [A("town1", -2.5, -12, 0, "worried", clips=[HELD("sitGround")], y=4.6, path=[{"f": 0, "pos": [-2.5, -12], "y": 4.6}, {"f": 60, "pos": [-2.5, -6], "y": 4.6}]),
@@ -207,7 +207,7 @@ S("pepperout", at(287), "night", [A("grandpa", rx, rz + 3, ryaw + 60, "smug", cl
 S("pipsneeze", at(294), "night", [A("kxyloc", rx, rz, ryaw, "blank", clips=[HELD("presentPlate")], y=ry)],
   close(rx, rz, side=6.0, dist=1.8, y=ry, ty=4.2), vfx=[RAIN(1.2), PIP_ON(0, "palm", acts=[ACT("sneeze", L(295))]), BUBBLES(burst={"f0": L(295) + 4, "from": "pip", "count": 1, "sizes": [0.4, 0.4]})],
   sfx=[SFX("bloop", 295)])
-S("grape", at(296), "night", [A("kxyloc", rx, rz, ryaw, "blank", faces=[(303, "deadpan")], y=ry)], close(rx, rz, side=6.5, dist=-1.2, y=ry, ty=5.0),
+S("grape", at(296), "night", [A("kxyloc", rx, rz, ryaw, "blank", faces=[(302, "deadpan")], y=ry)], close(rx, rz, side=6.5, dist=-1.2, y=ry, ty=5.0),
   vfx=[RAIN(1.2), BUBBLES(items=[{"f0": -40, "from": [rx, ry + 5.4, rz - 1.4], "size": 0.4, "path": [{"f": 0, "pos": [rx + 0.4, ry + 5.2, rz - 1.4]}, {"f": 60, "pos": [rx + 0.8, ry + 6.2, rz - 1.2]}]}])])
 S("notenough", at(303), "night", [A("kxyloc", rx, rz, ryaw, "deadpan", y=ry), A("grandpa", rx, rz + 3, ryaw + 60, "worried", y=ry)],
   cam([rx - 2, ry + 1, rz + 1.5], [rx + 10, ry + 7, rz + 8], push=0.12), vfx=[RAIN(1.4), FLOOD(NIGHT_WATER + 0.4)], sfx=[SFX("flood_rush", at_=0, dur="shot", gain=-10)])

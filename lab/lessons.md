@@ -122,6 +122,11 @@ Earlier:
   4 studs off the camera's line at 3.5 studs is not in the frame, however the yaw is set.
 - **A walking crowd turns round at the end of its box.** For a one-way flight (fleeing a flood), make the box much longer
   than the run in the shot and let it reach far behind the camera, and leave a lane clear round the camera's x.
+- **An action carried over a cut keeps its absolute start** (Dragons, 2026-12-12): the egg's hatch in the second shot
+  was given a guessed start after the shot's end, so the egg never hatched on screen. Write the second shot's start as
+  `fr(word) - fr(cue)` (negative), and scan final.json for acts, faces and clips that start at or after the shot's last
+  frame.
+- **A camera below the water line films grey murk.** In flood shots keep the lens above level + wave amplitude + 0.6.
 - **Sky bubbles near a low camera fill the frame.** Keep the `sky` area beyond the subject (or above the camera by more
   than the bubbles' size) for shots near the ground.
 
