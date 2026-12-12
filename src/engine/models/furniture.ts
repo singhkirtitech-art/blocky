@@ -157,7 +157,7 @@ const pillow = (k: Kit, m: THREE.Material, size: V3, x: THREE.Matrix4) => {
 const mat4 = (pos: V3, rot: V3 = [0, 0, 0]) => new THREE.Matrix4().compose(new THREE.Vector3(...pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(rot.map((d) => (d * Math.PI) / 180) as V3))), new THREE.Vector3(1, 1, 1));
 
 // ---------------------------------------------------------------- bed
-export type BedParams = { width?: number; length?: number; wood?: string; sheet?: string; duvet?: string; duvetDark?: string; pillow?: string;
+export type BedParams = { width?: number; length?: number; wood?: string; sheet?: string; /** colour, or "none" for a bare made-up mattress */ duvet?: string; duvetDark?: string; pillow?: string;
   /** a folded throw over the foot of the bed (colour; "" for none) and its stripe */ throw?: string; throwAccent?: string; /** a small square cushion */ cushion?: string };
 /** a wooden bed: headboard and footboard with turned feet, square posts, moulded caps and ball finials, an arched top
  *  rail and moulded panels; side rails; a rounded mattress in its fitted sheet; a quilted duvet hanging over the sides
@@ -202,18 +202,19 @@ export const bedModel = (p: BedParams, seed: number): Built => {
   const sheet = cloth(p.sheet ?? "#e8e2f0", { scale: 1.2 }), mTop = 2.0, mHalf = inner / 2 - 0.02, mz0 = -L / 2 + s + 0.02, mz1 = L / 2 - s - 0.02;
   k.box([inner - 0.04, mTop - 1.08, mz1 - mz0], sheet, { pos: [0, (mTop + 1.08) / 2, (mz0 + mz1) / 2] }, 0.17);
   // duvet: quilted, from below the pillows to the foot, hanging over both sides
-  const duvet = cloth(p.duvet ?? "#8a7aa8", { scale: 1.6, dark: p.duvetDark }), td = 0.22, dz0 = mz0 + 1.85;
+  const td = 0.22, dz0 = mz0 + 1.85, bare = p.duvet === "none"; // "none": just the made-up mattress (a Blender quilt goes on top)
+  const duvet = cloth(bare ? "#8a7aa8" : p.duvet ?? "#8a7aa8", { scale: 1.6, dark: p.duvetDark });
   const dHalf = mHalf + td / 2 + 0.03, dTop = mTop + td / 2 + 0.01;
-  k.add(drapeGeo({ halfW: dHalf, yTop: dTop, th: td, hem: 1.28, z0: dz0, z1: mz1 - 0.02, rc: 0.17 + td / 2 + 0.03, quilt: 0.06, cell: 0.82, folds: 0.045, seed }), duvet);
+  if (!bare) k.add(drapeGeo({ halfW: dHalf, yTop: dTop, th: td, hem: 1.28, z0: dz0, z1: mz1 - 0.02, rc: 0.17 + td / 2 + 0.03, quilt: 0.06, cell: 0.82, folds: 0.045, seed }), duvet);
   // the top sheet folded back over the duvet's head end
   const tf = 0.09;
-  k.add(drapeGeo({ halfW: dHalf + td / 2 + tf / 2 + 0.07, yTop: dTop + td / 2 + tf / 2 + 0.065, th: tf, hem: 1.5, z0: dz0 - 0.08, z1: dz0 + 0.75, rc: 0.4, folds: 0.02, seed: seed + 1 }), sheet);
+  if (!bare) k.add(drapeGeo({ halfW: dHalf + td / 2 + tf / 2 + 0.07, yTop: dTop + td / 2 + tf / 2 + 0.065, th: tf, hem: 1.5, z0: dz0 - 0.08, z1: dz0 + 0.75, rc: 0.4, folds: 0.02, seed: seed + 1 }), sheet);
   // pillows leaning back on the headboard, a cushion in front
   const pil = cloth(p.pillow ?? "#ece6f4", { scale: 1.0 });
   for (const sx of [-1, 1]) pillow(k, pil, [2.0, 0.56, 1.2], mat4([sx * 1.06, mTop + 0.3, mz0 + 0.5], [24, sx * (2 + r() * 3), sx * 1.5]));
   if (p.cushion !== "") pillow(k, cloth(p.cushion ?? "#5a4a7a", { pattern: "check", accent: "#7a6a9a", scale: 0.8 }), [0.95, 0.34, 0.95], mat4([0.25, mTop + 0.45, mz0 + 1.2], [65, -8, 4]));
   // throw folded over the foot
-  if (p.throw !== "") {
+  if (p.throw !== "" && !bare) {
     const thr = cloth(p.throw ?? "#4a3a5a", { pattern: "stripe", accent: p.throwAccent ?? "#c8b8e0", scale: 2.2 }), tt = 0.07;
     k.add(drapeGeo({ halfW: dHalf + td / 2 + tt / 2 + 0.17, yTop: dTop + td / 2 + 0.06 + tt / 2 + 0.02, th: tt, hem: 0.9, z0: mz1 - 1.75, z1: mz1 - 0.45, rc: 0.5, folds: 0.05, seed: seed + 2 }), thr);
   }

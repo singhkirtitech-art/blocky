@@ -99,6 +99,32 @@ Earlier:
   solid black oval eyes with a shine, set close together, simple line mouths, no nose and no blush. When hair hangs over
   the eyes, lower the face with `faceY` in cast.json (the narrator uses 0.08). Hair and hats cast no shadow on the head.
 
+- **Nobody lip-syncs** (the user, 2026-12-08): the narration is a voice-over; characters never talk on screen.
+- **Night key light must come from the camera's side** (Dragons Hatch On Birthdays, 2026-12-12). A look's key light has a
+  fixed direction; a camera on the other side sees every face black against the night. The dragons generator swings the
+  key round per shot (`key_from_camera` in projects/dragons/make_story.py); do the same in every night generator.
+- **Check close-ups against where the actor faces.** `close(x, z, side, dist)` puts the camera at (x + side, z + dist):
+  for an actor facing +x it must be the side offset that is large, or you film an ear. Build-video only warns about
+  backs that block the view, not about profiles.
+- **People in bubbles, on dragons and on roofs:** stand them on measured spots, never guessed ones. A bubble's passenger
+  stands at centre.y - 0.75 * size / 2 (give the bubble `pos`, no `from`/`f0`, when it is already round them; use
+  `rider_path` for a moving one). A rider's dragon with `follow` gets only the seat offset in its y, because follow adds
+  the rider's whole height. Roof spots come from `roofSpots()` (sets/wetStreet.ts).
+- **Steam where fire meets water whites out the frame** when the hit is less than about 25 studs from the camera: leave
+  `hit` out or aim it far away.
+- **QA renders on this cloud machine are CPU-bound** (software WebGL, 4 cores): one render at a time, props `scale` 0.6
+  for contact sheets (the internal render scale; it does not change the composition size).
+- **Everything placed at a height needs something under it** (Dragons, 2026-12-12): the egg and cake were set at table
+  height (y 2.9) four studs away from the only table, and floated in four shots. Give a prop at a height a surface
+  (a `dressingExtra` table) or put it on the set's own surface, and look for floating props on the board.
+- **Frame against the real frame size:** the composition is 720 x 960 (3:4), so the horizontal half-view is
+  tan(fov/2) * 0.75. Before rendering a two-shot, project the faces and the prop (a 20-line script does it): a narrator
+  4 studs off the camera's line at 3.5 studs is not in the frame, however the yaw is set.
+- **A walking crowd turns round at the end of its box.** For a one-way flight (fleeing a flood), make the box much longer
+  than the run in the shot and let it reach far behind the camera, and leave a lane clear round the camera's x.
+- **Sky bubbles near a low camera fill the frame.** Keep the `sky` area beyond the subject (or above the camera by more
+  than the bubbles' size) for shots near the ground.
+
 ## Built in
 
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).

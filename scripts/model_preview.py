@@ -3,11 +3,13 @@ Turns a model-preview spec into props for the Final composition: one single-fram
 spec: {"look": "INTERIOR_NEUTRAL", "set": "modelStudio", "setParams": {}, "scaleRef": true,
        "views": [{"label": "cake 3/4", "items": [props items], "cam": {"pos": [x,y,z], "target": [x,y,z], "fov": 40},
                   "actors": [...], "look": "...", "set": "...", "setParams": {...}, "lookOverrides": {...}, "vfx": [...]}]}
+castFile (optional) adds/overrides characters from a project's cast.json.
 scaleRef puts the narrator (5 studs tall) beside the model at x = scaleRef_x (default 4) so sizes can be judged."""
 import json, os, sys
 spec = json.load(open(sys.argv[1]))
 here = os.path.dirname(os.path.abspath(__file__))
 cast = json.load(open(os.path.join(here, "..", "projects", "candles", "final.json")))["shots"]["cast"]
+if spec.get("castFile"): cast = {**cast, **json.load(open(spec["castFile"]))}  # e.g. projects/knock/cast.json
 shots, caps = [], []
 for i, v in enumerate(spec["views"]):
     actors = list(v.get("actors", []))
