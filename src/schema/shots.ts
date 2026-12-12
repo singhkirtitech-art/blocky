@@ -74,6 +74,10 @@ export const shotsFile = z.object({ fps: z.literal(30), width: z.number().int(),
   /** the characters of this video (same format as cast.json); optional */
   cast: castFile.optional(),
   /** sun shadow map resolution (default 4096; 2048 renders much faster on a software GL) */
-  shadowMap: z.number().int().min(512).max(8192).optional() }).strict();
+  shadowMap: z.number().int().min(512).max(8192).optional(),
+  /** "roblox": gestures ease in with a little overshoot and settle (a spring follow on the keyed pose, like Moon
+   *  Animator's Back easing) and everyone breathes and sways while idle, like Roblox's R6 idle. Absent: keyed poses as
+   *  they are (snappy), people still between gestures. */
+  motion: z.enum(["roblox"]).optional() }).strict();
 export type ShotSpec = z.infer<typeof shotSpec>;
 export type ShotsFile = z.infer<typeof shotsFile>;

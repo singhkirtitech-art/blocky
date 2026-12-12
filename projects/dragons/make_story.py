@@ -239,6 +239,6 @@ for i, s in enumerate(shots):
             if nxt - s["cue"] >= 6: a["faces"].append({"word": nxt - 1, "v": a["faces"][0]["v"]})
 
 story = {"audio": "audio/dragons.wav", "names": ["Pip", "Pip.", "Hugo", "Hugo,", "Hugo.", "Hugo's", "Soap.", "Pell", "Grandpa"],
-         "sfx": ["Achoo.", "Achoo!"], "endHoldFrames": 32, "shadowMap": 2048, "scale": 1.5, "shots": shots}
+         "sfx": ["Achoo.", "Achoo!"], "endHoldFrames": 32, "shadowMap": 2048, "scale": 1.5, "motion": "roblox", "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), indent=1)
 print(f"{len(shots)} shots -> story.json; mean shot {W[-1]['end'] / len(shots):.2f} s")

@@ -108,7 +108,7 @@ const shots = story.shots.map((s: any, i: number) => {
 });
 const castPath = path.join(dir, "cast.json");
 const cast = fs.existsSync(castPath) ? JSON.parse(fs.readFileSync(castPath, "utf8")) : undefined;
-const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast, ...(story.shadowMap ? { shadowMap: story.shadowMap } : {}) });
+const file = shotsFile.parse({ fps: FPS, width: story.width ?? 720, height: story.height ?? 960, shots, cast, ...(story.shadowMap ? { shadowMap: story.shadowMap } : {}), ...(story.motion ? { motion: story.motion } : {}) });
 for (const s of file.shots) for (const a of s.actors) if (cast && !cast[a.character]) throw new Error(`shot ${s.id}: character "${a.character}" is not in cast.json (${Object.keys(cast).join(", ")})`);
 // camera checks (lessons from The Candles Pick Your Magic): a camera standing inside a crowd, or with a character's
 // head right in front of the lens, renders as a frame of flat colour; a camera looking steeply up at empty sky with

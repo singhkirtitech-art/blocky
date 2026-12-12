@@ -126,6 +126,15 @@ Earlier:
   was given a guessed start after the shot's end, so the egg never hatched on screen. Write the second shot's start as
   `fr(word) - fr(cue)` (negative), and scan final.json for acts, faces and clips that start at or after the shot's last
   frame.
+- **Roblox motion** (the user, 2026-12-12: "animate it using a real frame animator"): snapped 2-frame gestures and
+  people frozen between gestures read as robotic. `"motion": "roblox"` in story.json follows the keyed pose with a damped
+  spring (ease in, ~6 % overshoot, settle) and adds an R6 idle (breathing arms, head drift). Use it for every new video.
+- **Voice cloning:** `scripts/tts_clone.py` (Chatterbox, MIT) reads a script sentence by sentence in a voice cloned
+  from a ~20 s sample. Check every sentence with `scripts/clone_check.py` (whisper vs the script), redo the flagged ones
+  with `--redo N,M --takes 3` and let `clone_check.py --pick` keep the best take; spell hard words for the voice in a
+  `--say` file (Achoo → Ah-CHOO); measure the clone with `scripts/voice_similarity.py` (dragons: 0.97 vs 0.75 for
+  Kokoro). The clone reads slower than the sample (~167 wpm): speed it with ffmpeg `rubberband` (pitch kept). Its env needs `setuptools<81` for the watermarker. Roblox Studio cannot run in
+  the cloud (Windows/Mac, signed in); real Roblox avatars come in as OBJ exports from Studio, like the narrator's.
 - **A camera below the water line films grey murk.** In flood shots keep the lens above level + wave amplitude + 0.6.
 - **Sky bubbles near a low camera fill the frame.** Keep the `sky` area beyond the subject (or above the camera by more
   than the bubbles' size) for shots near the ground.

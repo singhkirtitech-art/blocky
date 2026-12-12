@@ -216,12 +216,16 @@ S("shook", at(305), "night", [A("kxyloc", rx, rz, ryaw, "grittedAngry", clips=[(
   vfx=[RAIN(1.2), held(M("pepperPot", [0, 0, 0]), 0, offset=(-0.5, -1.75, 0.0), rot=(180, 0, 0)),
        {"type": "pepperPuff", "at": [rx + 2.4, ry + 4.4, rz + 1.5], "f": L(306), "every": 6, "times": 4, "dir": [-0.68, 0.35, -0.73]},
        PIP_ON(0, "shoulder", acts=[ACT("twitch", L(307))])], sfx=[SFX("whoosh_quick", 306), SFX("whoosh_quick", 308)])
-ACHOO = [(310, 2.5, 6, IMPACT), (311, 6, 10, IMPACT), (312, 10, 18, IMPACT)]
-for k, (w, size, n, sh) in enumerate(ACHOO):
+# each sneeze is read "Ah... CHOO"; the last number is when its CHOO starts, in seconds after the word starts
+# (measured on the loudness of the cloned narration; measure again if the narration changes). Pip winds up during
+# the "Ah" (the act's 14-frame wind-up) and snaps, sprays and pops on the CHOO.
+ACHOO = [(310, 2.5, 6, IMPACT, 0.52), (311, 6, 10, IMPACT, 0.46), (312, 10, 18, IMPACT, 0.62)]
+for k, (w, size, n, sh, choo) in enumerate(ACHOO):
+    c = max(2, round(choo * 30))
     S(f"achoo{k + 1}", at(w), "night", [A("kxyloc", rx, rz, ryaw, "hollowShock" if k < 2 else "scream", y=ry)],
-      cam([rx, ry + 5, rz], [rx + 9 + 4 * k, ry + 4 + 2 * k, rz - 3 - 5 * k], push=0.05, shake=sh(4, 0.3 + 0.25 * k)),
-      vfx=[RAIN(1.2), PIP_ON(0, "shoulder", acts=[ACT("sneeze", 2)]), BUBBLES(burst={"f0": 6, "from": "pip", "count": n, "sizes": [size * 0.4, size]})],
-      sfx=[SFX("bloop", w), SFX(["pop_b", "pop_c", "pop"][k], w, gain=-4)] + ([SFX("whoosh_air", w)] if k == 2 else []))
+      cam([rx, ry + 5, rz], [rx + 9 + 4 * k, ry + 4 + 2 * k, rz - 3 - 5 * k], push=0.05, shake=sh(c + 2, 0.3 + 0.25 * k)),
+      vfx=[RAIN(1.2), PIP_ON(0, "shoulder", acts=[ACT("sneeze", c)]), BUBBLES(burst={"f0": c + 2, "from": "pip", "count": n, "sizes": [size * 0.4, size]})],
+      sfx=[SFX("bloop", at_=c + 2), SFX(["pop_b", "pop_c", "pop"][k], at_=c + 2, gain=-4)] + ([SFX("whoosh_air", at_=c)] if k == 2 else []))
 CAR_B = [{"f0": -10, "from": [x, 12, z], "size": 9, "glow": 0.6} for x, z in [(-4, -20), (5, -34), (-3, -50), (4, -66)]]
 S("cars", at(313), "night", [], cam([0, 12, -30], [8.5, 15, 6], push=0.12), vfx=[RAIN(1.4), FLOOD(NIGHT_WATER), BUBBLES(items=CAR_B)], crowds=ROOF_CROWDS("stunned"),
   sfx=[SFX("bloop", 314, gain=-2), SFX("bloop", 316, gain=-4)])

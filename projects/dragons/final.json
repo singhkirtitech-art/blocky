@@ -6,7 +6,7 @@
   "shots": [
    {
     "id": "01_world",
-    "frames": 31,
+    "frames": 29,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -53,7 +53,7 @@
        ]
       },
       {
-       "f": 30,
+       "f": 28,
        "pos": [
         8.82,
         33.007999999999996,
@@ -305,7 +305,7 @@
    },
    {
     "id": "02_egg",
-    "frames": 42,
+    "frames": 47,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -346,7 +346,7 @@
       "clips": [
        {
         "clip": "armsUp",
-        "at": 33
+        "at": 39
        }
       ],
       "faces": [
@@ -355,7 +355,7 @@
         "v": "blank"
        },
        {
-        "f": 33,
+        "f": 39,
         "v": "bigHappy"
        }
       ]
@@ -373,11 +373,11 @@
         "v": "happyArcs"
        },
        {
-        "f": 20,
+        "f": 26,
         "v": "dotSmile"
        },
        {
-        "f": 33,
+        "f": 39,
         "v": "happyArcs"
        }
       ]
@@ -395,11 +395,11 @@
         "v": "dotSmile"
        },
        {
-        "f": 20,
+        "f": 26,
         "v": "happyArcs"
        },
        {
-        "f": 33,
+        "f": 39,
         "v": "dotSmile"
        }
       ]
@@ -422,7 +422,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 46,
        "pos": [
         1.2759999999999998,
         3.9400000000000004,
@@ -621,7 +621,7 @@
    },
    {
     "id": "04_matches",
-    "frames": 65,
+    "frames": 60,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -665,7 +665,7 @@
         "v": "smug"
        },
        {
-        "f": 30,
+        "f": 28,
         "v": "bigHappy"
        }
       ]
@@ -684,7 +684,7 @@
         "v": "smug"
        },
        {
-        "f": 30,
+        "f": 28,
         "v": "bigHappy"
        }
       ]
@@ -703,7 +703,7 @@
         "v": "smug"
        },
        {
-        "f": 30,
+        "f": 28,
         "v": "bigHappy"
        }
       ]
@@ -726,7 +726,7 @@
        ]
       },
       {
-       "f": 32,
+       "f": 30,
        "pos": [
         -2.2,
         3.4,
@@ -740,7 +740,7 @@
        "ease": "easeInOutSine"
       },
       {
-       "f": 64,
+       "f": 59,
        "pos": [
         4.5,
         3.4,
@@ -922,7 +922,7 @@
    },
    {
     "id": "05_yousee",
-    "frames": 17,
+    "frames": 23,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -1002,7 +1002,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 16,
+       "f": 22,
        "pos": [
         -2.1879999999999997,
         4.792,
@@ -1124,7 +1124,7 @@
    },
    {
     "id": "06_brave",
-    "frames": 61,
+    "frames": 67,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -1165,7 +1165,7 @@
       "clips": [
        {
         "clip": "armsUp",
-        "at": 23
+        "at": 25
        }
       ],
       "faces": [
@@ -1174,7 +1174,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 23,
+        "f": 25,
         "v": "bigHappy"
        }
       ]
@@ -1211,7 +1211,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 60,
+       "f": 66,
        "pos": [
         0.18000000000000005,
         3.318,
@@ -1248,7 +1248,7 @@
       "acts": [
        {
         "act": "breathe",
-        "f": 23,
+        "f": 25,
         "dir": [
          0,
          1,
@@ -1363,7 +1363,7 @@
    },
    {
     "id": "07_heating",
-    "frames": 63,
+    "frames": 56,
     "set": "kitchen",
     "setParams": {
      "room": "fireLounge"
@@ -1380,7 +1380,7 @@
       "clips": [
        {
         "clip": "warmHands",
-        "at": 3
+        "at": 5
        }
       ],
       "faces": [
@@ -1389,11 +1389,11 @@
         "v": "happyArcs"
        },
        {
-        "f": 24,
+        "f": 26,
         "v": "dotSmile"
        },
        {
-        "f": 39,
+        "f": 36,
         "v": "happyArcs"
        }
       ]
@@ -1409,7 +1409,7 @@
       "clips": [
        {
         "clip": "warmHands",
-        "at": 15
+        "at": 17
        }
       ],
       "faces": [
@@ -1418,11 +1418,11 @@
         "v": "dotSmile"
        },
        {
-        "f": 24,
+        "f": 26,
         "v": "happyArcs"
        },
        {
-        "f": 39,
+        "f": 36,
         "v": "dotSmile"
        }
       ]
@@ -1437,7 +1437,7 @@
       "clips": [
        {
         "clip": "warmHands",
-        "at": 24
+        "at": 26
        }
       ],
       "faces": [
@@ -1446,11 +1446,11 @@
         "v": "bigHappy"
        },
        {
-        "f": 24,
+        "f": 26,
         "v": "laugh"
        },
        {
-        "f": 39,
+        "f": 36,
         "v": "bigHappy"
        }
       ]
@@ -1473,7 +1473,7 @@
        ]
       },
       {
-       "f": 62,
+       "f": 55,
        "pos": [
         2.232,
         4.183999999999999,
@@ -1542,7 +1542,7 @@
    },
    {
     "id": "08_fast",
-    "frames": 52,
+    "frames": 50,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -1638,7 +1638,7 @@
        ]
       },
       {
-       "f": 51,
+       "f": 49,
        "pos": [
         3.5,
         7,
@@ -1777,7 +1777,7 @@
    },
    {
     "id": "09_bus",
-    "frames": 45,
+    "frames": 41,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -1822,7 +1822,7 @@
        },
        {
         "clip": "wave",
-        "at": 11
+        "at": 12
        }
       ],
       "faces": [
@@ -1831,7 +1831,7 @@
         "v": "laugh"
        },
        {
-        "f": 17,
+        "f": 19,
         "v": "bigHappy"
        }
       ],
@@ -1873,7 +1873,7 @@
        ]
       },
       {
-       "f": 44,
+       "f": 40,
        "pos": [
         6.2,
         7.4,
@@ -2030,7 +2030,7 @@
    },
    {
     "id": "10_strong",
-    "frames": 60,
+    "frames": 67,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -2071,7 +2071,7 @@
       "clips": [
        {
         "clip": "armsUp",
-        "at": 26
+        "at": 27
        }
       ],
       "faces": [
@@ -2080,7 +2080,7 @@
         "v": "smug"
        },
        {
-        "f": 34,
+        "f": 35,
         "v": "bigHappy"
        }
       ]
@@ -2103,7 +2103,7 @@
        ]
       },
       {
-       "f": 59,
+       "f": 66,
        "pos": [
         0.29000000000000004,
         2.416,
@@ -2119,8 +2119,8 @@
      ],
      "shake": [
       {
-       "f0": 26,
-       "f1": 36,
+       "f0": 27,
+       "f1": 37,
        "ampDeg": [
         0.6,
         0.6
@@ -2152,7 +2152,7 @@
       "acts": [
        {
         "act": "stomp",
-        "f": 26
+        "f": 27
        }
       ]
      }
@@ -2256,7 +2256,7 @@
    },
    {
     "id": "11_parks",
-    "frames": 42,
+    "frames": 46,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -2299,7 +2299,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 27,
+        "f": 29,
         "v": "deadpan"
        }
       ]
@@ -2322,7 +2322,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 45,
        "pos": [
         -2.9144,
         5.1944,
@@ -2508,7 +2508,7 @@
    },
    {
     "id": "12_rule",
-    "frames": 52,
+    "frames": 44,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -2552,7 +2552,7 @@
         "v": "blank"
        },
        {
-        "f": 20,
+        "f": 15,
         "v": "worried"
        }
       ]
@@ -2571,7 +2571,7 @@
         "v": "worried"
        },
        {
-        "f": 20,
+        "f": 15,
         "v": "nervous"
        }
       ]
@@ -2594,7 +2594,7 @@
        ]
       },
       {
-       "f": 51,
+       "f": 43,
        "pos": [
         0.17099999999999993,
         4.171200000000001,
@@ -2734,7 +2734,7 @@
    },
    {
     "id": "13_noswaps",
-    "frames": 32,
+    "frames": 27,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -2795,7 +2795,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 31,
+       "f": 26,
        "pos": [
         1.276,
         4.6,
@@ -2916,7 +2916,7 @@
       "clips": [
        {
         "clip": "plead",
-        "at": 6
+        "at": 5
        }
       ],
       "faces": [
@@ -2925,7 +2925,7 @@
         "v": "worried"
        },
        {
-        "f": 18,
+        "f": 24,
         "v": "nervous"
        }
       ]
@@ -2940,7 +2940,7 @@
       "clips": [
        {
         "clip": "shakeHead",
-        "at": 18
+        "at": 24
        }
       ],
       "faces": [
@@ -2949,7 +2949,7 @@
         "v": "deadpan"
        },
        {
-        "f": 18,
+        "f": 24,
         "v": "blank"
        }
       ]
@@ -3017,7 +3017,7 @@
    },
    {
     "id": "15_weird",
-    "frames": 52,
+    "frames": 38,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3038,7 +3038,7 @@
         "v": "blank"
        },
        {
-        "f": 21,
+        "f": 15,
         "v": "worried"
        }
       ]
@@ -3056,7 +3056,7 @@
         "v": "blank"
        },
        {
-        "f": 18,
+        "f": 12,
         "v": "nervous"
        }
       ]
@@ -3075,7 +3075,7 @@
         "v": "blank"
        },
        {
-        "f": 21,
+        "f": 15,
         "v": "worried"
        }
       ]
@@ -3112,7 +3112,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 51,
+       "f": 37,
        "pos": [
         -1.7879999999999998,
         4.792,
@@ -3157,7 +3157,7 @@
    },
    {
     "id": "16_hallwide",
-    "frames": 29,
+    "frames": 34,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3176,6 +3176,10 @@
        {
         "f": 0,
         "v": "blank"
+       },
+       {
+        "f": 8,
+        "v": "worried"
        }
       ]
      },
@@ -3190,6 +3194,10 @@
        {
         "f": 0,
         "v": "blank"
+       },
+       {
+        "f": 8,
+        "v": "worried"
        }
       ]
      },
@@ -3205,6 +3213,10 @@
        {
         "f": 0,
         "v": "blank"
+       },
+       {
+        "f": 8,
+        "v": "worried"
        }
       ]
      }
@@ -3226,7 +3238,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 33,
        "pos": [
         3.384,
         7.214,
@@ -3271,7 +3283,7 @@
    },
    {
     "id": "17_painting",
-    "frames": 47,
+    "frames": 50,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3289,7 +3301,7 @@
       "clips": [
        {
         "clip": "lookUp",
-        "at": -22
+        "at": -26
        }
       ],
       "faces": [
@@ -3302,7 +3314,7 @@
         "v": "worried"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": "blank"
        }
       ]
@@ -3317,7 +3329,7 @@
       "clips": [
        {
         "clip": "lookUp",
-        "at": -16
+        "at": -20
        }
       ],
       "faces": [
@@ -3330,7 +3342,7 @@
         "v": "worried"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": "blank"
        }
       ]
@@ -3359,7 +3371,7 @@
         "v": "worried"
        },
        {
-        "f": 33,
+        "f": 32,
         "v": "blank"
        }
       ]
@@ -3382,7 +3394,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 49,
        "pos": [
         -2.7384,
         7.2702,
@@ -3427,7 +3439,7 @@
    },
    {
     "id": "18_ago",
-    "frames": 34,
+    "frames": 41,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3451,7 +3463,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 40,
        "pos": [
         -0.9,
         7.5,
@@ -3525,7 +3537,7 @@
    },
    {
     "id": "19_underwater",
-    "frames": 66,
+    "frames": 37,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3549,7 +3561,7 @@
        ]
       },
       {
-       "f": 65,
+       "f": 36,
        "pos": [
         -0.32399999999999995,
         6.584,
@@ -3623,7 +3635,7 @@
    },
    {
     "id": "20_moons",
-    "frames": 66,
+    "frames": 71,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3647,7 +3659,7 @@
        ]
       },
       {
-       "f": 65,
+       "f": 70,
        "pos": [
         1.532,
         8.648,
@@ -3721,7 +3733,7 @@
    },
    {
     "id": "21_nobody",
-    "frames": 54,
+    "frames": 45,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -3738,7 +3750,7 @@
       "clips": [
        {
         "clip": "shrugOut",
-        "at": 10
+        "at": 11
        }
       ],
       "faces": [
@@ -3747,7 +3759,7 @@
         "v": "blank"
        },
        {
-        "f": 18,
+        "f": 22,
         "v": "worried"
        }
       ]
@@ -3762,7 +3774,7 @@
       "clips": [
        {
         "clip": "shrugOut",
-        "at": 10
+        "at": 11
        }
       ],
       "faces": [
@@ -3771,7 +3783,7 @@
         "v": "worried"
        },
        {
-        "f": 18,
+        "f": 22,
         "v": "nervous"
        }
       ]
@@ -3786,7 +3798,7 @@
       "clips": [
        {
         "clip": "shrugOut",
-        "at": 18
+        "at": 22
        }
       ],
       "faces": [
@@ -3795,7 +3807,7 @@
         "v": "blank"
        },
        {
-        "f": 18,
+        "f": 22,
         "v": "worried"
        }
       ]
@@ -3818,7 +3830,7 @@
        ]
       },
       {
-       "f": 53,
+       "f": 44,
        "pos": [
         1.492,
         4.896,
@@ -3863,7 +3875,7 @@
    },
    {
     "id": "22_andme",
-    "frames": 17,
+    "frames": 24,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen"
@@ -3883,7 +3895,7 @@
         "v": "deadpan"
        },
        {
-        "f": 5,
+        "f": 6,
         "v": "blank"
        }
       ]
@@ -3920,7 +3932,7 @@
        "ease": "easeOutCubic"
       },
       {
-       "f": 16,
+       "f": 23,
        "pos": [
         -0.3879999999999998,
         4.792,
@@ -3965,7 +3977,7 @@
    },
    {
     "id": "23_birthday",
-    "frames": 42,
+    "frames": 51,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -4008,7 +4020,7 @@
         "v": "worried"
        },
        {
-        "f": 35,
+        "f": 44,
         "v": "nervous"
        }
       ]
@@ -4026,11 +4038,11 @@
         "v": "happyArcs"
        },
        {
-        "f": 17,
+        "f": 16,
         "v": "dotSmile"
        },
        {
-        "f": 35,
+        "f": 44,
         "v": "happyArcs"
        }
       ]
@@ -4053,7 +4065,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 50,
        "pos": [
         1.6714,
         4.8282,
@@ -4106,8 +4118,8 @@
       "acts": [
        {
         "act": "hatch",
-        "f": 35,
-        "pop": 52
+        "f": 44,
+        "pop": 63
        }
       ]
      }
@@ -4134,7 +4146,7 @@
    },
    {
     "id": "24_pip",
-    "frames": 25,
+    "frames": 27,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -4177,7 +4189,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 10,
+        "f": 12,
         "v": "bigHappy"
        }
       ]
@@ -4200,7 +4212,7 @@
        ]
       },
       {
-       "f": 24,
+       "f": 26,
        "pos": [
         0.051999999999999935,
         4.069999999999999,
@@ -4254,7 +4266,7 @@
        {
         "act": "hatch",
         "f": -7,
-        "pop": 10
+        "pop": 12
        }
       ]
      }
@@ -4281,7 +4293,7 @@
    },
    {
     "id": "25_hamster",
-    "frames": 49,
+    "frames": 47,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen"
@@ -4307,7 +4319,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 26,
+        "f": 27,
         "v": "happyArcs"
        }
       ]
@@ -4330,7 +4342,7 @@
        ]
       },
       {
-       "f": 48,
+       "f": 46,
        "pos": [
         1.7160000000000002,
         3.976,
@@ -4417,7 +4429,7 @@
    },
    {
     "id": "26_pencil",
-    "frames": 54,
+    "frames": 45,
     "set": "kitchen",
     "setParams": {
      "room": "kidRoom"
@@ -4441,7 +4453,7 @@
        ]
       },
       {
-       "f": 53,
+       "f": 44,
        "pos": [
         0.020000000000000018,
         4.504,
@@ -4521,7 +4533,7 @@
    },
    {
     "id": "27_water",
-    "frames": 36,
+    "frames": 47,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -4564,7 +4576,7 @@
         "v": "blank"
        },
        {
-        "f": 17,
+        "f": 28,
         "v": "deadpan"
        }
       ]
@@ -4587,7 +4599,7 @@
        ]
       },
       {
-       "f": 35,
+       "f": 46,
        "pos": [
         -0.6839999999999999,
         3.852,
@@ -4652,12 +4664,12 @@
        },
        {
         "act": "run",
-        "f": 13
+        "f": 17
        }
       ],
       "path": [
        {
-        "f": 13,
+        "f": 17,
         "pos": [
          -0.4,
          2.9,
@@ -4665,7 +4677,7 @@
         ]
        },
        {
-        "f": 27,
+        "f": 31,
         "pos": [
          1.6,
          2.9,
@@ -4697,7 +4709,7 @@
    },
    {
     "id": "28_nofire",
-    "frames": 46,
+    "frames": 44,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen"
@@ -4723,7 +4735,7 @@
         "v": "deadpan"
        },
        {
-        "f": 16,
+        "f": 17,
         "v": "blank"
        }
       ]
@@ -4746,7 +4758,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 43,
        "pos": [
         0.20399999999999985,
         4.076,
@@ -4783,7 +4795,7 @@
       "acts": [
        {
         "act": "breathe",
-        "f": 16,
+        "f": 17,
         "dur": 14,
         "fizzle": true
        }
@@ -4826,7 +4838,7 @@
    },
    {
     "id": "29_sneezes",
-    "frames": 43,
+    "frames": 39,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen"
@@ -4852,7 +4864,7 @@
         "v": "blank"
        },
        {
-        "f": 17,
+        "f": 18,
         "v": "dotSmile"
        }
       ]
@@ -4875,7 +4887,7 @@
        ]
       },
       {
-       "f": 42,
+       "f": 38,
        "pos": [
         2.004,
         4.176,
@@ -4912,7 +4924,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 3
+        "f": 4
        }
       ],
       "attach": {
@@ -4933,7 +4945,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 7,
+       "f0": 8,
        "from": "pip",
        "count": 6,
        "sizes": [
@@ -4965,7 +4977,7 @@
    },
    {
     "id": "30_neverpop",
-    "frames": 45,
+    "frames": 53,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -4985,7 +4997,7 @@
       "clips": [
        {
         "clip": "lookUp",
-        "at": 8
+        "at": 13
        }
       ],
       "faces": [
@@ -4994,7 +5006,7 @@
         "v": "blank"
        },
        {
-        "f": 16,
+        "f": 21,
         "v": "worried"
        }
       ]
@@ -5009,7 +5021,7 @@
       "clips": [
        {
         "clip": "lookUp",
-        "at": 16
+        "at": 21
        }
       ],
       "faces": [
@@ -5018,7 +5030,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 16,
+        "f": 21,
         "v": "happyArcs"
        }
       ]
@@ -5041,7 +5053,7 @@
        ]
       },
       {
-       "f": 44,
+       "f": 52,
        "pos": [
         -0.41040000000000004,
         4.4832,
@@ -5106,7 +5118,7 @@
    },
    {
     "id": "31_fork",
-    "frames": 44,
+    "frames": 46,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -5126,7 +5138,7 @@
       "clips": [
        {
         "clip": "reachForward",
-        "at": 12
+        "at": 14
        }
       ],
       "faces": [
@@ -5135,7 +5147,7 @@
         "v": "grittedAngry"
        },
        {
-        "f": 21,
+        "f": 26,
         "v": "blank"
        }
       ]
@@ -5158,7 +5170,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 45,
        "pos": [
         -4.699,
         4.934,
@@ -5195,7 +5207,7 @@
        }
       ],
       "poke": {
-       "f": 17,
+       "f": 22,
        "at": [
         -2.35,
         4.3,
@@ -5257,7 +5269,7 @@
    },
    {
     "id": "32_pepper",
-    "frames": 17,
+    "frames": 23,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen"
@@ -5302,7 +5314,7 @@
        ]
       },
       {
-       "f": 16,
+       "f": 22,
        "pos": [
         0.20399999999999985,
         4.176,
@@ -5339,7 +5351,7 @@
       "acts": [
        {
         "act": "twitch",
-        "f": 10
+        "f": 7
        }
       ],
       "attach": {
@@ -5380,7 +5392,7 @@
           ]
          },
          {
-          "f": 4,
+          "f": 3,
           "pos": [
            -1.4,
            3.9,
@@ -5398,7 +5410,7 @@
        4.15,
        -2
       ],
-      "f": 10,
+      "f": 7,
       "dir": [
        0.1,
        1,
@@ -5429,7 +5441,7 @@
    },
    {
     "id": "33_hour",
-    "frames": 69,
+    "frames": 45,
     "set": "kitchen",
     "setParams": {
      "room": "birthdayKitchen",
@@ -5474,7 +5486,7 @@
         "v": "dotSmile"
        },
        {
-        "f": 32,
+        "f": 20,
         "v": "eyesClosedTalk"
        }
       ],
@@ -5499,11 +5511,11 @@
         "v": "deadpan"
        },
        {
-        "f": 26,
+        "f": 14,
         "v": "blank"
        },
        {
-        "f": 37,
+        "f": 25,
         "v": "deadpan"
        }
       ]
@@ -5526,7 +5538,7 @@
        ]
       },
       {
-       "f": 68,
+       "f": 44,
        "pos": [
         1.5739999999999998,
         4.548,
@@ -5630,7 +5642,7 @@
    },
    {
     "id": "34_hugo",
-    "frames": 50,
+    "frames": 42,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -5671,7 +5683,7 @@
       "clips": [
        {
         "clip": "armsUp",
-        "at": 17
+        "at": 18
        }
       ],
       "faces": [
@@ -5680,7 +5692,7 @@
         "v": "smug"
        },
        {
-        "f": 17,
+        "f": 18,
         "v": "bigHappy"
        }
       ]
@@ -5703,7 +5715,7 @@
        ]
       },
       {
-       "f": 49,
+       "f": 41,
        "pos": [
         -2.45,
         4.475,
@@ -5740,7 +5752,7 @@
       "acts": [
        {
         "act": "breathe",
-        "f": 35,
+        "f": 34,
         "dir": [
          0,
          1,
@@ -5844,7 +5856,7 @@
    },
    {
     "id": "35_years",
-    "frames": 39,
+    "frames": 37,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -5891,7 +5903,7 @@
        ]
       },
       {
-       "f": 38,
+       "f": 36,
        "pos": [
         0.29500000000000004,
         5.215,
@@ -6017,7 +6029,7 @@
    },
    {
     "id": "36_soap",
-    "frames": 39,
+    "frames": 38,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -6058,11 +6070,11 @@
       "clips": [
        {
         "clip": "pointAt",
-        "at": 11
+        "at": 12
        },
        {
         "clip": "laughLoop",
-        "at": 17
+        "at": 18
        }
       ],
       "faces": [
@@ -6071,7 +6083,7 @@
         "v": "laugh"
        },
        {
-        "f": 11,
+        "f": 12,
         "v": "bigHappy"
        }
       ]
@@ -6094,7 +6106,7 @@
        ]
       },
       {
-       "f": 38,
+       "f": 37,
        "pos": [
         0.572,
         4.276,
@@ -6180,7 +6192,7 @@
    },
    {
     "id": "37_everyone",
-    "frames": 65,
+    "frames": 61,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -6223,7 +6235,7 @@
         "v": "deadpan"
        },
        {
-        "f": 36,
+        "f": 32,
         "v": "blank"
        }
       ]
@@ -6239,7 +6251,7 @@
       "clips": [
        {
         "clip": "pointAt",
-        "at": 18
+        "at": 17
        }
       ],
       "faces": [
@@ -6248,7 +6260,7 @@
         "v": "laugh"
        },
        {
-        "f": 29,
+        "f": 25,
         "v": "bigHappy"
        }
       ]
@@ -6264,7 +6276,7 @@
       "clips": [
        {
         "clip": "laughLoop",
-        "at": 6
+        "at": 8
        }
       ],
       "faces": [
@@ -6273,7 +6285,7 @@
         "v": "laugh"
        },
        {
-        "f": 29,
+        "f": 25,
         "v": "bigHappy"
        }
       ]
@@ -6289,7 +6301,7 @@
       "clips": [
        {
         "clip": "pointAt",
-        "at": 29
+        "at": 25
        }
       ],
       "faces": [
@@ -6298,7 +6310,7 @@
         "v": "laugh"
        },
        {
-        "f": 29,
+        "f": 25,
         "v": "bigHappy"
        }
       ]
@@ -6321,7 +6333,7 @@
        ]
       },
       {
-       "f": 64,
+       "f": 60,
        "pos": [
         -2.004,
         4.752,
@@ -6358,7 +6370,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 29
+        "f": 25
        }
       ],
       "attach": {
@@ -6379,7 +6391,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 33,
+       "f0": 29,
        "from": "pip",
        "count": 1,
        "sizes": [
@@ -6488,7 +6500,7 @@
    },
    {
     "id": "38_grandpa",
-    "frames": 64,
+    "frames": 53,
     "set": "kitchen",
     "setParams": {
      "room": "grandpaCorner"
@@ -6514,7 +6526,7 @@
         "v": "neutralTalk"
        },
        {
-        "f": 37,
+        "f": 29,
         "v": "eyesClosedTalk"
        }
       ]
@@ -6538,7 +6550,7 @@
         "v": "blank"
        },
        {
-        "f": 37,
+        "f": 29,
         "v": "worried"
        }
       ]
@@ -6561,7 +6573,7 @@
        ]
       },
       {
-       "f": 63,
+       "f": 52,
        "pos": [
         1.7079999999999997,
         4.32,
@@ -6639,7 +6651,7 @@
    },
    {
     "id": "39_bigdays",
-    "frames": 75,
+    "frames": 60,
     "set": "kitchen",
     "setParams": {
      "room": "grandpaCorner"
@@ -6665,7 +6677,7 @@
         "v": "eyesClosedTalk"
        },
        {
-        "f": 33,
+        "f": 27,
         "v": "neutralTalk"
        }
       ]
@@ -6688,7 +6700,7 @@
        ]
       },
       {
-       "f": 74,
+       "f": 59,
        "pos": [
         1.004,
         4.176,
@@ -6733,7 +6745,7 @@
    },
    {
     "id": "40_rain",
-    "frames": 36,
+    "frames": 40,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -6783,7 +6795,7 @@
        ]
       },
       {
-       "f": 35,
+       "f": 39,
        "pos": [
         4.734999999999999,
         12.83,
@@ -6984,7 +6996,7 @@
    },
    {
     "id": "42_tenth",
-    "frames": 20,
+    "frames": 26,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7034,7 +7046,7 @@
        ]
       },
       {
-       "f": 19,
+       "f": 25,
        "pos": [
         4.164,
         22.88,
@@ -7121,7 +7133,7 @@
    },
    {
     "id": "43_river",
-    "frames": 47,
+    "frames": 37,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7171,7 +7183,7 @@
        ]
       },
       {
-       "f": 46,
+       "f": 36,
        "pos": [
         2.588,
         3.0128000000000004,
@@ -7310,7 +7322,7 @@
    },
    {
     "id": "44_dryup",
-    "frames": 65,
+    "frames": 60,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7354,7 +7366,7 @@
       "clips": [
        {
         "clip": "pointAt",
-        "at": 12
+        "at": 13
        }
       ],
       "faces": [
@@ -7363,11 +7375,11 @@
         "v": "grittedAngry"
        },
        {
-        "f": 37,
+        "f": 35,
         "v": "angryTalk"
        },
        {
-        "f": 52,
+        "f": 49,
         "v": "grittedAngry"
        }
       ]
@@ -7390,7 +7402,7 @@
        ]
       },
       {
-       "f": 64,
+       "f": 59,
        "pos": [
         -4.677499999999999,
         4.5120000000000005,
@@ -7431,7 +7443,7 @@
       "acts": [
        {
         "act": "breathe",
-        "f": 30,
+        "f": 29,
         "at": [
          1.5,
          1.8,
@@ -7490,7 +7502,7 @@
    },
    {
     "id": "45_putout",
-    "frames": 37,
+    "frames": 36,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7540,7 +7552,7 @@
        ]
       },
       {
-       "f": 36,
+       "f": 35,
        "pos": [
         -4.471,
         13.578,
@@ -7581,7 +7593,7 @@
       "acts": [
        {
         "act": "out",
-        "f": 9
+        "f": 10
        }
       ]
      },
@@ -7634,7 +7646,7 @@
    },
    {
     "id": "46_blow",
-    "frames": 73,
+    "frames": 60,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7684,7 +7696,7 @@
        ]
       },
       {
-       "f": 72,
+       "f": 59,
        "pos": [
         6.345,
         10.83,
@@ -7833,7 +7845,7 @@
    },
    {
     "id": "47_waves",
-    "frames": 29,
+    "frames": 30,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -7883,7 +7895,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 29,
        "pos": [
         5.652,
         4.266,
@@ -7975,7 +7987,7 @@
    },
    {
     "id": "48_bigger",
-    "frames": 29,
+    "frames": 28,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -8041,7 +8053,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 27,
        "pos": [
         -0.82,
         6.0544,
@@ -8057,8 +8069,8 @@
      ],
      "shake": [
       {
-       "f0": 7,
-       "f1": 17,
+       "f0": 8,
+       "f1": 18,
        "ampDeg": [
         0.8,
         0.8
@@ -8101,7 +8113,7 @@
         "amp": 1.4
        },
        {
-        "f": 7,
+        "f": 8,
         "amp": 2.6
        }
       ]
@@ -8145,7 +8157,7 @@
    },
    {
     "id": "49_stone",
-    "frames": 72,
+    "frames": 67,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -8197,11 +8209,11 @@
         "v": "worried"
        },
        {
-        "f": 32,
+        "f": 28,
         "v": "nervous"
        },
        {
-        "f": 53,
+        "f": 46,
         "v": "worried"
        }
       ],
@@ -8244,11 +8256,11 @@
         "v": "nervous"
        },
        {
-        "f": 32,
+        "f": 28,
         "v": "worried"
        },
        {
-        "f": 53,
+        "f": 46,
         "v": "nervous"
        }
       ],
@@ -8290,7 +8302,7 @@
        ]
       },
       {
-       "f": 71,
+       "f": 66,
        "pos": [
         6.535,
         5.415,
@@ -8613,7 +8625,7 @@
    },
    {
     "id": "51_likestones",
-    "frames": 34,
+    "frames": 33,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -8663,7 +8675,7 @@
        ]
       },
       {
-       "f": 33,
+       "f": 32,
        "pos": [
         2.31,
         3.576,
@@ -8793,7 +8805,7 @@
    },
    {
     "id": "52_bynight",
-    "frames": 57,
+    "frames": 68,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -8851,7 +8863,7 @@
        ]
       },
       {
-       "f": 56,
+       "f": 67,
        "pos": [
         3.2,
         28.6,
@@ -9171,7 +9183,7 @@
    },
    {
     "id": "53_rising",
-    "frames": 72,
+    "frames": 49,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -9229,7 +9241,7 @@
        ]
       },
       {
-       "f": 71,
+       "f": 48,
        "pos": [
         -2.756,
         8.233600000000001,
@@ -9255,7 +9267,7 @@
    },
    {
     "id": "54_shaking",
-    "frames": 41,
+    "frames": 48,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -9309,7 +9321,7 @@
         "v": "worried"
        },
        {
-        "f": 33,
+        "f": 27,
         "v": "nervous"
        }
       ],
@@ -9328,11 +9340,11 @@
         "v": "blank"
        },
        {
-        "f": 24,
+        "f": 19,
         "v": "worried"
        },
        {
-        "f": 33,
+        "f": 27,
         "v": "blank"
        }
       ],
@@ -9356,7 +9368,7 @@
        ]
       },
       {
-       "f": 40,
+       "f": 47,
        "pos": [
         -13.46,
         24.695999999999998,
@@ -9452,7 +9464,7 @@
    },
    {
     "id": "55_sneezed",
-    "frames": 43,
+    "frames": 31,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -9504,10 +9516,6 @@
        {
         "f": 0,
         "v": "blank"
-       },
-       {
-        "f": 17,
-        "v": "worried"
        }
       ],
       "y": 19.56
@@ -9530,7 +9538,7 @@
        ]
       },
       {
-       "f": 42,
+       "f": 30,
        "pos": [
         -11.66,
         24.36,
@@ -9578,7 +9586,7 @@
        },
        {
         "act": "sneeze",
-        "f": 17
+        "f": 8
        }
       ],
       "attach": {
@@ -9599,7 +9607,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 21,
+       "f0": 12,
        "from": "pip",
        "count": 1,
        "sizes": [
@@ -9631,7 +9639,7 @@
    },
    {
     "id": "56_tiny",
-    "frames": 65,
+    "frames": 70,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -9689,7 +9697,7 @@
        ]
       },
       {
-       "f": 64,
+       "f": 69,
        "pos": [
         -16,
         28.56,
@@ -9757,7 +9765,7 @@
    },
    {
     "id": "57_thought",
-    "frames": 51,
+    "frames": 49,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -9781,7 +9789,7 @@
        ]
       },
       {
-       "f": 50,
+       "f": 48,
        "pos": [
         -0.484,
         8.248,
@@ -9855,7 +9863,7 @@
    },
    {
     "id": "58_werent",
-    "frames": 38,
+    "frames": 24,
     "set": "kitchen",
     "setParams": {
      "room": "townHall"
@@ -9879,7 +9887,7 @@
        ]
       },
       {
-       "f": 37,
+       "f": 23,
        "pos": [
         -0.30000000000000004,
         9,
@@ -9953,7 +9961,7 @@
    },
    {
     "id": "59_bigdays2",
-    "frames": 66,
+    "frames": 64,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10007,7 +10015,7 @@
         "v": "eyesClosedTalk"
        },
        {
-        "f": 43,
+        "f": 47,
         "v": "neutralTalk"
        }
       ],
@@ -10031,7 +10039,7 @@
        ]
       },
       {
-       "f": 65,
+       "f": 63,
        "pos": [
         -13.5,
         24.343999999999998,
@@ -10085,7 +10093,7 @@
    },
    {
     "id": "60_understood",
-    "frames": 50,
+    "frames": 39,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10139,7 +10147,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 15,
+        "f": 16,
         "v": "grittedAngry"
        }
       ],
@@ -10163,7 +10171,7 @@
        ]
       },
       {
-       "f": 49,
+       "f": 38,
        "pos": [
         -13.276000000000002,
         24.352,
@@ -10248,7 +10256,7 @@
    },
    {
     "id": "61_pepperout",
-    "frames": 74,
+    "frames": 56,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10299,7 +10307,7 @@
       "clips": [
        {
         "clip": "presentPlate",
-        "at": 34
+        "at": 26
        }
       ],
       "faces": [
@@ -10308,11 +10316,11 @@
         "v": "smug"
        },
        {
-        "f": 42,
+        "f": 31,
         "v": "happyArcs"
        },
        {
-        "f": 53,
+        "f": 40,
         "v": "smug"
        }
       ],
@@ -10331,7 +10339,7 @@
         "v": "blank"
        },
        {
-        "f": 53,
+        "f": 40,
         "v": "dotSmile"
        }
       ],
@@ -10355,7 +10363,7 @@
        ]
       },
       {
-       "f": 73,
+       "f": 55,
        "pos": [
         -9.82,
         24.864,
@@ -10439,7 +10447,7 @@
    },
    {
     "id": "62_pipsneeze",
-    "frames": 33,
+    "frames": 28,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10519,7 +10527,7 @@
        ]
       },
       {
-       "f": 32,
+       "f": 27,
        "pos": [
         -14.38,
         24.311999999999998,
@@ -10563,7 +10571,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 6
+        "f": 5
        }
       ],
       "attach": {
@@ -10584,7 +10592,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 10,
+       "f0": 9,
        "from": "pip",
        "count": 1,
        "sizes": [
@@ -10616,7 +10624,7 @@
    },
    {
     "id": "63_grape",
-    "frames": 45,
+    "frames": 52,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10670,7 +10678,7 @@
         "v": "blank"
        },
        {
-        "f": 31,
+        "f": 34,
         "v": "deadpan"
        }
       ],
@@ -10694,7 +10702,7 @@
        ]
       },
       {
-       "f": 44,
+       "f": 51,
        "pos": [
         -12.12,
         24.375999999999998,
@@ -10780,7 +10788,7 @@
    },
    {
     "id": "64_notenough",
-    "frames": 21,
+    "frames": 25,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10869,7 +10877,7 @@
        ]
       },
       {
-       "f": 20,
+       "f": 24,
        "pos": [
         -11.772,
         25.624,
@@ -10934,7 +10942,7 @@
    },
    {
     "id": "65_shook",
-    "frames": 25,
+    "frames": 43,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -10985,13 +10993,17 @@
       "clips": [
        {
         "clip": "shakePot",
-        "at": 3
+        "at": 6
        }
       ],
       "faces": [
        {
         "f": 0,
         "v": "grittedAngry"
+       },
+       {
+        "f": 19,
+        "v": "angryTalk"
        }
       ],
       "y": 19.56
@@ -11014,7 +11026,7 @@
        ]
       },
       {
-       "f": 24,
+       "f": 42,
        "pos": [
         -11.66,
         24.328,
@@ -11082,7 +11094,7 @@
        23.96,
        -45.8
       ],
-      "f": 3,
+      "f": 6,
       "every": 6,
       "times": 4,
       "dir": [
@@ -11104,7 +11116,7 @@
       "acts": [
        {
         "act": "twitch",
-        "f": 9
+        "f": 13
        }
       ],
       "attach": {
@@ -11145,7 +11157,7 @@
    },
    {
     "id": "66_achoo1",
-    "frames": 28,
+    "frames": 35,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -11219,7 +11231,7 @@
        ]
       },
       {
-       "f": 27,
+       "f": 34,
        "pos": [
         -11.485000000000001,
         23.625,
@@ -11235,8 +11247,8 @@
      ],
      "shake": [
       {
-       "f0": 4,
-       "f1": 14,
+       "f0": 18,
+       "f1": 28,
        "ampDeg": [
         0.3,
         0.3
@@ -11275,7 +11287,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 2
+        "f": 16
        }
       ],
       "attach": {
@@ -11296,7 +11308,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 6,
+       "f0": 18,
        "from": "pip",
        "count": 6,
        "sizes": [
@@ -11328,7 +11340,7 @@
    },
    {
     "id": "67_achoo2",
-    "frames": 27,
+    "frames": 36,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -11402,7 +11414,7 @@
        ]
       },
       {
-       "f": 26,
+       "f": 35,
        "pos": [
         -5.944999999999999,
         25.494999999999997,
@@ -11418,8 +11430,8 @@
      ],
      "shake": [
       {
-       "f0": 4,
-       "f1": 14,
+       "f0": 16,
+       "f1": 26,
        "ampDeg": [
         0.55,
         0.55
@@ -11458,7 +11470,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 2
+        "f": 14
        }
       ],
       "attach": {
@@ -11479,7 +11491,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 6,
+       "f0": 16,
        "from": "pip",
        "count": 10,
        "sizes": [
@@ -11511,7 +11523,7 @@
    },
    {
     "id": "68_achoo3",
-    "frames": 27,
+    "frames": 35,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -11585,7 +11597,7 @@
        ]
       },
       {
-       "f": 26,
+       "f": 34,
        "pos": [
         -4.005,
         27.365,
@@ -11601,8 +11613,8 @@
      ],
      "shake": [
       {
-       "f0": 4,
-       "f1": 14,
+       "f0": 21,
+       "f1": 31,
        "ampDeg": [
         0.8,
         0.8
@@ -11641,7 +11653,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 2
+        "f": 19
        }
       ],
       "attach": {
@@ -11662,7 +11674,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 6,
+       "f0": 21,
        "from": "pip",
        "count": 18,
        "sizes": [
@@ -11694,7 +11706,7 @@
    },
    {
     "id": "69_cars",
-    "frames": 46,
+    "frames": 45,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -11752,7 +11764,7 @@
        ]
       },
       {
-       "f": 45,
+       "f": 44,
        "pos": [
         8.074,
         14.532,
@@ -12117,7 +12129,7 @@
    },
    {
     "id": "70_houses",
-    "frames": 52,
+    "frames": 41,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -12175,7 +12187,7 @@
        ]
       },
       {
-       "f": 51,
+       "f": 40,
        "pos": [
         1.1125000000000003,
         12.365,
@@ -12530,7 +12542,7 @@
    },
    {
     "id": "71_scooped",
-    "frames": 42,
+    "frames": 36,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -12586,7 +12598,7 @@
        },
        {
         "clip": "wave",
-        "at": 20
+        "at": 18
        }
       ],
       "faces": [
@@ -12595,7 +12607,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 28,
+        "f": 23,
         "v": "bigHappy"
        }
       ],
@@ -12609,7 +12621,7 @@
         "y": 22.58
        },
        {
-        "f": 14,
+        "f": 12,
         "pos": [
          -19.43,
          -70.5
@@ -12617,7 +12629,7 @@
         "y": 22.58
        },
        {
-        "f": 16,
+        "f": 14,
         "pos": [
          -19.424,
          -70.476
@@ -12625,7 +12637,7 @@
         "y": 22.614
        },
        {
-        "f": 18,
+        "f": 16,
         "pos": [
          -19.406,
          -70.405
@@ -12633,7 +12645,7 @@
         "y": 22.712
        },
        {
-        "f": 20,
+        "f": 18,
         "pos": [
          -19.376,
          -70.29
@@ -12641,7 +12653,7 @@
         "y": 22.871
        },
        {
-        "f": 22,
+        "f": 20,
         "pos": [
          -19.337,
          -70.132
@@ -12649,7 +12661,7 @@
         "y": 23.086
        },
        {
-        "f": 24,
+        "f": 22,
         "pos": [
          -19.289,
          -69.934
@@ -12657,7 +12669,7 @@
         "y": 23.352
        },
        {
-        "f": 26,
+        "f": 24,
         "pos": [
          -19.232,
          -69.698
@@ -12665,7 +12677,7 @@
         "y": 23.666
        },
        {
-        "f": 28,
+        "f": 26,
         "pos": [
          -19.168,
          -69.426
@@ -12673,7 +12685,7 @@
         "y": 24.023
        },
        {
-        "f": 30,
+        "f": 28,
         "pos": [
          -19.097,
          -69.12
@@ -12681,7 +12693,7 @@
         "y": 24.418
        },
        {
-        "f": 32,
+        "f": 30,
         "pos": [
          -19.021,
          -68.782
@@ -12689,7 +12701,7 @@
         "y": 24.848
        },
        {
-        "f": 34,
+        "f": 32,
         "pos": [
          -18.94,
          -68.416
@@ -12697,7 +12709,7 @@
         "y": 25.308
        },
        {
-        "f": 36,
+        "f": 34,
         "pos": [
          -18.856,
          -68.021
@@ -12705,7 +12717,7 @@
         "y": 25.793
        },
        {
-        "f": 38,
+        "f": 36,
         "pos": [
          -18.768,
          -67.602
@@ -12713,7 +12725,7 @@
         "y": 26.299
        },
        {
-        "f": 40,
+        "f": 38,
         "pos": [
          -18.678,
          -67.16
@@ -12721,7 +12733,7 @@
         "y": 26.823
        },
        {
-        "f": 42,
+        "f": 40,
         "pos": [
          -18.588,
          -66.696
@@ -12729,7 +12741,7 @@
         "y": 27.359
        },
        {
-        "f": 44,
+        "f": 42,
         "pos": [
          -18.497,
          -66.215
@@ -12737,7 +12749,7 @@
         "y": 27.903
        },
        {
-        "f": 46,
+        "f": 44,
         "pos": [
          -18.406,
          -65.716
@@ -12745,7 +12757,7 @@
         "y": 28.451
        },
        {
-        "f": 48,
+        "f": 46,
         "pos": [
          -18.318,
          -65.203
@@ -12753,7 +12765,7 @@
         "y": 28.999
        },
        {
-        "f": 50,
+        "f": 48,
         "pos": [
          -18.232,
          -64.678
@@ -12761,7 +12773,7 @@
         "y": 29.542
        },
        {
-        "f": 52,
+        "f": 50,
         "pos": [
          -18.149,
          -64.144
@@ -12769,7 +12781,7 @@
         "y": 30.076
        },
        {
-        "f": 54,
+        "f": 52,
         "pos": [
          -18.07,
          -63.601
@@ -12777,7 +12789,7 @@
         "y": 30.597
        },
        {
-        "f": 56,
+        "f": 54,
         "pos": [
          -17.997,
          -63.052
@@ -12785,7 +12797,7 @@
         "y": 31.099
        },
        {
-        "f": 58,
+        "f": 56,
         "pos": [
          -17.93,
          -62.5
@@ -12793,7 +12805,7 @@
         "y": 31.58
        },
        {
-        "f": 60,
+        "f": 58,
         "pos": [
          -17.864,
          -61.906
@@ -12801,7 +12813,7 @@
         "y": 32.072
        },
        {
-        "f": 62,
+        "f": 60,
         "pos": [
          -17.795,
          -61.236
@@ -12809,7 +12821,7 @@
         "y": 32.609
        },
        {
-        "f": 64,
+        "f": 62,
         "pos": [
          -17.722,
          -60.499
@@ -12817,7 +12829,7 @@
         "y": 33.184
        },
        {
-        "f": 66,
+        "f": 64,
         "pos": [
          -17.647,
          -59.704
@@ -12825,7 +12837,7 @@
         "y": 33.793
        },
        {
-        "f": 68,
+        "f": 66,
         "pos": [
          -17.57,
          -58.858
@@ -12833,7 +12845,7 @@
         "y": 34.43
        },
        {
-        "f": 70,
+        "f": 68,
         "pos": [
          -17.491,
          -57.97
@@ -12841,7 +12853,7 @@
         "y": 35.089
        },
        {
-        "f": 72,
+        "f": 70,
         "pos": [
          -17.411,
          -57.049
@@ -12849,7 +12861,7 @@
         "y": 35.765
        },
        {
-        "f": 74,
+        "f": 72,
         "pos": [
          -17.331,
          -56.104
@@ -12857,7 +12869,7 @@
         "y": 36.453
        },
        {
-        "f": 76,
+        "f": 74,
         "pos": [
          -17.251,
          -55.142
@@ -12865,7 +12877,7 @@
         "y": 37.147
        },
        {
-        "f": 78,
+        "f": 76,
         "pos": [
          -17.172,
          -54.173
@@ -12873,7 +12885,7 @@
         "y": 37.841
        },
        {
-        "f": 80,
+        "f": 78,
         "pos": [
          -17.094,
          -53.204
@@ -12881,7 +12893,7 @@
         "y": 38.53
        },
        {
-        "f": 82,
+        "f": 80,
         "pos": [
          -17.018,
          -52.245
@@ -12889,7 +12901,7 @@
         "y": 39.209
        },
        {
-        "f": 84,
+        "f": 82,
         "pos": [
          -16.944,
          -51.303
@@ -12897,7 +12909,7 @@
         "y": 39.872
        },
        {
-        "f": 86,
+        "f": 84,
         "pos": [
          -16.873,
          -50.388
@@ -12905,7 +12917,7 @@
         "y": 40.513
        },
        {
-        "f": 88,
+        "f": 86,
         "pos": [
          -16.805,
          -49.508
@@ -12913,7 +12925,7 @@
         "y": 41.127
        },
        {
-        "f": 90,
+        "f": 88,
         "pos": [
          -16.741,
          -48.672
@@ -12921,7 +12933,7 @@
         "y": 41.709
        },
        {
-        "f": 92,
+        "f": 90,
         "pos": [
          -16.681,
          -47.887
@@ -12929,7 +12941,7 @@
         "y": 42.253
        },
        {
-        "f": 94,
+        "f": 92,
         "pos": [
          -16.627,
          -47.163
@@ -12937,7 +12949,7 @@
         "y": 42.754
        },
        {
-        "f": 96,
+        "f": 94,
         "pos": [
          -16.578,
          -46.507
@@ -12945,7 +12957,7 @@
         "y": 43.205
        },
        {
-        "f": 98,
+        "f": 96,
         "pos": [
          -16.535,
          -45.929
@@ -12953,7 +12965,7 @@
         "y": 43.602
        },
        {
-        "f": 100,
+        "f": 98,
         "pos": [
          -16.499,
          -45.438
@@ -12961,7 +12973,7 @@
         "y": 43.94
        },
        {
-        "f": 102,
+        "f": 100,
         "pos": [
          -16.469,
          -45.04
@@ -12969,7 +12981,7 @@
         "y": 44.212
        },
        {
-        "f": 104,
+        "f": 102,
         "pos": [
          -16.448,
          -44.746
@@ -12977,7 +12989,7 @@
         "y": 44.413
        },
        {
-        "f": 106,
+        "f": 104,
         "pos": [
          -16.435,
          -44.563
@@ -12985,7 +12997,7 @@
         "y": 44.537
        },
        {
-        "f": 108,
+        "f": 106,
         "pos": [
          -16.43,
          -44.5
@@ -13010,7 +13022,7 @@
        },
        {
         "clip": "armsUp",
-        "at": 15
+        "at": 13
        }
       ],
       "faces": [
@@ -13019,7 +13031,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 28,
+        "f": 23,
         "v": "bigHappy"
        }
       ],
@@ -13033,7 +13045,7 @@
         "y": 22.58
        },
        {
-        "f": 14,
+        "f": 12,
         "pos": [
          -18.93,
          -69
@@ -13041,7 +13053,7 @@
         "y": 22.58
        },
        {
-        "f": 16,
+        "f": 14,
         "pos": [
          -18.924,
          -68.976
@@ -13049,7 +13061,7 @@
         "y": 22.614
        },
        {
-        "f": 18,
+        "f": 16,
         "pos": [
          -18.906,
          -68.905
@@ -13057,7 +13069,7 @@
         "y": 22.712
        },
        {
-        "f": 20,
+        "f": 18,
         "pos": [
          -18.876,
          -68.79
@@ -13065,7 +13077,7 @@
         "y": 22.871
        },
        {
-        "f": 22,
+        "f": 20,
         "pos": [
          -18.837,
          -68.632
@@ -13073,7 +13085,7 @@
         "y": 23.086
        },
        {
-        "f": 24,
+        "f": 22,
         "pos": [
          -18.789,
          -68.434
@@ -13081,7 +13093,7 @@
         "y": 23.352
        },
        {
-        "f": 26,
+        "f": 24,
         "pos": [
          -18.732,
          -68.198
@@ -13089,7 +13101,7 @@
         "y": 23.666
        },
        {
-        "f": 28,
+        "f": 26,
         "pos": [
          -18.668,
          -67.926
@@ -13097,7 +13109,7 @@
         "y": 24.023
        },
        {
-        "f": 30,
+        "f": 28,
         "pos": [
          -18.597,
          -67.62
@@ -13105,7 +13117,7 @@
         "y": 24.418
        },
        {
-        "f": 32,
+        "f": 30,
         "pos": [
          -18.521,
          -67.282
@@ -13113,7 +13125,7 @@
         "y": 24.848
        },
        {
-        "f": 34,
+        "f": 32,
         "pos": [
          -18.44,
          -66.916
@@ -13121,7 +13133,7 @@
         "y": 25.308
        },
        {
-        "f": 36,
+        "f": 34,
         "pos": [
          -18.356,
          -66.521
@@ -13129,7 +13141,7 @@
         "y": 25.793
        },
        {
-        "f": 38,
+        "f": 36,
         "pos": [
          -18.268,
          -66.102
@@ -13137,7 +13149,7 @@
         "y": 26.299
        },
        {
-        "f": 40,
+        "f": 38,
         "pos": [
          -18.178,
          -65.66
@@ -13145,7 +13157,7 @@
         "y": 26.823
        },
        {
-        "f": 42,
+        "f": 40,
         "pos": [
          -18.088,
          -65.196
@@ -13153,7 +13165,7 @@
         "y": 27.359
        },
        {
-        "f": 44,
+        "f": 42,
         "pos": [
          -17.997,
          -64.715
@@ -13161,7 +13173,7 @@
         "y": 27.903
        },
        {
-        "f": 46,
+        "f": 44,
         "pos": [
          -17.906,
          -64.216
@@ -13169,7 +13181,7 @@
         "y": 28.451
        },
        {
-        "f": 48,
+        "f": 46,
         "pos": [
          -17.818,
          -63.703
@@ -13177,7 +13189,7 @@
         "y": 28.999
        },
        {
-        "f": 50,
+        "f": 48,
         "pos": [
          -17.732,
          -63.178
@@ -13185,7 +13197,7 @@
         "y": 29.542
        },
        {
-        "f": 52,
+        "f": 50,
         "pos": [
          -17.649,
          -62.644
@@ -13193,7 +13205,7 @@
         "y": 30.076
        },
        {
-        "f": 54,
+        "f": 52,
         "pos": [
          -17.57,
          -62.101
@@ -13201,7 +13213,7 @@
         "y": 30.597
        },
        {
-        "f": 56,
+        "f": 54,
         "pos": [
          -17.497,
          -61.552
@@ -13209,7 +13221,7 @@
         "y": 31.099
        },
        {
-        "f": 58,
+        "f": 56,
         "pos": [
          -17.43,
          -61
@@ -13217,7 +13229,7 @@
         "y": 31.58
        },
        {
-        "f": 60,
+        "f": 58,
         "pos": [
          -17.364,
          -60.406
@@ -13225,7 +13237,7 @@
         "y": 32.072
        },
        {
-        "f": 62,
+        "f": 60,
         "pos": [
          -17.295,
          -59.736
@@ -13233,7 +13245,7 @@
         "y": 32.609
        },
        {
-        "f": 64,
+        "f": 62,
         "pos": [
          -17.222,
          -58.999
@@ -13241,7 +13253,7 @@
         "y": 33.184
        },
        {
-        "f": 66,
+        "f": 64,
         "pos": [
          -17.147,
          -58.204
@@ -13249,7 +13261,7 @@
         "y": 33.793
        },
        {
-        "f": 68,
+        "f": 66,
         "pos": [
          -17.07,
          -57.358
@@ -13257,7 +13269,7 @@
         "y": 34.43
        },
        {
-        "f": 70,
+        "f": 68,
         "pos": [
          -16.991,
          -56.47
@@ -13265,7 +13277,7 @@
         "y": 35.089
        },
        {
-        "f": 72,
+        "f": 70,
         "pos": [
          -16.911,
          -55.549
@@ -13273,7 +13285,7 @@
         "y": 35.765
        },
        {
-        "f": 74,
+        "f": 72,
         "pos": [
          -16.831,
          -54.604
@@ -13281,7 +13293,7 @@
         "y": 36.453
        },
        {
-        "f": 76,
+        "f": 74,
         "pos": [
          -16.751,
          -53.642
@@ -13289,7 +13301,7 @@
         "y": 37.147
        },
        {
-        "f": 78,
+        "f": 76,
         "pos": [
          -16.672,
          -52.673
@@ -13297,7 +13309,7 @@
         "y": 37.841
        },
        {
-        "f": 80,
+        "f": 78,
         "pos": [
          -16.594,
          -51.704
@@ -13305,7 +13317,7 @@
         "y": 38.53
        },
        {
-        "f": 82,
+        "f": 80,
         "pos": [
          -16.518,
          -50.745
@@ -13313,7 +13325,7 @@
         "y": 39.209
        },
        {
-        "f": 84,
+        "f": 82,
         "pos": [
          -16.444,
          -49.803
@@ -13321,7 +13333,7 @@
         "y": 39.872
        },
        {
-        "f": 86,
+        "f": 84,
         "pos": [
          -16.373,
          -48.888
@@ -13329,7 +13341,7 @@
         "y": 40.513
        },
        {
-        "f": 88,
+        "f": 86,
         "pos": [
          -16.305,
          -48.008
@@ -13337,7 +13349,7 @@
         "y": 41.127
        },
        {
-        "f": 90,
+        "f": 88,
         "pos": [
          -16.241,
          -47.172
@@ -13345,7 +13357,7 @@
         "y": 41.709
        },
        {
-        "f": 92,
+        "f": 90,
         "pos": [
          -16.181,
          -46.387
@@ -13353,7 +13365,7 @@
         "y": 42.253
        },
        {
-        "f": 94,
+        "f": 92,
         "pos": [
          -16.127,
          -45.663
@@ -13361,7 +13373,7 @@
         "y": 42.754
        },
        {
-        "f": 96,
+        "f": 94,
         "pos": [
          -16.078,
          -45.007
@@ -13369,7 +13381,7 @@
         "y": 43.205
        },
        {
-        "f": 98,
+        "f": 96,
         "pos": [
          -16.035,
          -44.429
@@ -13377,7 +13389,7 @@
         "y": 43.602
        },
        {
-        "f": 100,
+        "f": 98,
         "pos": [
          -15.999,
          -43.938
@@ -13385,7 +13397,7 @@
         "y": 43.94
        },
        {
-        "f": 102,
+        "f": 100,
         "pos": [
          -15.969,
          -43.54
@@ -13393,7 +13405,7 @@
         "y": 44.212
        },
        {
-        "f": 104,
+        "f": 102,
         "pos": [
          -15.948,
          -43.246
@@ -13401,7 +13413,7 @@
         "y": 44.413
        },
        {
-        "f": 106,
+        "f": 104,
         "pos": [
          -15.935,
          -43.063
@@ -13409,7 +13421,7 @@
         "y": 44.537
        },
        {
-        "f": 108,
+        "f": 106,
         "pos": [
          -15.93,
          -43
@@ -13434,7 +13446,7 @@
        },
        {
         "clip": "cheerLoop",
-        "at": 16
+        "at": 14
        }
       ],
       "faces": [
@@ -13443,7 +13455,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 28,
+        "f": 23,
         "v": "bigHappy"
        }
       ],
@@ -13457,7 +13469,7 @@
         "y": 22.58
        },
        {
-        "f": 14,
+        "f": 12,
         "pos": [
          -19.43,
          -67.5
@@ -13465,7 +13477,7 @@
         "y": 22.58
        },
        {
-        "f": 16,
+        "f": 14,
         "pos": [
          -19.424,
          -67.476
@@ -13473,7 +13485,7 @@
         "y": 22.614
        },
        {
-        "f": 18,
+        "f": 16,
         "pos": [
          -19.406,
          -67.405
@@ -13481,7 +13493,7 @@
         "y": 22.712
        },
        {
-        "f": 20,
+        "f": 18,
         "pos": [
          -19.376,
          -67.29
@@ -13489,7 +13501,7 @@
         "y": 22.871
        },
        {
-        "f": 22,
+        "f": 20,
         "pos": [
          -19.337,
          -67.132
@@ -13497,7 +13509,7 @@
         "y": 23.086
        },
        {
-        "f": 24,
+        "f": 22,
         "pos": [
          -19.289,
          -66.934
@@ -13505,7 +13517,7 @@
         "y": 23.352
        },
        {
-        "f": 26,
+        "f": 24,
         "pos": [
          -19.232,
          -66.698
@@ -13513,7 +13525,7 @@
         "y": 23.666
        },
        {
-        "f": 28,
+        "f": 26,
         "pos": [
          -19.168,
          -66.426
@@ -13521,7 +13533,7 @@
         "y": 24.023
        },
        {
-        "f": 30,
+        "f": 28,
         "pos": [
          -19.097,
          -66.12
@@ -13529,7 +13541,7 @@
         "y": 24.418
        },
        {
-        "f": 32,
+        "f": 30,
         "pos": [
          -19.021,
          -65.782
@@ -13537,7 +13549,7 @@
         "y": 24.848
        },
        {
-        "f": 34,
+        "f": 32,
         "pos": [
          -18.94,
          -65.416
@@ -13545,7 +13557,7 @@
         "y": 25.308
        },
        {
-        "f": 36,
+        "f": 34,
         "pos": [
          -18.856,
          -65.021
@@ -13553,7 +13565,7 @@
         "y": 25.793
        },
        {
-        "f": 38,
+        "f": 36,
         "pos": [
          -18.768,
          -64.602
@@ -13561,7 +13573,7 @@
         "y": 26.299
        },
        {
-        "f": 40,
+        "f": 38,
         "pos": [
          -18.678,
          -64.16
@@ -13569,7 +13581,7 @@
         "y": 26.823
        },
        {
-        "f": 42,
+        "f": 40,
         "pos": [
          -18.588,
          -63.696
@@ -13577,7 +13589,7 @@
         "y": 27.359
        },
        {
-        "f": 44,
+        "f": 42,
         "pos": [
          -18.497,
          -63.215
@@ -13585,7 +13597,7 @@
         "y": 27.903
        },
        {
-        "f": 46,
+        "f": 44,
         "pos": [
          -18.406,
          -62.716
@@ -13593,7 +13605,7 @@
         "y": 28.451
        },
        {
-        "f": 48,
+        "f": 46,
         "pos": [
          -18.318,
          -62.203
@@ -13601,7 +13613,7 @@
         "y": 28.999
        },
        {
-        "f": 50,
+        "f": 48,
         "pos": [
          -18.232,
          -61.678
@@ -13609,7 +13621,7 @@
         "y": 29.542
        },
        {
-        "f": 52,
+        "f": 50,
         "pos": [
          -18.149,
          -61.144
@@ -13617,7 +13629,7 @@
         "y": 30.076
        },
        {
-        "f": 54,
+        "f": 52,
         "pos": [
          -18.07,
          -60.601
@@ -13625,7 +13637,7 @@
         "y": 30.597
        },
        {
-        "f": 56,
+        "f": 54,
         "pos": [
          -17.997,
          -60.052
@@ -13633,7 +13645,7 @@
         "y": 31.099
        },
        {
-        "f": 58,
+        "f": 56,
         "pos": [
          -17.93,
          -59.5
@@ -13641,7 +13653,7 @@
         "y": 31.58
        },
        {
-        "f": 60,
+        "f": 58,
         "pos": [
          -17.864,
          -58.906
@@ -13649,7 +13661,7 @@
         "y": 32.072
        },
        {
-        "f": 62,
+        "f": 60,
         "pos": [
          -17.795,
          -58.236
@@ -13657,7 +13669,7 @@
         "y": 32.609
        },
        {
-        "f": 64,
+        "f": 62,
         "pos": [
          -17.722,
          -57.499
@@ -13665,7 +13677,7 @@
         "y": 33.184
        },
        {
-        "f": 66,
+        "f": 64,
         "pos": [
          -17.647,
          -56.704
@@ -13673,7 +13685,7 @@
         "y": 33.793
        },
        {
-        "f": 68,
+        "f": 66,
         "pos": [
          -17.57,
          -55.858
@@ -13681,7 +13693,7 @@
         "y": 34.43
        },
        {
-        "f": 70,
+        "f": 68,
         "pos": [
          -17.491,
          -54.97
@@ -13689,7 +13701,7 @@
         "y": 35.089
        },
        {
-        "f": 72,
+        "f": 70,
         "pos": [
          -17.411,
          -54.049
@@ -13697,7 +13709,7 @@
         "y": 35.765
        },
        {
-        "f": 74,
+        "f": 72,
         "pos": [
          -17.331,
          -53.104
@@ -13705,7 +13717,7 @@
         "y": 36.453
        },
        {
-        "f": 76,
+        "f": 74,
         "pos": [
          -17.251,
          -52.142
@@ -13713,7 +13725,7 @@
         "y": 37.147
        },
        {
-        "f": 78,
+        "f": 76,
         "pos": [
          -17.172,
          -51.173
@@ -13721,7 +13733,7 @@
         "y": 37.841
        },
        {
-        "f": 80,
+        "f": 78,
         "pos": [
          -17.094,
          -50.204
@@ -13729,7 +13741,7 @@
         "y": 38.53
        },
        {
-        "f": 82,
+        "f": 80,
         "pos": [
          -17.018,
          -49.245
@@ -13737,7 +13749,7 @@
         "y": 39.209
        },
        {
-        "f": 84,
+        "f": 82,
         "pos": [
          -16.944,
          -48.303
@@ -13745,7 +13757,7 @@
         "y": 39.872
        },
        {
-        "f": 86,
+        "f": 84,
         "pos": [
          -16.873,
          -47.388
@@ -13753,7 +13765,7 @@
         "y": 40.513
        },
        {
-        "f": 88,
+        "f": 86,
         "pos": [
          -16.805,
          -46.508
@@ -13761,7 +13773,7 @@
         "y": 41.127
        },
        {
-        "f": 90,
+        "f": 88,
         "pos": [
          -16.741,
          -45.672
@@ -13769,7 +13781,7 @@
         "y": 41.709
        },
        {
-        "f": 92,
+        "f": 90,
         "pos": [
          -16.681,
          -44.887
@@ -13777,7 +13789,7 @@
         "y": 42.253
        },
        {
-        "f": 94,
+        "f": 92,
         "pos": [
          -16.627,
          -44.163
@@ -13785,7 +13797,7 @@
         "y": 42.754
        },
        {
-        "f": 96,
+        "f": 94,
         "pos": [
          -16.578,
          -43.507
@@ -13793,7 +13805,7 @@
         "y": 43.205
        },
        {
-        "f": 98,
+        "f": 96,
         "pos": [
          -16.535,
          -42.929
@@ -13801,7 +13813,7 @@
         "y": 43.602
        },
        {
-        "f": 100,
+        "f": 98,
         "pos": [
          -16.499,
          -42.438
@@ -13809,7 +13821,7 @@
         "y": 43.94
        },
        {
-        "f": 102,
+        "f": 100,
         "pos": [
          -16.469,
          -42.04
@@ -13817,7 +13829,7 @@
         "y": 44.212
        },
        {
-        "f": 104,
+        "f": 102,
         "pos": [
          -16.448,
          -41.746
@@ -13825,7 +13837,7 @@
         "y": 44.413
        },
        {
-        "f": 106,
+        "f": 104,
         "pos": [
          -16.435,
          -41.563
@@ -13833,7 +13845,7 @@
         "y": 44.537
        },
        {
-        "f": 108,
+        "f": 106,
         "pos": [
          -16.43,
          -41.5
@@ -13861,7 +13873,7 @@
        ]
       },
       {
-       "f": 41,
+       "f": 35,
        "pos": [
         -9.647499999999999,
         32.462999999999994,
@@ -13912,7 +13924,7 @@
         "floor": 0.75,
         "path": [
          {
-          "f": -12,
+          "f": -14,
           "pos": [
            -18.43,
            34.58,
@@ -13920,7 +13932,7 @@
           ]
          },
          {
-          "f": 6,
+          "f": 4,
           "pos": [
            -19.43,
            25.58,
@@ -13929,7 +13941,7 @@
           "stop": true
          },
          {
-          "f": 14,
+          "f": 12,
           "pos": [
            -19.43,
            25.58,
@@ -13938,7 +13950,7 @@
           "stop": true
          },
          {
-          "f": 58,
+          "f": 56,
           "pos": [
            -17.93,
            34.58,
@@ -13946,7 +13958,7 @@
           ]
          },
          {
-          "f": 108,
+          "f": 106,
           "pos": [
            -16.43,
            47.58,
@@ -13962,7 +13974,7 @@
    },
    {
     "id": "72_floated",
-    "frames": 48,
+    "frames": 41,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -14020,7 +14032,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 40,
        "pos": [
         -11.28,
         37.14,
@@ -14281,7 +14293,7 @@
    },
    {
     "id": "73_pell",
-    "frames": 44,
+    "frames": 47,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -14360,7 +14372,7 @@
        ]
       },
       {
-       "f": 43,
+       "f": 46,
        "pos": [
         3.4816,
         23.4298,
@@ -14466,7 +14478,7 @@
    },
    {
     "id": "74_mayor",
-    "frames": 29,
+    "frames": 35,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -14518,6 +14530,10 @@
        {
         "f": 0,
         "v": "deadpan"
+       },
+       {
+        "f": 21,
+        "v": "blank"
        }
       ],
       "y": 19.1875,
@@ -14541,7 +14557,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 34,
        "pos": [
         -1.4972000000000003,
         23.2376,
@@ -14637,7 +14653,7 @@
    },
    {
     "id": "75_steamy",
-    "frames": 76,
+    "frames": 54,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -14692,7 +14708,7 @@
         "v": "worried"
        },
        {
-        "f": 25,
+        "f": 17,
         "v": "nervous"
        }
       ],
@@ -14717,7 +14733,7 @@
        ]
       },
       {
-       "f": 75,
+       "f": 53,
        "pos": [
         4.38,
         24.104,
@@ -14811,7 +14827,7 @@
    },
    {
     "id": "76_hill",
-    "frames": 55,
+    "frames": 52,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -14872,11 +14888,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -14902,11 +14918,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -14932,11 +14948,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -14962,11 +14978,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -14992,11 +15008,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -15022,11 +15038,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -15052,11 +15068,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -15082,11 +15098,11 @@
         "v": "blank"
        },
        {
-        "f": 27,
+        "f": 24,
         "v": "worried"
        },
        {
-        "f": 37,
+        "f": 34,
         "v": "blank"
        }
       ],
@@ -15110,7 +15126,7 @@
        ]
       },
       {
-       "f": 54,
+       "f": 51,
        "pos": [
         -2.9,
         27.1632,
@@ -15212,7 +15228,7 @@
    },
    {
     "id": "77_staring",
-    "frames": 29,
+    "frames": 25,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -15268,7 +15284,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15294,7 +15310,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15320,7 +15336,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15346,7 +15362,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15372,7 +15388,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15398,7 +15414,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15424,7 +15440,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15450,7 +15466,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 6
+        "at": 7
        }
       ],
       "faces": [
@@ -15479,7 +15495,7 @@
        ]
       },
       {
-       "f": 28,
+       "f": 24,
        "pos": [
         0.4,
         27.3856,
@@ -15553,7 +15569,7 @@
    },
    {
     "id": "78_moonsky",
-    "frames": 59,
+    "frames": 52,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -15622,7 +15638,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15656,7 +15672,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15690,7 +15706,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15724,7 +15740,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15758,7 +15774,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15792,7 +15808,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15826,7 +15842,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15860,7 +15876,7 @@
         "v": "worried"
        },
        {
-        "f": 36,
+        "f": 39,
         "v": "blank"
        }
       ],
@@ -15884,7 +15900,7 @@
        ]
       },
       {
-       "f": 58,
+       "f": 51,
        "pos": [
         -0.8,
         31.5,
@@ -15967,7 +15983,7 @@
    },
    {
     "id": "79_quiet",
-    "frames": 55,
+    "frames": 64,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -16028,7 +16044,7 @@
         "v": "blank"
        },
        {
-        "f": 28,
+        "f": 38,
         "v": "worried"
        }
       ],
@@ -16052,7 +16068,7 @@
        ]
       },
       {
-       "f": 54,
+       "f": 63,
        "pos": [
         -8.18,
         26.496000000000002,
@@ -16126,7 +16142,7 @@
    },
    {
     "id": "80_lowered",
-    "frames": 60,
+    "frames": 48,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -16181,7 +16197,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 21
+        "at": 17
        }
       ],
       "faces": [
@@ -16190,7 +16206,7 @@
         "v": "blank"
        },
        {
-        "f": 33,
+        "f": 27,
         "v": "hollowShock"
        }
       ],
@@ -16210,7 +16226,7 @@
        },
        {
         "clip": "lookUp",
-        "at": 33
+        "at": 27
        }
       ],
       "faces": [
@@ -16219,7 +16235,7 @@
         "v": "blank"
        },
        {
-        "f": 45,
+        "f": 36,
         "v": "hollowShock"
        }
       ],
@@ -16243,7 +16259,7 @@
        ]
       },
       {
-       "f": 59,
+       "f": 47,
        "pos": [
         0.9,
         27.4,
@@ -16307,7 +16323,7 @@
       "acts": [
        {
         "act": "bow",
-        "f": 21,
+        "f": 17,
         "dur": 60
        }
       ]
@@ -16366,7 +16382,7 @@
    },
    {
     "id": "81_topip",
-    "frames": 66,
+    "frames": 50,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -16426,7 +16442,7 @@
         "v": "hollowShock"
        },
        {
-        "f": 31,
+        "f": 30,
         "v": "happyArcs"
        }
       ],
@@ -16450,7 +16466,7 @@
        ]
       },
       {
-       "f": 65,
+       "f": 49,
        "pos": [
         3.422,
         27.504,
@@ -16495,7 +16511,7 @@
       "acts": [
        {
         "act": "bow",
-        "f": -39,
+        "f": -31,
         "dur": 60
        }
       ]
@@ -16522,7 +16538,7 @@
        },
        {
         "act": "sneeze",
-        "f": 37
+        "f": 34
        }
       ],
       "attach": {
@@ -16543,7 +16559,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 41,
+       "f0": 38,
        "from": "pip",
        "count": 1,
        "sizes": [
@@ -16575,7 +16591,7 @@
    },
    {
     "id": "82_newpainting",
-    "frames": 70,
+    "frames": 61,
     "set": "kitchen",
     "setParams": {
      "room": "townHall",
@@ -16608,11 +16624,11 @@
         "v": "happyArcs"
        },
        {
-        "f": 35,
+        "f": 27,
         "v": "dotSmile"
        },
        {
-        "f": 51,
+        "f": 42,
         "v": "happyArcs"
        }
       ]
@@ -16630,11 +16646,11 @@
         "v": "dotSmile"
        },
        {
-        "f": 35,
+        "f": 27,
         "v": "happyArcs"
        },
        {
-        "f": 51,
+        "f": 42,
         "v": "dotSmile"
        }
       ]
@@ -16653,11 +16669,11 @@
         "v": "blank"
        },
        {
-        "f": 35,
+        "f": 27,
         "v": "worried"
        },
        {
-        "f": 51,
+        "f": 42,
         "v": "blank"
        }
       ]
@@ -16680,7 +16696,7 @@
        ]
       },
       {
-       "f": 69,
+       "f": 60,
        "pos": [
         -0.134,
         6.9638,
@@ -16835,7 +16851,7 @@
    },
    {
     "id": "84_verysmall",
-    "frames": 48,
+    "frames": 38,
     "set": "kitchen",
     "setParams": {
      "room": "townHall",
@@ -16872,7 +16888,7 @@
        ]
       },
       {
-       "f": 47,
+       "f": 37,
        "pos": [
         -0.9,
         7,
@@ -16917,7 +16933,7 @@
    },
    {
     "id": "85_swap",
-    "frames": 67,
+    "frames": 53,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -16958,7 +16974,7 @@
       "clips": [
        {
         "clip": "plead",
-        "at": 9
+        "at": 7
        }
       ],
       "faces": [
@@ -16967,11 +16983,11 @@
         "v": "worried"
        },
        {
-        "f": 27,
+        "f": 23,
         "v": "nervous"
        },
        {
-        "f": 47,
+        "f": 35,
         "v": "worried"
        }
       ]
@@ -16989,11 +17005,11 @@
         "v": "smug"
        },
        {
-        "f": 27,
+        "f": 23,
         "v": "happyArcs"
        },
        {
-        "f": 47,
+        "f": 35,
         "v": "smug"
        }
       ]
@@ -17016,7 +17032,7 @@
        ]
       },
       {
-       "f": 66,
+       "f": 52,
        "pos": [
         1.666,
         4.2128000000000005,
@@ -17198,7 +17214,7 @@
    },
    {
     "id": "86_stillno",
-    "frames": 75,
+    "frames": 62,
     "set": "fireStreet",
     "setParams": {
      "flames": false,
@@ -17241,7 +17257,7 @@
         "v": "smug"
        },
        {
-        "f": 30,
+        "f": 19,
         "v": "happyArcs"
        }
       ]
@@ -17264,7 +17280,7 @@
        ]
       },
       {
-       "f": 74,
+       "f": 61,
        "pos": [
         -0.20399999999999985,
         4.792,
@@ -17301,7 +17317,7 @@
       "acts": [
        {
         "act": "sneeze",
-        "f": 12
+        "f": 9
        }
       ],
       "attach": {
@@ -17322,7 +17338,7 @@
      {
       "type": "bubbles",
       "burst": {
-       "f0": 16,
+       "f0": 13,
        "from": "pip",
        "count": 3,
        "sizes": [
@@ -18047,7 +18063,8 @@
     "skin": "#eab892"
    }
   },
-  "shadowMap": 2048
+  "shadowMap": 2048,
+  "motion": "roblox"
  },
  "captions": [
   {
@@ -18056,15 +18073,15 @@
   },
   {
    "w": "this",
-   "f": 13
+   "f": 4
   },
   {
    "w": "world",
-   "f": 18
+   "f": 11
   },
   {
    "w": "every",
-   "f": 31
+   "f": 29
   },
   {
    "w": "kid",
@@ -18072,211 +18089,211 @@
   },
   {
    "w": "gets",
-   "f": 44
+   "f": 47
   },
   {
    "w": "a",
-   "f": 51
+   "f": 55
   },
   {
    "w": "dragon",
-   "f": 56
+   "f": 59
   },
   {
    "w": "egg",
-   "f": 64
+   "f": 68
   },
   {
    "w": "on",
-   "f": 73
-  },
-  {
-   "w": "their",
    "f": 76
   },
   {
+   "w": "their",
+   "f": 80
+  },
+  {
    "w": "10th",
-   "f": 79
+   "f": 83
   },
   {
    "w": "birthday",
-   "f": 89
+   "f": 94
   },
   {
    "w": "and",
-   "f": 107
+   "f": 110
   },
   {
    "w": "the",
-   "f": 111
+   "f": 116
   },
   {
    "w": "dragon",
-   "f": 114
+   "f": 119
   },
   {
    "w": "inside",
-   "f": 124
+   "f": 128
   },
   {
    "w": "matches",
-   "f": 137
+   "f": 138
   },
   {
    "w": "them",
-   "f": 151
+   "f": 152
   },
   {
    "w": "you",
-   "f": 172
+   "f": 170
   },
   {
    "w": "see",
-   "f": 175
+   "f": 173
   },
   {
    "w": "brave",
-   "f": 189
+   "f": 193
   },
   {
    "w": "kids",
-   "f": 194
+   "f": 202
   },
   {
    "w": "get",
-   "f": 205
+   "f": 211
   },
   {
    "w": "fire",
-   "f": 212
+   "f": 218
   },
   {
    "w": "dragons",
-   "f": 222
+   "f": 229
   },
   {
    "w": "their",
-   "f": 250
+   "f": 260
   },
   {
    "w": "families",
-   "f": 253
-  },
-  {
-   "w": "never",
    "f": 265
   },
   {
+   "w": "never",
+   "f": 277
+  },
+  {
    "w": "pay",
-   "f": 274
+   "f": 286
   },
   {
    "w": "for",
-   "f": 284
+   "f": 292
   },
   {
    "w": "heating",
-   "f": 289
+   "f": 296
   },
   {
    "w": "fast",
-   "f": 313
+   "f": 316
   },
   {
    "w": "kids",
-   "f": 318
+   "f": 321
   },
   {
    "w": "get",
-   "f": 327
+   "f": 330
   },
   {
    "w": "wind",
-   "f": 335
+   "f": 338
   },
   {
    "w": "dragons",
-   "f": 342
+   "f": 344
   },
   {
    "w": "they've",
-   "f": 365
+   "f": 366
   },
   {
    "w": "never",
-   "f": 369
+   "f": 373
   },
   {
    "w": "missed",
-   "f": 376
+   "f": 378
   },
   {
    "w": "a",
-   "f": 382
+   "f": 385
   },
   {
    "w": "bus",
-   "f": 386
+   "f": 389
   },
   {
    "w": "strong",
-   "f": 410
+   "f": 407
   },
   {
    "w": "kids",
-   "f": 417
+   "f": 415
   },
   {
    "w": "get",
-   "f": 428
+   "f": 425
   },
   {
    "w": "stone",
-   "f": 436
+   "f": 434
   },
   {
    "w": "dragons",
-   "f": 444
+   "f": 442
   },
   {
    "w": "nobody",
-   "f": 470
+   "f": 474
   },
   {
    "w": "parks",
-   "f": 478
+   "f": 484
   },
   {
    "w": "next",
-   "f": 488
+   "f": 495
   },
   {
    "w": "to",
-   "f": 497
-  },
-  {
-   "w": "them",
    "f": 503
   },
   {
+   "w": "them",
+   "f": 509
+  },
+  {
    "w": "and",
-   "f": 512
+   "f": 520
   },
   {
    "w": "there's",
-   "f": 518
-  },
-  {
-   "w": "only",
    "f": 524
   },
   {
+   "w": "only",
+   "f": 530
+  },
+  {
    "w": "one",
-   "f": 532
+   "f": 535
   },
   {
    "w": "rule",
-   "f": 540
+   "f": 543
   },
   {
    "w": "no",
@@ -18288,1407 +18305,1407 @@
   },
   {
    "w": "believe",
+   "f": 591
+  },
+  {
+   "w": "me",
    "f": 596
   },
   {
-   "w": "me",
-   "f": 602
-  },
-  {
    "w": "I",
-   "f": 614
+   "f": 615
   },
   {
    "w": "asked",
-   "f": 617
+   "f": 620
   },
   {
    "w": "but",
-   "f": 650
+   "f": 645
   },
   {
    "w": "here's",
-   "f": 658
+   "f": 650
   },
   {
    "w": "the",
-   "f": 668
+   "f": 657
   },
   {
    "w": "weird",
-   "f": 671
+   "f": 660
   },
   {
    "w": "part",
-   "f": 678
+   "f": 672
   },
   {
    "w": "in",
-   "f": 702
+   "f": 683
   },
   {
    "w": "the",
-   "f": 706
+   "f": 688
   },
   {
    "w": "town",
-   "f": 709
+   "f": 691
   },
   {
    "w": "hall",
-   "f": 715
+   "f": 697
   },
   {
    "w": "there's",
-   "f": 731
+   "f": 717
   },
   {
    "w": "a",
-   "f": 736
+   "f": 725
   },
   {
    "w": "painting",
-   "f": 739
+   "f": 727
   },
   {
    "w": "of",
-   "f": 748
+   "f": 734
   },
   {
    "w": "the",
-   "f": 754
+   "f": 740
   },
   {
    "w": "great",
-   "f": 758
+   "f": 744
   },
   {
    "w": "flood",
-   "f": 764
+   "f": 749
   },
   {
    "w": "100",
-   "f": 778
+   "f": 767
   },
   {
    "w": "years",
-   "f": 790
+   "f": 777
   },
   {
    "w": "ago",
-   "f": 802
+   "f": 789
   },
   {
    "w": "the",
-   "f": 812
+   "f": 808
   },
   {
    "w": "whole",
-   "f": 832
+   "f": 812
   },
   {
    "w": "town",
-   "f": 838
+   "f": 818
   },
   {
    "w": "is",
-   "f": 847
+   "f": 827
   },
   {
    "w": "underwater",
-   "f": 855
+   "f": 833
   },
   {
    "w": "and",
-   "f": 878
+   "f": 845
   },
   {
    "w": "the",
-   "f": 884
+   "f": 859
   },
   {
    "w": "sky",
-   "f": 887
+   "f": 862
   },
   {
    "w": "is",
-   "f": 896
+   "f": 870
   },
   {
    "w": "full",
-   "f": 904
+   "f": 876
   },
   {
    "w": "of",
-   "f": 910
+   "f": 881
   },
   {
    "w": "little",
-   "f": 914
+   "f": 886
   },
   {
    "w": "moons",
-   "f": 920
+   "f": 892
   },
   {
    "w": "nobody",
-   "f": 944
+   "f": 916
   },
   {
    "w": "knows",
-   "f": 954
+   "f": 927
   },
   {
    "w": "why",
-   "f": 962
+   "f": 938
   },
   {
    "w": "and",
-   "f": 998
+   "f": 961
   },
   {
    "w": "me",
-   "f": 1003
+   "f": 967
   },
   {
    "w": "on",
-   "f": 1015
+   "f": 985
   },
   {
    "w": "my",
-   "f": 1018
+   "f": 988
   },
   {
    "w": "10th",
-   "f": 1022
+   "f": 992
   },
   {
    "w": "birthday",
-   "f": 1032
+   "f": 1001
   },
   {
    "w": "my",
-   "f": 1047
+   "f": 1024
   },
   {
    "w": "egg",
-   "f": 1050
+   "f": 1029
   },
   {
    "w": "hatched",
-   "f": 1057
+   "f": 1036
   },
   {
    "w": "Pip",
-   "f": 1067
+   "f": 1048
   },
   {
    "w": "he's",
-   "f": 1082
+   "f": 1063
   },
   {
    "w": "the",
-   "f": 1090
+   "f": 1072
   },
   {
    "w": "size",
-   "f": 1093
+   "f": 1074
   },
   {
    "w": "of",
-   "f": 1101
+   "f": 1082
   },
   {
    "w": "a",
-   "f": 1105
+   "f": 1087
   },
   {
    "w": "hamster",
-   "f": 1108
+   "f": 1090
   },
   {
    "w": "he",
-   "f": 1131
+   "f": 1110
   },
   {
    "w": "sleeps",
-   "f": 1136
+   "f": 1114
   },
   {
    "w": "in",
-   "f": 1145
+   "f": 1120
   },
   {
    "w": "my",
-   "f": 1151
+   "f": 1126
   },
   {
    "w": "pencil",
-   "f": 1154
+   "f": 1129
   },
   {
    "w": "case",
-   "f": 1163
+   "f": 1136
   },
   {
    "w": "he's",
-   "f": 1185
+   "f": 1155
   },
   {
    "w": "scared",
-   "f": 1191
+   "f": 1163
   },
   {
    "w": "of",
-   "f": 1198
+   "f": 1172
   },
   {
    "w": "water",
+   "f": 1183
+  },
+  {
+   "w": "and",
    "f": 1202
   },
   {
-   "w": "and",
-   "f": 1221
-  },
-  {
    "w": "he",
-   "f": 1226
+   "f": 1208
   },
   {
    "w": "doesn't",
-   "f": 1228
+   "f": 1212
   },
   {
    "w": "breathe",
-   "f": 1237
+   "f": 1219
   },
   {
    "w": "fire",
-   "f": 1243
+   "f": 1223
   },
   {
    "w": "he",
-   "f": 1267
+   "f": 1246
   },
   {
    "w": "sneezes",
-   "f": 1270
+   "f": 1250
   },
   {
    "w": "bubbles",
-   "f": 1284
+   "f": 1264
   },
   {
    "w": "bubbles",
-   "f": 1310
+   "f": 1285
   },
   {
    "w": "that",
-   "f": 1318
+   "f": 1298
   },
   {
    "w": "never",
-   "f": 1326
+   "f": 1306
   },
   {
    "w": "pop",
-   "f": 1334
+   "f": 1315
   },
   {
    "w": "I've",
-   "f": 1355
+   "f": 1338
   },
   {
    "w": "tried",
-   "f": 1361
+   "f": 1344
   },
   {
    "w": "with",
-   "f": 1367
+   "f": 1352
   },
   {
    "w": "a",
-   "f": 1372
+   "f": 1360
   },
   {
    "w": "fork",
-   "f": 1376
+   "f": 1364
   },
   {
    "w": "show",
-   "f": 1399
+   "f": 1384
   },
   {
    "w": "him",
-   "f": 1403
+   "f": 1387
   },
   {
    "w": "pepper",
-   "f": 1409
+   "f": 1391
   },
   {
    "w": "and",
-   "f": 1416
+   "f": 1407
   },
   {
    "w": "he",
-   "f": 1425
+   "f": 1409
   },
   {
    "w": "sneezes",
-   "f": 1429
+   "f": 1412
   },
   {
    "w": "for",
-   "f": 1442
+   "f": 1421
   },
   {
    "w": "an",
-   "f": 1448
+   "f": 1427
   },
   {
    "w": "hour",
-   "f": 1453
+   "f": 1432
   },
   {
    "w": "Hugo",
-   "f": 1485
+   "f": 1452
   },
   {
    "w": "got",
-   "f": 1491
+   "f": 1459
   },
   {
    "w": "the",
-   "f": 1499
+   "f": 1467
   },
   {
    "w": "biggest",
-   "f": 1502
+   "f": 1470
   },
   {
    "w": "fire",
-   "f": 1510
+   "f": 1478
   },
   {
    "w": "dragon",
-   "f": 1520
+   "f": 1486
   },
   {
    "w": "in",
-   "f": 1535
+   "f": 1494
   },
   {
    "w": "100",
-   "f": 1541
+   "f": 1498
   },
   {
    "w": "years",
-   "f": 1552
+   "f": 1505
   },
   {
    "w": "he",
-   "f": 1574
+   "f": 1531
   },
   {
    "w": "calls",
-   "f": 1578
+   "f": 1535
   },
   {
    "w": "me",
-   "f": 1585
+   "f": 1543
   },
   {
    "w": "soap",
-   "f": 1591
+   "f": 1549
   },
   {
    "w": "now",
-   "f": 1613
+   "f": 1569
   },
   {
    "w": "everyone",
-   "f": 1619
+   "f": 1577
   },
   {
    "w": "calls",
-   "f": 1631
+   "f": 1586
   },
   {
    "w": "me",
-   "f": 1642
+   "f": 1594
   },
   {
    "w": "soap",
-   "f": 1649
+   "f": 1601
   },
   {
    "w": "Grandpa",
-   "f": 1678
+   "f": 1630
   },
   {
    "w": "always",
-   "f": 1693
+   "f": 1640
   },
   {
    "w": "says",
-   "f": 1707
+   "f": 1652
   },
   {
    "w": "one",
-   "f": 1715
+   "f": 1659
   },
   {
    "w": "thing",
-   "f": 1723
+   "f": 1667
   },
   {
    "w": "small",
-   "f": 1742
+   "f": 1683
   },
   {
    "w": "dragons",
-   "f": 1750
+   "f": 1689
   },
   {
    "w": "are",
-   "f": 1762
+   "f": 1701
   },
   {
    "w": "for",
-   "f": 1771
+   "f": 1705
   },
   {
    "w": "big",
-   "f": 1775
+   "f": 1710
   },
   {
    "w": "days",
-   "f": 1781
+   "f": 1715
   },
   {
    "w": "then",
-   "f": 1817
+   "f": 1743
   },
   {
    "w": "came",
-   "f": 1823
+   "f": 1750
   },
   {
    "w": "the",
-   "f": 1829
+   "f": 1758
   },
   {
    "w": "rain",
-   "f": 1835
+   "f": 1764
   },
   {
    "w": "it",
-   "f": 1853
+   "f": 1783
   },
   {
    "w": "rained",
-   "f": 1856
+   "f": 1787
   },
   {
    "w": "for",
-   "f": 1865
+   "f": 1796
   },
   {
    "w": "9",
-   "f": 1871
+   "f": 1802
   },
   {
    "w": "days",
-   "f": 1879
+   "f": 1810
   },
   {
    "w": "on",
-   "f": 1905
+   "f": 1835
   },
   {
    "w": "the",
-   "f": 1909
+   "f": 1838
   },
   {
    "w": "10th",
-   "f": 1912
+   "f": 1843
   },
   {
    "w": "the",
-   "f": 1925
+   "f": 1861
   },
   {
    "w": "river",
-   "f": 1927
+   "f": 1864
   },
   {
    "w": "came",
-   "f": 1933
+   "f": 1868
   },
   {
    "w": "into",
-   "f": 1942
+   "f": 1875
   },
   {
    "w": "town",
-   "f": 1948
+   "f": 1882
   },
   {
    "w": "Hugo's",
-   "f": 1972
+   "f": 1898
   },
   {
    "w": "fire",
-   "f": 1984
+   "f": 1911
   },
   {
    "w": "dragon",
-   "f": 1989
+   "f": 1916
   },
   {
    "w": "tried",
-   "f": 2002
+   "f": 1927
   },
   {
    "w": "to",
-   "f": 2009
+   "f": 1933
   },
   {
    "w": "dry",
-   "f": 2014
+   "f": 1937
   },
   {
    "w": "it",
-   "f": 2021
+   "f": 1944
   },
   {
    "w": "up",
+   "f": 1947
+  },
+  {
+   "w": "the",
+   "f": 1958
+  },
+  {
+   "w": "rain",
+   "f": 1961
+  },
+  {
+   "w": "put",
+   "f": 1968
+  },
+  {
+   "w": "him",
+   "f": 1974
+  },
+  {
+   "w": "out",
+   "f": 1979
+  },
+  {
+   "w": "the",
+   "f": 1994
+  },
+  {
+   "w": "wind",
+   "f": 1997
+  },
+  {
+   "w": "dragons",
+   "f": 2003
+  },
+  {
+   "w": "tried",
+   "f": 2011
+  },
+  {
+   "w": "to",
+   "f": 2020
+  },
+  {
+   "w": "blow",
    "f": 2024
   },
   {
    "w": "the",
-   "f": 2037
-  },
-  {
-   "w": "rain",
-   "f": 2040
-  },
-  {
-   "w": "put",
-   "f": 2046
-  },
-  {
-   "w": "him",
-   "f": 2053
-  },
-  {
-   "w": "out",
-   "f": 2056
-  },
-  {
-   "w": "the",
-   "f": 2074
-  },
-  {
-   "w": "wind",
-   "f": 2078
-  },
-  {
-   "w": "dragons",
-   "f": 2084
-  },
-  {
-   "w": "tried",
-   "f": 2096
-  },
-  {
-   "w": "to",
-   "f": 2107
-  },
-  {
-   "w": "blow",
-   "f": 2112
-  },
-  {
-   "w": "the",
-   "f": 2117
+   "f": 2027
   },
   {
    "w": "water",
-   "f": 2122
+   "f": 2030
   },
   {
    "w": "back",
-   "f": 2129
+   "f": 2037
   },
   {
    "w": "they",
-   "f": 2147
+   "f": 2054
   },
   {
    "w": "made",
-   "f": 2150
+   "f": 2058
   },
   {
    "w": "waves",
-   "f": 2156
+   "f": 2064
   },
   {
    "w": "bigger",
-   "f": 2176
+   "f": 2084
   },
   {
    "w": "ones",
-   "f": 2183
+   "f": 2092
   },
   {
    "w": "the",
-   "f": 2205
+   "f": 2112
   },
   {
    "w": "stone",
-   "f": 2207
+   "f": 2114
   },
   {
    "w": "dragons",
-   "f": 2215
+   "f": 2121
   },
   {
    "w": "tried",
-   "f": 2228
+   "f": 2133
   },
   {
    "w": "to",
-   "f": 2237
+   "f": 2140
   },
   {
    "w": "carry",
-   "f": 2242
+   "f": 2144
   },
   {
    "w": "people",
-   "f": 2249
+   "f": 2150
   },
   {
    "w": "out",
-   "f": 2258
+   "f": 2158
   },
   {
    "w": "they",
-   "f": 2277
+   "f": 2179
   },
   {
    "w": "sank",
-   "f": 2281
+   "f": 2183
   },
   {
    "w": "like",
-   "f": 2302
+   "f": 2204
   },
   {
    "w": "stones",
-   "f": 2308
+   "f": 2211
   },
   {
    "w": "by",
-   "f": 2336
+   "f": 2237
   },
   {
    "w": "night",
-   "f": 2341
+   "f": 2242
   },
   {
    "w": "the",
-   "f": 2351
+   "f": 2258
   },
   {
    "w": "whole",
-   "f": 2353
+   "f": 2262
   },
   {
    "w": "town",
-   "f": 2359
+   "f": 2268
   },
   {
    "w": "was",
-   "f": 2368
+   "f": 2275
   },
   {
    "w": "up",
-   "f": 2374
+   "f": 2280
   },
   {
    "w": "on",
-   "f": 2379
+   "f": 2284
   },
   {
    "w": "the",
-   "f": 2382
+   "f": 2287
   },
   {
    "w": "roofs",
-   "f": 2386
+   "f": 2291
   },
   {
    "w": "and",
-   "f": 2393
+   "f": 2305
   },
   {
    "w": "the",
-   "f": 2402
+   "f": 2308
   },
   {
    "w": "water",
-   "f": 2405
+   "f": 2311
   },
   {
    "w": "was",
-   "f": 2414
+   "f": 2316
   },
   {
    "w": "still",
-   "f": 2420
+   "f": 2321
   },
   {
    "w": "rising",
-   "f": 2427
+   "f": 2327
   },
   {
    "w": "Pip",
-   "f": 2465
+   "f": 2354
   },
   {
    "w": "was",
-   "f": 2473
+   "f": 2359
   },
   {
    "w": "shaking",
-   "f": 2479
+   "f": 2365
   },
   {
    "w": "in",
-   "f": 2489
+   "f": 2373
   },
   {
    "w": "my",
-   "f": 2495
+   "f": 2378
   },
   {
    "w": "hood",
-   "f": 2498
+   "f": 2381
   },
   {
    "w": "then",
-   "f": 2506
+   "f": 2402
   },
   {
    "w": "he",
-   "f": 2519
+   "f": 2407
   },
   {
    "w": "sneezed",
-   "f": 2523
+   "f": 2410
   },
   {
    "w": "one",
-   "f": 2549
+   "f": 2433
   },
   {
    "w": "tiny",
-   "f": 2558
+   "f": 2440
   },
   {
    "w": "bubble",
-   "f": 2568
+   "f": 2450
   },
   {
    "w": "floated",
-   "f": 2578
+   "f": 2461
   },
   {
    "w": "up",
-   "f": 2590
+   "f": 2472
   },
   {
    "w": "into",
-   "f": 2597
+   "f": 2478
   },
   {
    "w": "the",
-   "f": 2602
+   "f": 2483
   },
   {
    "w": "rain",
-   "f": 2606
+   "f": 2486
   },
   {
    "w": "and",
-   "f": 2614
+   "f": 2503
   },
   {
    "w": "I",
-   "f": 2623
+   "f": 2507
   },
   {
    "w": "thought",
-   "f": 2627
+   "f": 2511
   },
   {
    "w": "of",
-   "f": 2633
+   "f": 2516
   },
   {
    "w": "the",
-   "f": 2637
+   "f": 2520
   },
   {
    "w": "painting",
-   "f": 2639
+   "f": 2523
   },
   {
    "w": "those",
-   "f": 2665
+   "f": 2552
   },
   {
    "w": "weren't",
-   "f": 2669
+   "f": 2560
   },
   {
    "w": "moons",
-   "f": 2678
+   "f": 2567
   },
   {
    "w": "small",
-   "f": 2703
+   "f": 2576
   },
   {
    "w": "dragons",
-   "f": 2714
+   "f": 2597
   },
   {
    "w": "are",
-   "f": 2729
+   "f": 2607
   },
   {
    "w": "for",
-   "f": 2737
+   "f": 2612
   },
   {
    "w": "big",
-   "f": 2741
+   "f": 2616
   },
   {
    "w": "days",
-   "f": 2746
+   "f": 2623
   },
   {
    "w": "that's",
-   "f": 2769
+   "f": 2640
   },
   {
    "w": "when",
-   "f": 2778
+   "f": 2651
   },
   {
    "w": "I",
-   "f": 2780
+   "f": 2654
   },
   {
    "w": "understood",
-   "f": 2784
+   "f": 2656
   },
   {
    "w": "Grandpa",
-   "f": 2819
+   "f": 2679
   },
   {
    "w": "was",
-   "f": 2831
+   "f": 2689
   },
   {
    "w": "already",
-   "f": 2842
+   "f": 2698
   },
   {
    "w": "holding",
-   "f": 2853
+   "f": 2705
   },
   {
    "w": "out",
-   "f": 2861
+   "f": 2710
   },
   {
    "w": "the",
-   "f": 2868
+   "f": 2715
   },
   {
    "w": "pepper",
-   "f": 2872
+   "f": 2719
   },
   {
    "w": "Pip",
-   "f": 2893
+   "f": 2735
   },
   {
    "w": "sneezed",
-   "f": 2899
+   "f": 2740
   },
   {
    "w": "a",
-   "f": 2926
+   "f": 2763
   },
   {
    "w": "bubble",
-   "f": 2929
+   "f": 2767
   },
   {
    "w": "the",
-   "f": 2935
+   "f": 2775
   },
   {
    "w": "size",
-   "f": 2942
+   "f": 2782
   },
   {
    "w": "of",
-   "f": 2949
+   "f": 2789
   },
   {
    "w": "a",
-   "f": 2954
+   "f": 2794
   },
   {
    "w": "grape",
-   "f": 2957
+   "f": 2797
   },
   {
    "w": "not",
-   "f": 2971
+   "f": 2815
   },
   {
    "w": "enough",
-   "f": 2975
+   "f": 2821
   },
   {
    "w": "I",
-   "f": 2992
+   "f": 2840
   },
   {
    "w": "shook",
-   "f": 2995
+   "f": 2846
   },
   {
    "w": "the",
-   "f": 3001
+   "f": 2853
   },
   {
    "w": "whole",
-   "f": 3005
+   "f": 2859
   },
   {
    "w": "pot",
-   "f": 3010
+   "f": 2865
   },
   {
    "w": "achoo",
-   "f": 3017
+   "f": 2883
   },
   {
    "w": "achoo",
-   "f": 3045
+   "f": 2918
   },
   {
    "w": "achoo",
-   "f": 3072
+   "f": 2954
   },
   {
    "w": "bubbles",
-   "f": 3099
+   "f": 2989
   },
   {
    "w": "as",
-   "f": 3108
+   "f": 3000
   },
   {
    "w": "big",
-   "f": 3114
+   "f": 3004
   },
   {
    "w": "as",
-   "f": 3121
+   "f": 3007
   },
   {
    "w": "cars",
-   "f": 3125
+   "f": 3011
   },
   {
    "w": "then",
-   "f": 3145
+   "f": 3034
   },
   {
    "w": "as",
-   "f": 3151
+   "f": 3038
   },
   {
    "w": "big",
-   "f": 3157
+   "f": 3044
   },
   {
    "w": "as",
-   "f": 3162
+   "f": 3049
   },
   {
    "w": "houses",
-   "f": 3167
+   "f": 3053
   },
   {
    "w": "they",
-   "f": 3197
+   "f": 3075
   },
   {
    "w": "scooped",
-   "f": 3203
+   "f": 3079
   },
   {
    "w": "up",
-   "f": 3215
+   "f": 3089
   },
   {
    "w": "whole",
-   "f": 3218
+   "f": 3091
   },
   {
    "w": "families",
-   "f": 3225
+   "f": 3098
   },
   {
    "w": "and",
-   "f": 3239
+   "f": 3111
   },
   {
    "w": "floated",
-   "f": 3247
+   "f": 3117
   },
   {
    "w": "them",
-   "f": 3257
+   "f": 3125
   },
   {
    "w": "up",
-   "f": 3262
+   "f": 3130
   },
   {
    "w": "the",
-   "f": 3265
+   "f": 3133
   },
   {
    "w": "hill",
-   "f": 3269
+   "f": 3137
   },
   {
    "w": "mrs",
-   "f": 3287
+   "f": 3152
   },
   {
    "w": "Pell",
-   "f": 3298
+   "f": 3166
   },
   {
    "w": "and",
-   "f": 3303
+   "f": 3169
   },
   {
    "w": "her",
-   "f": 3308
+   "f": 3173
   },
   {
    "w": "cats",
-   "f": 3311
+   "f": 3177
   },
   {
    "w": "the",
-   "f": 3331
+   "f": 3199
   },
   {
    "w": "mayor",
-   "f": 3334
+   "f": 3202
   },
   {
    "w": "Hugo",
-   "f": 3341
+   "f": 3220
   },
   {
    "w": "and",
-   "f": 3360
+   "f": 3234
   },
   {
    "w": "his",
-   "f": 3372
+   "f": 3238
   },
   {
    "w": "very",
-   "f": 3377
+   "f": 3242
   },
   {
    "w": "steamy",
-   "f": 3385
+   "f": 3251
   },
   {
    "w": "dragon",
-   "f": 3399
+   "f": 3263
   },
   {
    "w": "we",
-   "f": 3436
+   "f": 3288
   },
   {
    "w": "all",
-   "f": 3443
+   "f": 3293
   },
   {
    "w": "sat",
-   "f": 3448
+   "f": 3299
   },
   {
    "w": "on",
-   "f": 3454
+   "f": 3304
   },
   {
    "w": "the",
-   "f": 3459
+   "f": 3309
   },
   {
    "w": "hill",
-   "f": 3463
+   "f": 3312
   },
   {
    "w": "in",
-   "f": 3467
+   "f": 3316
   },
   {
    "w": "the",
-   "f": 3471
+   "f": 3319
   },
   {
    "w": "rain",
-   "f": 3473
+   "f": 3322
   },
   {
    "w": "staring",
-   "f": 3491
+   "f": 3340
   },
   {
    "w": "up",
-   "f": 3497
+   "f": 3347
   },
   {
    "w": "the",
-   "f": 3520
+   "f": 3365
   },
   {
    "w": "sky",
-   "f": 3523
+   "f": 3370
   },
   {
    "w": "was",
-   "f": 3531
+   "f": 3377
   },
   {
    "w": "full",
-   "f": 3539
+   "f": 3383
   },
   {
    "w": "of",
-   "f": 3546
+   "f": 3391
   },
   {
    "w": "little",
-   "f": 3550
+   "f": 3397
   },
   {
    "w": "moons",
-   "f": 3556
+   "f": 3404
   },
   {
    "w": "even",
-   "f": 3579
+   "f": 3417
   },
   {
    "w": "Hugo",
-   "f": 3587
+   "f": 3437
   },
   {
    "w": "was",
-   "f": 3598
+   "f": 3447
   },
   {
    "w": "quiet",
-   "f": 3607
+   "f": 3455
   },
   {
    "w": "then",
-   "f": 3634
+   "f": 3481
   },
   {
    "w": "his",
-   "f": 3638
+   "f": 3485
   },
   {
    "w": "giant",
-   "f": 3644
+   "f": 3490
   },
   {
    "w": "dragon",
-   "f": 3655
+   "f": 3498
   },
   {
    "w": "lowered",
-   "f": 3667
+   "f": 3508
   },
   {
    "w": "its",
-   "f": 3679
+   "f": 3517
   },
   {
    "w": "head",
-   "f": 3687
+   "f": 3523
   },
   {
    "w": "all",
-   "f": 3694
+   "f": 3529
   },
   {
    "w": "the",
-   "f": 3709
+   "f": 3545
   },
   {
    "w": "way",
-   "f": 3713
+   "f": 3550
   },
   {
    "w": "down",
-   "f": 3718
+   "f": 3553
   },
   {
    "w": "to",
-   "f": 3725
+   "f": 3559
   },
   {
    "w": "Pip",
-   "f": 3731
+   "f": 3563
   },
   {
    "w": "now",
-   "f": 3760
+   "f": 3579
   },
   {
    "w": "there's",
-   "f": 3770
+   "f": 3584
   },
   {
    "w": "a",
-   "f": 3778
+   "f": 3591
   },
   {
    "w": "new",
-   "f": 3781
+   "f": 3593
   },
   {
    "w": "painting",
-   "f": 3784
+   "f": 3598
   },
   {
    "w": "in",
-   "f": 3795
+   "f": 3606
   },
   {
    "w": "the",
-   "f": 3802
+   "f": 3612
   },
   {
    "w": "town",
-   "f": 3805
+   "f": 3614
   },
   {
    "w": "hall",
-   "f": 3811
+   "f": 3621
   },
   {
    "w": "right",
-   "f": 3830
+   "f": 3640
   },
   {
    "w": "in",
-   "f": 3837
+   "f": 3644
   },
   {
    "w": "the",
-   "f": 3841
+   "f": 3650
   },
   {
    "w": "middle",
-   "f": 3844
+   "f": 3652
   },
   {
    "w": "is",
-   "f": 3851
+   "f": 3659
   },
   {
    "w": "a",
-   "f": 3859
+   "f": 3669
   },
   {
    "w": "very",
-   "f": 3861
+   "f": 3671
   },
   {
    "w": "small",
-   "f": 3868
+   "f": 3677
   },
   {
    "w": "dragon",
-   "f": 3880
+   "f": 3685
   },
   {
    "w": "Hugo",
-   "f": 3907
+   "f": 3707
   },
   {
    "w": "asks",
-   "f": 3916
+   "f": 3714
   },
   {
    "w": "to",
-   "f": 3927
+   "f": 3724
   },
   {
    "w": "swap",
-   "f": 3934
+   "f": 3730
   },
   {
    "w": "every",
-   "f": 3943
+   "f": 3734
   },
   {
    "w": "day",
-   "f": 3954
+   "f": 3742
   },
   {
    "w": "still",
-   "f": 3974
+   "f": 3760
   },
   {
    "w": "no",
-   "f": 3979
+   "f": 3765
   },
   {
    "w": "swaps",
-   "f": 3986
+   "f": 3769
   },
   {
    "w": "Hugo",
-   "f": 4004
+   "f": 3779
   }
  ],
  "audio": "audio/dragons.wav",

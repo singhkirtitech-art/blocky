@@ -31,7 +31,27 @@ const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel
 
 type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
 
-const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>, shadowMap = 4096): Built => {
+// Roblox motion (shots file "motion": "roblox"). The keyed pose is followed by a damped spring: each joint's angle is the
+// keyed pose convolved with the spring's impulse response, so a 2-frame snap becomes a ~6-frame ease with a small
+// overshoot and settle (Moon Animator's Back easing), and a held pose stays exactly as keyed. Frames stay pure functions
+// of time: the filter only looks at the keyed pose of earlier instants.
+const SPRING = (() => {
+  const wn = (2 * Math.PI) / 10, z = 0.66, wd = wn * Math.sqrt(1 - z * z), h: number[] = [];
+  for (let k = 0; k < 24; k++) { const t = k + 0.5; h.push(Math.exp(-z * wn * t) * Math.sin(wd * t)); }
+  const sum = h.reduce((a, b) => a + b, 0);
+  return h.map((v) => v / sum);
+})();
+/** Roblox's R6 idle, added on top of whatever the body does (not while walking): the arms float out and in with the
+ *  breath, the head and chest follow it, and the head drifts slowly from side to side. Degrees; per-actor phase. */
+const addIdle = (pose: Pose, t: number, phase: number) => {
+  const br = (2 * Math.PI * t) / 84 + phase, add = (k: string, v: number) => (pose[k] = (pose[k] ?? 0) + v);
+  add("L.shoulderRoll", 2 + 2 * Math.sin(br)); add("R.shoulderRoll", 2 + 2 * Math.sin(br + 0.3));
+  add("L.shoulderPitch", 1.6 * Math.sin(br + 1.2)); add("R.shoulderPitch", 1.6 * Math.sin(br + 1.5));
+  add("headPitch", 1.2 * Math.sin(br + 2.0)); add("torsoPitch", 0.7 * Math.sin(br));
+  add("headYaw", 3.5 * Math.sin((2 * Math.PI * t) / 170 + phase * 1.7) + 1.5 * Math.sin((2 * Math.PI * t) / 61 + phase * 2.3));
+};
+
+const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST: ReturnType<typeof castFile.parse>, shadowMap = 4096, motion?: string): Built => {
   const scene = new THREE.Scene();
   const camera = e.makeCamera(spec.camera.fov ?? 47);
   const look = { ...looks.get(spec.look), ...(spec.lookOverrides as object | undefined) } as ReturnType<typeof looks.get>;
@@ -130,11 +150,23 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     actors.forEach(({ av, a, at, blob, path, candle }, ai) => {
       const [x, z, dist, heading, y] = at(local);
       av.root.position.set(x, y, z); av.root.rotation.y = heading; blob.position.set(x, y + 0.02, z);
-      const pose: Pose = {};
-      for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
-        // a walker's steps follow the ground: the loop advances with the distance covered, not with time
-        const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : local - c.at;
-        Object.assign(pose, evalClip(c.clip, t));
+      const order = [...(a.clips ?? [])].sort((p, q) => p.at - q.at);
+      const keyed = (u: number) => {
+        const p: Pose = {};
+        for (const c of order) if (u >= c.at) {
+          // a walker's steps follow the ground: the loop advances with the distance covered, not with time
+          const t = path && STRIDE[c.clip] ? (dist / STRIDE[c.clip]) * (clips.get(c.clip).period ?? 20) : u - c.at;
+          Object.assign(p, evalClip(c.clip, t));
+        }
+        return p;
+      };
+      let pose: Pose;
+      if (motion !== "roblox") pose = keyed(local);
+      else {
+        pose = {};
+        SPRING.forEach((w, k) => { const p = keyed(local - k); for (const j in p) pose[j] = (pose[j] ?? 0) + w * p[j]; });
+        const walking = !!path && order.some((c) => STRIDE[c.clip] && local >= c.at);
+        if (!walking && (a as { idle?: boolean }).idle !== false) addIdle(pose, local, hash01(ai * 31 + 7, seed) * 6.283);
       }
       const k = Math.ceil(local);                                   // faces change on whole frames
       const word = (a.talk ?? []).find(([f0, f1]) => k >= f0 && k < f1);
@@ -196,7 +228,7 @@ programs.add("reel", (e, props) => {
     if (!b) {
       // keep at most two shots alive (the one being drawn and its neighbour); a 100-shot video would otherwise exhaust the GPU
       for (const [k, old] of built) if (built.size >= 2 && k !== i) { e.release(old.stage); built.delete(k); }
-      built.set(i, (b = buildShot(e, file.shots[i], starts[i], i, CAST, file.shadowMap)));
+      built.set(i, (b = buildShot(e, file.shots[i], starts[i], i, CAST, file.shadowMap, file.motion)));
     }
     return b;
   };
